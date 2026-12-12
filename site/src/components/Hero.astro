@@ -7,11 +7,13 @@
       <p class="summary">I design bilingual mobile experiences for the UAE. My work focuses on the choices people need to make before they book a ride, place an order or review a trade.</p>
       <a class="cover-link" href="/work/">Explore my work <span aria-hidden="true">↗</span></a>
     </div>
-    <nav class="folds" aria-label="Explore my design practice">
-      <a href="#research">Research <span aria-hidden="true">↘</span></a>
-      <a href="#decisions">Interaction <span aria-hidden="true">↘</span></a>
-      <a href="#accessibility">Accessibility <span aria-hidden="true">↘</span></a>
-    </nav>
+    <div class="fold-space">
+      <nav class="folds" aria-label="Explore my design practice">
+        <a href="#research">Research <span aria-hidden="true">↘</span></a>
+        <a href="#decisions">Interaction <span aria-hidden="true">↘</span></a>
+        <a href="#accessibility">Accessibility <span aria-hidden="true">↘</span></a>
+      </nav>
+    </div>
   </div>
 </section>
 <style>
@@ -25,31 +27,40 @@ h1{width:fit-content}.wordmark{display:block}
 h2{font:540 clamp(1.35rem,2vw,1.9rem)/1.2 var(--font-display);letter-spacing:-.045em}
 .summary{max-width:41ch;margin:1rem 0 1.5rem;color:var(--ink-soft);font-size:clamp(1rem,1.3vw,1.2rem)}
 .cover-link{min-height:44px;display:inline-flex;align-items:center;gap:1.6rem;text-decoration:none;border-bottom:1px solid;font-weight:650}.cover-link span{color:var(--signal)}
-.folds{perspective:850px;max-width:29rem;width:92%;margin:auto;transform:rotate(-5deg)}
+.fold-space{max-width:29rem;width:92%;margin:auto}
+.folds{perspective:850px;transform:rotate(-5deg)}
 .folds a{display:flex;align-items:center;justify-content:space-between;text-decoration:none;font:500 clamp(1.7rem,3.25vw,3.3rem)/1 var(--font-display);letter-spacing:-.055em;padding:.55em .6em;color:#191925;min-height:56px;transition:transform .26s var(--ease-out)}
 .folds a:nth-child(1){background:#e0ddff;transform:skewY(-4deg) translateX(-4%)}.folds a:nth-child(2){background:#a49af0;transform:skewY(4deg) translateX(2%)}.folds a:nth-child(3){background:#fca48e;transform:skewY(-4deg) translateX(-4%)}
 .folds a:hover,.folds a:focus-visible{position:relative;z-index:1;transform:translateX(3%)}.folds span{font-family:var(--font-text);font-size:.54em}
-@media(max-width:720px){.masthead{grid-template-columns:1fr;gap:2.8rem}.cover{padding-top:calc(var(--header-h) + 2.2rem);padding-bottom:3.4rem}.folds{max-width:23rem;width:82%;margin:0 auto}.folds a{min-height:49px}h1{font-size:clamp(3.65rem,14vw,6rem)}}
+@media(max-width:720px){.masthead{grid-template-columns:1fr;gap:2.8rem}.cover{padding-top:calc(var(--header-h) + 2.2rem);padding-bottom:3.4rem}.fold-space{max-width:23rem;width:82%;margin:0 auto}.folds a{min-height:49px}h1{font-size:clamp(3.65rem,14vw,6rem)}}
 @media(prefers-reduced-motion:no-preference){
   :global(html:not([data-intro])) .identity>*{animation:rise-in .52s var(--ease-out) backwards}
   :global(html:not([data-intro])) .identity h1{animation-delay:.06s}
   :global(html:not([data-intro])) .identity :is(h2,.summary){animation-delay:.13s}
   :global(html:not([data-intro])) .folds{animation:fold-in .65s var(--ease-out) backwards}
-  :global(html[data-intro="pending"]) .wordmark{opacity:0}
-  :global(html[data-intro="playing"]) .wordmark{
-    --name-hold:1.62s;
-    animation:place-name calc(var(--intro-duration) - var(--name-hold) - .12s) var(--name-hold) cubic-bezier(.45,0,.15,1) backwards,
-              name-ink .3s ease-out backwards;
+  :global(html[data-intro="pending"]) :is(.wordmark,.folds){opacity:0}
+  :global(html[data-intro="playing"]) :is(.wordmark,.folds){
+    animation:settle var(--intro-duration) both;
   }
-  @keyframes place-name{
-    from{transform:translate(var(--name-x),var(--name-y)) scale(.82)}
-    to{transform:none}
+  :global(html[data-intro="playing"]) .wordmark{
+    animation:settle var(--intro-duration) both, name-ink .24s ease-out backwards;
+  }
+  :global(html[data-intro="playing"]) .folds a{
+    animation:arrive .58s var(--arrival-delay,0s) cubic-bezier(.19,.8,.24,1) backwards;
+  }
+  .folds a:nth-child(1){--arrival-x:-32vw;--arrival-y:-8vh;--arrival-angle:-8deg}
+  .folds a:nth-child(2){--arrival-x:28vw;--arrival-y:0;--arrival-angle:6deg;--arrival-delay:.07s}
+  .folds a:nth-child(3){--arrival-x:-6vw;--arrival-y:22vh;--arrival-angle:-4deg;--arrival-delay:.14s}
+  @keyframes arrive{
+    from{opacity:0;translate:var(--arrival-x) var(--arrival-y);rotate:var(--arrival-angle)}
+    to{opacity:1;translate:0 0;rotate:0deg}
+  }
+  @keyframes settle{
+    0%,32%{translate:var(--intro-x) var(--intro-y);scale:var(--intro-scale);animation-timing-function:cubic-bezier(.44,0,.16,1)}
+    94%,100%{translate:none;scale:none}
   }
   @keyframes name-ink{from{opacity:0}}
   @keyframes rise-in{from{opacity:0;transform:translateY(12px)}}
   @keyframes fold-in{from{opacity:0;transform:perspective(850px) rotateY(-23deg) rotate(-10deg)}}
-}
-@media(prefers-reduced-motion:no-preference) and (max-height:469px){
-  :global(html[data-intro="playing"]) .wordmark{--name-hold:2.24s}
 }
 </style>

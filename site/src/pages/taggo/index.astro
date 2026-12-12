@@ -4,8 +4,6 @@
 // Not used (unverified): interview and usability-test counts, rider segments
 // and percentages, market statistics, ratings, booking-time or revenue
 // outcomes, screen and component counts, the "Arabic-first" claim.
-import AppPlayback from '../../components/AppPlayback.astro';
-import taggoPoster from '../../assets/taggo/prototype-home.png';
 import CaseStudy from '../../layouts/CaseStudy.astro';
 import Chapter from '../../components/case/Chapter.astro';
 import Notes from '../../components/case/Notes.astro';
@@ -35,6 +33,10 @@ import aiAssistant from '../../assets/taggo/more/ai-assistant.png';
 
 const project = projects[0];
 const base = import.meta.env.BASE_URL;
+const prototypeUrl = 'https://www.figma.com/proto/rX7tPJ4gCV9VZ6k12W1fKv/TaGGo-App-V1?node-id=1-18&p=f&viewport=1255%2C233%2C1&t=xgLb5f7WikLDLgJ5-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=1%3A18&page-id=0%3A1';
+const embedUrl = new URL(prototypeUrl);
+embedUrl.hostname = 'embed.figma.com';
+embedUrl.searchParams.set('embed-host', 'draj.me');
 
 const decisions = [
   { id: 'fare', title: 'Show the fare before the rider books' },
@@ -87,9 +89,10 @@ const rideCaptions = [
   headerScreens={project.screens}
   next={{ href: `${base}trading/`, name: 'Trading app', promise: projects[1].promise }}
 >
-  <AppPlayback slot="header-media" poster={taggoPoster} title="the Taggo Live Ride walkthrough"
-    file="/media/taggo-live-ride" preload="metadata"
-    external="https://www.figma.com/proto/rX7tPJ4gCV9VZ6k12W1fKv/TaGGo-App-V1?page-id=0%3A1&node-id=1-18&starting-point-node-id=1%3A18&scaling=scale-down" />
+  <figure class="taggo-prototype" slot="header-media">
+    <iframe src={embedUrl.href} title="Interactive Taggo app prototype" width="600" height="780" allowfullscreen></iframe>
+    <figcaption><a href={prototypeUrl} target="_blank" rel="noopener noreferrer">Open prototype in Figma ↗</a></figcaption>
+  </figure>
   <Chapter id="product" title="The product and my role">
     <p>
       On the customer home screen, “Where to?” starts a ride. The service tiles lead to cargo, car recovery, bike delivery and rental. I gave each service an illustration and a short label so a rider can recognise the right entry point before entering an address. Drivers use a separate app to accept and complete the job.
@@ -253,3 +256,15 @@ const rideCaptions = [
     </ul>
   </Chapter>
 </CaseStudy>
+
+<style>
+  .taggo-prototype { width:100%; }
+  .taggo-prototype iframe {
+    display:block;
+    width:100%;
+    height:clamp(30rem,78svh,54rem);
+    border:0;
+  }
+  .taggo-prototype figcaption { text-align:center; }
+  .taggo-prototype a { display:inline-flex;align-items:center;min-height:44px;font-size:.875rem;text-underline-offset:.25em; }
+</style>
