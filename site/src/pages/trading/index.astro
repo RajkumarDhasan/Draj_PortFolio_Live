@@ -1,0 +1,157 @@
+---
+// Trading app: a documented design exploration, not a claim about a launched app.
+// Sources: Design-Practice Direction C screens and the linked product-design
+// audits, bilingual strategy and 360 px correction report.
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import Chapter from '../../components/case/Chapter.astro';
+import Screens from '../../components/case/Screens.astro';
+import Notes from '../../components/case/Notes.astro';
+import Callout from '../../components/case/Callout.astro';
+import { projects } from '../../data/projects';
+
+import homeEn from '../../assets/trading/home-en.png';
+import marketsEn from '../../assets/trading/markets-en.png';
+import searchEn from '../../assets/trading/search-en.png';
+import searchEmpty from '../../assets/trading/search-empty.png';
+import detailEn from '../../assets/trading/detail-en.png';
+import homeAr from '../../assets/trading/home-ar.png';
+import detailAr from '../../assets/trading/detail-ar.png';
+
+const project = projects[1];
+const base = import.meta.env.BASE_URL;
+const decisions = [
+  { id: 'orientation', title: 'Give the investor a clear starting point' },
+  { id: 'discovery', title: 'Make the right security easy to identify' },
+  { id: 'price', title: 'Put context around every price' },
+  { id: 'arabic', title: 'Design financial information in both directions' },
+];
+const chapters = [
+  { id: 'brief', title: 'The challenge' },
+  ...decisions,
+  { id: 'system', title: 'A system that can scale' },
+  { id: 'next', title: 'What comes next' },
+];
+---
+
+<CaseStudy
+  project={project}
+  lead="Making UAE market research feel clear enough to trust: personal position, exchange context and stock detail in one bilingual mobile experience."
+  meta={[
+    { label: 'Project', value: 'Mobile trading app exploration' },
+    { label: 'Markets', value: 'Abu Dhabi (ADX) and Dubai (DFM)' },
+    { label: 'My role', value: 'Product design, UX architecture and interface system' },
+    { label: 'Stage', value: 'Design exploration and prototype review' },
+  ]}
+  note="These are Figma design explorations, not a launched app. All balances, prices and charts shown here are illustrative; live market data and trading execution have not been verified."
+  designed={[
+    'A mobile foundation for Home, Markets, Search and Stock Detail',
+    'English and Arabic layouts with financial values kept readable in both directions',
+    'Search recovery states and a six-range price-history component',
+    'Responsive specimens at 440 px and 360 px for core screens',
+  ]}
+  decisions={decisions}
+  chapters={chapters}
+  headerScreens={[{ image: homeEn, alt: 'Trading app home design with sample portfolio value, ADX and DFM market context and a watchlist.' }]}
+  next={{ href: `${base}theevents/`, name: 'TheEvents', promise: projects[2].promise }}
+>
+  <Chapter id="brief" title="The challenge" lead="Financial screens have to make the meaning of a number clear before they make it exciting.">
+    <p>
+      The starting design contained a broad set of investing screens. The foundation needed a simpler answer to four questions:
+      How am I doing? Which market am I looking at? Is this the right security? How current is this price?
+      The design work focused on those decisions across ADX and DFM, for both newer and more experienced investors.
+    </p>
+    <p>
+      I explored three information hierarchies and advanced the direction that connects personal holdings to market context,
+      then to deeper research. It keeps a useful first screen without forcing every metric into the same view.
+    </p>
+    <div class="decision-map" aria-label="Experience structure">
+      <div><span>01</span><strong>My position</strong><small>What has changed?</small></div>
+      <div><span>02</span><strong>The market</strong><small>Which exchange and session?</small></div>
+      <div><span>03</span><strong>The security</strong><small>Is this the company I intended?</small></div>
+      <div><span>04</span><strong>The evidence</strong><small>How should I read this price?</small></div>
+    </div>
+    <Callout>The direction is a design hypothesis. It has not been presented as a measured improvement in investing behaviour.</Callout>
+  </Chapter>
+
+  <Chapter id="orientation" label="Decision 01" title="Give the investor a clear starting point" lead="Separate personal value from the market’s movement.">
+    <Notes items={[
+      { term: 'The tension', text: 'Portfolio balance, exchange indices and watchlist prices can look like one undifferentiated stream of figures.' },
+      { term: 'The design move', text: 'A contained personal-value card leads. ADX and DFM have their own market snapshot, followed by a compact watchlist.' },
+      { term: 'Why it matters', text: 'The first screen establishes what belongs to the person, what belongs to the market, and where to go next.' },
+    ]} />
+    <Screens items={[
+      { image: homeEn, alt: 'English Home layout with a sample portfolio card, ADX and DFM rows and a watchlist.', title: 'Home · English', caption: 'Personal value first, exchange context second, followed by the investor’s watchlist.' },
+      { image: marketsEn, alt: 'Markets layout with ADX and DFM controls, session status and company exploration.', title: 'Markets · DFM', caption: 'The selected exchange, market session and index are explicit before a company is explored.' },
+    ]} />
+  </Chapter>
+
+  <Chapter id="discovery" label="Decision 02" title="Make the right security easy to identify" lead="A company name alone is not enough when two exchanges are in scope.">
+    <Notes items={[
+      { term: 'The tension', text: 'A search result can be mistaken for the right instrument if its symbol and exchange are hidden or ambiguous.' },
+      { term: 'The design move', text: 'Results identify company, symbol and venue together. An empty result explains what to try and offers a route back into markets.' },
+      { term: 'Still to verify', text: 'Search behaviour, provider coverage, Arabic queries and network recovery require a working build and task-based validation.' },
+    ]} />
+    <Screens items={[
+      { image: searchEn, alt: 'Trading app search design showing a company result with identifying market information.', title: 'Identify before opening', caption: 'The result carries the information needed to distinguish the intended security.' },
+      { image: searchEmpty, alt: 'No matching securities state with clear search and explore markets actions.', title: 'A useful dead end', caption: 'No result is a recoverable state, not a blank screen or a false zero price.' },
+    ]} />
+  </Chapter>
+
+  <Chapter id="price" label="Decision 03" title="Put context around every price" lead="A quote needs its exchange, session, comparison basis and time scale nearby.">
+    <Notes items={[
+      { term: 'The tension', text: 'A prominent price or positive chart can imply real-time certainty when the data is delayed, closed or illustrative.' },
+      { term: 'The design move', text: 'Stock Detail places the security identity and quote above a separate market-status block, then a labelled history with date and price scale.' },
+      { term: 'The system', text: 'One price-history component covers 1D, 1W, 1M, 3M, 1Y and 5Y variants, each with its own sample path and labels.' },
+    ]} />
+    <Screens items={[
+      { image: detailEn, alt: 'Stock Detail design with company identity, illustrative price, DFM closed status and one-month chart.', title: 'Stock Detail', caption: 'Security, quote, market state and sample history are visually distinct.' },
+    ]} />
+    <Callout>The period variants are reviewable designs. Chart-range interactions, live updates and data entitlements remain unverified.</Callout>
+  </Chapter>
+
+  <Chapter id="arabic" label="Decision 04" title="Design financial information in both directions" lead="Mirror the interface while preserving the meaning and order of financial data.">
+    <p>
+      Arabic is more than a translated label set. Navigation and alignment move to the right; ticker symbols, Western-digit values,
+      percentages and chart chronology need deliberate treatment. The paired layouts make those decisions visible early,
+      before implementation choices harden.
+    </p>
+    <Screens items={[
+      { image: homeAr, alt: 'Arabic RTL Home design with right-aligned market content and left-to-right financial figures.', title: 'Home · Arabic', caption: 'Navigation and text alignment mirror; amounts retain a readable numeric order.' },
+      { image: detailAr, alt: 'Arabic RTL Stock Detail design with company information, quote and a chronological chart.', title: 'Stock Detail · Arabic', caption: 'The chart keeps time in order while its surrounding layout follows Arabic reading direction.' },
+    ]} />
+    <Callout>These are Arabic design specimens. Native-language review, screen-reader checks and runtime RTL behaviour are still needed.</Callout>
+  </Chapter>
+
+  <Chapter id="system" title="A system that can scale" lead="The value of the exploration is in the rules behind the screens.">
+    <p>
+      The foundation uses shared layout and component decisions across Home, Markets, Search and Detail. The price-history
+      ranges form one variant set, rather than six unrelated screens. English and Arabic core views were also checked at
+      both 440 px and 360 px widths to catch clipping, wrapping and mixed-direction number issues before handoff.
+    </p>
+    <p>
+      This made the next design conversations concrete: which market data is licensed, how fresh it is, whether trading is
+      real or simulated, and what financial language needs expert review. The case study shows the decision architecture,
+      while those product and integration choices remain open.
+    </p>
+  </Chapter>
+
+  <Chapter id="next" title="What comes next" lead="Validate comprehension before treating the exploration as a finished product.">
+    <ul>
+      <li>Task-test the hierarchy with beginner and experienced investors.</li>
+      <li>Review Arabic terminology and mixed-direction financial values with native readers.</li>
+      <li>Verify live data, stale and missing states, and chart interaction in a runnable build.</li>
+      <li>Define the brokerage model and order lifecycle before presenting trading as an executable flow.</li>
+    </ul>
+    <Callout>No conversion, speed or investment outcome is claimed from these design specimens.</Callout>
+  </Chapter>
+</CaseStudy>
+
+<style>
+  .decision-map { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; margin: 2.5rem 0; }
+  .decision-map div { display: flex; flex-direction: column; min-height: 10rem; padding: 1rem; border: 1px solid var(--paper-line); border-radius: 1rem; background: var(--paper-raised); }
+  .decision-map span { font-size: .75rem; font-weight: 700; letter-spacing: .08em; color: #126b9b; }
+  .decision-map strong { margin-top: auto; font-size: 1rem; color: var(--paper-ink); }
+  .decision-map small { margin-top: .35rem; line-height: 1.35; color: var(--paper-soft); }
+  @media (max-width: 850px) { .decision-map { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .decision-map { grid-template-columns: 1fr 1fr; gap: .5rem; } .decision-map div { min-height: 8rem; padding: .75rem; } }
+</style>

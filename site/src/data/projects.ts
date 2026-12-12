@@ -1,4 +1,4 @@
-// Homepage summaries for the three projects.
+// Homepage summaries in the order the work is presented.
 // Every statement here is either confirmed by Rajkumar or visible in the
 // design files. Unverified claims from the old site (research counts,
 // ratings, speed or revenue outcomes, design-system counts) are not used.
@@ -8,11 +8,14 @@ import theeventsLogo from '../assets/logos/theevents.png';
 import { taggoSteps } from './taggo';
 import eventsHome from '../assets/theevents/buyer/01-home.png';
 import nomaBuilder from '../assets/noma/builder-en-04.png';
+import tradingHome from '../assets/trading/home-en.png';
+import tradingMarkets from '../assets/trading/markets-en.png';
+import tradingDetail from '../assets/trading/detail-en.png';
 
 export type Screen = { image: ImageMetadata; alt: string };
 
 export type ProjectSummary = {
-  slug: 'taggo' | 'theevents' | 'noma';
+  slug: 'taggo' | 'trading' | 'theevents' | 'esanad' | 'noma';
   name: string;
   logo?: ImageMetadata;
   category: string;
@@ -49,6 +52,27 @@ export const projects: ProjectSummary[] = [
     transitionName: 'taggo-device',
   },
   {
+    slug: 'trading',
+    name: 'Trading app',
+    category: 'Fintech · UAE markets',
+    status: 'Design exploration',
+    promise: 'A clearer way to understand a portfolio, explore ADX and DFM, and research a stock before acting.',
+    role: 'Product design · English and Arabic',
+    decisions: [
+      'Separate personal value from market context',
+      'Show venue, session and data freshness next to prices',
+      'Keep financial figures readable in Arabic layouts',
+    ],
+    accent: '#75c7f4',
+    onAccent: '#112034',
+    screens: [
+      { image: tradingHome, alt: 'Trading app English home design with portfolio, UAE market snapshot and watchlist.' },
+      { image: tradingMarkets, alt: 'Trading app Markets design with ADX and DFM selection and market status.' },
+      { image: tradingDetail, alt: 'Trading app stock detail design with quote, market status and sample price history.' },
+    ],
+    transitionName: 'trading-device',
+  },
+  {
     slug: 'theevents',
     name: 'TheEvents',
     logo: theeventsLogo,
@@ -70,6 +94,19 @@ export const projects: ProjectSummary[] = [
       },
     ],
     transitionName: 'theevents-device',
+  },
+  {
+    slug: 'esanad',
+    name: 'eSanad',
+    category: 'Product design',
+    status: 'In progress',
+    promise: 'A new product story is taking shape. The case study will follow as the work develops.',
+    role: 'Case study in progress',
+    decisions: [],
+    accent: '#b8a2ff',
+    onAccent: '#17130f',
+    screens: [],
+    transitionName: 'esanad-device',
   },
   {
     slug: 'noma',

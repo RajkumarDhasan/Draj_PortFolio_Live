@@ -3,13 +3,13 @@ import Base from '../layouts/Base.astro';
 import IntroHead from '../components/IntroHead.astro';
 import Intro from '../components/Intro.astro';
 import Hero from '../components/Hero.astro';
-import ProjectScene from '../components/ProjectScene.astro';
+import ProjectDeck from '../components/ProjectDeck.astro';
 import { projects, contact } from '../data/projects';
 ---
 
 <Base
   title="Rajkumar Portfolio | Product Designer"
-  description="Product design across websites and apps. Explore the decisions behind Taggo, TheEvents and Noma, and website work including ClinicClick."
+  description="Rajkumar Dhasan's product design portfolio: Taggo, a UAE trading app exploration, TheEvents, eSanad and Noma. Explore the decisions behind each project."
   home
 >
   <IntroHead slot="head" />
@@ -20,13 +20,12 @@ import { projects, contact } from '../data/projects';
     <div class="wrap work__head">
       <h2 id="work-title" class="section-title">Selected work</h2>
       <p class="section-lead section-lead--desktop">
-        Three detailed product case studies, alongside website work for Taggo, TheEvents and
-        <a href="https://clinicclick.ae/" target="_blank" rel="noopener noreferrer">ClinicClick</a>. Explore the
-        decisions, flows and systems behind the work.
+        Five projects, from shipped products to work in progress. Select a card to explore the design decisions;
+        the Trading app offers a closer look at financial clarity across English and Arabic.
       </p>
-      <p class="section-lead section-lead--mobile">Product design across websites and apps. Explore three case studies.</p>
+      <p class="section-lead section-lead--mobile">Five projects. Explore the design decisions behind the work.</p>
     </div>
-    {projects.map((project, index) => <ProjectScene project={project} index={index} />)}
+    <div class="wrap"><ProjectDeck projects={projects} /></div>
   </section>
 
   <section id="contact" class="contact" aria-labelledby="contact-title">
@@ -52,13 +51,13 @@ import { projects, contact } from '../data/projects';
 <script>
   import { runIntro } from '../scripts/intro';
   import { revealHero } from '../scripts/hero';
-  import { initScenes } from '../scripts/scene';
+  import { initProjectDeck } from '../scripts/projectDeck';
 
   document.documentElement.classList.add('js-ready');
   // The hero and scenes start as the intro opens (or at once when there is no intro).
   runIntro(() => {
     revealHero();
-    initScenes();
+    initProjectDeck();
   });
 </script>
 
