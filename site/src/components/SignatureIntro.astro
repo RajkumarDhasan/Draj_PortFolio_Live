@@ -1,10 +1,17 @@
-<div class="signature-intro" aria-hidden="true"><div>Draj <i>Kumar</i><span></span></div></div>
+<div class="intro" aria-hidden="true">
+  <div class="ribbon ribbon--back">Product design <i>↗</i> Product design</div>
+  <div class="ribbon ribbon--front">Interaction <i>↗</i> Interaction</div>
+  <div class="signature">Draj <em>Kumar</em></div>
+</div>
 <style>
-.signature-intro{display:none}
+.intro{display:none}
 @media(prefers-reduced-motion:no-preference){
-:global(html[data-intro]) .signature-intro{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:#181824;color:#f4f0e8;pointer-events:none;animation:open-cover .46s cubic-bezier(.75,0,.18,1) .48s both}
-.signature-intro div{position:relative;font:530 clamp(3.5rem,8vw,7rem)/1 var(--font-display);letter-spacing:-.075em;animation:signature .4s ease-out both}
-.signature-intro i{font-family:Georgia,serif;font-weight:400}.signature-intro span{position:absolute;left:0;right:0;bottom:-.12em;height:3px;background:#fc654c;transform-origin:left;animation:rule-in .42s ease-out both}
-@keyframes rule-in{from{transform:scaleX(0)}}@keyframes signature{from{opacity:0;transform:perspective(400px) rotateX(-25deg) translateY(12px)}}@keyframes open-cover{to{clip-path:inset(0 0 100%);visibility:hidden}}
+:global(html[data-intro]) .intro{display:grid;place-items:center;position:fixed;inset:0;overflow:hidden;z-index:90;background:#171820;perspective:850px;color:#fff9f0;pointer-events:none;animation:lift .42s cubic-bezier(.76,.01,.24,1) .92s both}
+.ribbon{position:absolute;white-space:nowrap;line-height:.98;font:530 clamp(3.3rem,10vw,10rem)/1 var(--font-display);letter-spacing:-.065em;padding:.06em .4em .13em;color:#171820;backface-visibility:hidden}
+.ribbon i{font-style:normal;font-size:.7em}.ribbon--back{background:#ada2ff;animation:ribbon-back .8s cubic-bezier(.45,0,.3,1) both}.ribbon--front{background:#ffa48d;animation:ribbon-front .85s cubic-bezier(.45,0,.3,1) both}
+.signature{position:relative;font:530 clamp(3.5rem,8vw,8rem)/1 var(--font-display);letter-spacing:-.075em;animation:lock .4s var(--ease-out) .52s backwards}.signature em{font-family:Georgia,serif;font-weight:400}
+@keyframes ribbon-back{0%{transform:translate3d(-65%,-65%,-160px) rotateZ(-23deg) rotateY(38deg)}40%{transform:translate3d(-4%,-55%,-75px) rotateZ(-16deg)}100%{transform:translate3d(85%,-220%,50px) rotateZ(-20deg);opacity:0}}
+@keyframes ribbon-front{0%{transform:translate3d(75%,60%,-100px) rotateZ(14deg) rotateX(-40deg)}42%{transform:translate3d(0,28%,15px) rotateZ(12deg)}100%{transform:translate3d(-90%,170%,120px) rotateZ(19deg);opacity:0}}
+@keyframes lock{from{opacity:0;transform:rotateX(32deg) translateY(.18em)}}@keyframes lift{to{clip-path:inset(0 0 100%);visibility:hidden}}
 }
 </style>

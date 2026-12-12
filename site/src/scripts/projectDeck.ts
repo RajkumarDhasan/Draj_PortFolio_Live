@@ -9,12 +9,25 @@ export function initProjectDeck(): void {
   const live = deck.querySelector<HTMLElement>('[data-deck-live]');
   if (!cards.length) return;
 
+  const rolling = deck.hasAttribute('data-rolling');
+  const summaries = deck.querySelectorAll<HTMLElement>('[data-project-summary]');
+  let turns = 0;
   let current = 0;
   let touchStartX = 0;
   let touchStartY = 0;
 
   const show = (index: number, announce = true) => {
-    current = (index + cards.length) % cards.length;
+    const target = (index + cards.length) % cards.length;
+    if (rolling) {
+      // Pick the shortest arc, including the last-to-first seam.
+      let delta = target - current;
+      if (delta > cards.length / 2) delta -= cards.length;
+      if (delta < -cards.length / 2) delta += cards.length;
+      turns += delta;
+      deck.style.setProperty('--rotation', `${-turns * 360 / cards.length}deg`);
+      summaries.forEach((summary, i) => { summary.hidden = i !== target; });
+    }
+    current = target;
     cards.forEach((card, i) => {
       const active = i === current;
       card.dataset.active = String(active);
@@ -39,14 +52,21 @@ export function initProjectDeck(): void {
   previous?.addEventListener('click', () => show(current - 1));
   next?.addEventListener('click', () => show(current + 1));
   deck.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowRight') { event.preventDefault(); show(current + 1); }
-    if (event.key === 'ArrowLeft') { event.preventDefault(); show(current - 1); }
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+    const focus = document.activeElement;
+    const fromPicker = picks.some(pick => pick === focus);
+    const fromCard = cards[current].contains(focus);
+    event.preventDefault();
+    show(current + (event.key === 'ArrowRight' ? 1 : -1));
+    if (fromPicker) picks[current]?.focus({ preventScroll: true });
+    if (fromCard) cards[current].querySelector('a')?.focus({ preventScroll: true });
   });
-  deck.addEventListener('touchstart', (event) => {
+  const swipeArea = deck.querySelector<HTMLElement>('[data-deck-stage]') ?? deck;
+  swipeArea.addEventListener('touchstart', (event) => {
     touchStartX = event.changedTouches[0]?.screenX ?? 0;
     touchStartY = event.changedTouches[0]?.screenY ?? 0;
   }, { passive: true });
-  deck.addEventListener('touchend', (event) => {
+  swipeArea.addEventListener('touchend', (event) => {
     const changeX = (event.changedTouches[0]?.screenX ?? 0) - touchStartX;
     const changeY = (event.changedTouches[0]?.screenY ?? 0) - touchStartY;
     if (Math.abs(changeX) > 55 && Math.abs(changeX) > Math.abs(changeY) * 1.4) show(current + (changeX < 0 ? 1 : -1));

@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import Device from '../../components/Device.astro';
+import { projects } from '../../data/projects';
+---
+<Base title="Work — Draj Kumar" description="Browse Draj Kumar’s product design case studies in mobility, finance, commerce and ordering." current="work">
+  <section class="collection wrap" data-project-deck data-rolling aria-label="Project collection">
+    <header><h1>Selected <i>work</i></h1><div class="arrows"><button data-deck-prev aria-label="Previous project">←</button><button data-deck-next aria-label="Next project">→</button></div></header>
+    <div class="stage" data-deck-stage><ol class="drum">{projects.map((p,i)=>
+      <li data-deck-card data-active={i===0?'true':'false'} style={`--position:${i*360/projects.length}deg;--stock:${p.accent};--ink-on-stock:${p.onAccent}`}>
+        <a class="jacket" href={`/${p.slug}/`} aria-label={`Open ${p.name} ${p.slug==='esanad'?'preview':'case study'}`}>
+          <div class="jacket-head"><p>{p.category}</p><span aria-hidden="true">↗</span></div>
+          <h2>{p.name}</h2>
+          {p.screens[0] ? <div class="device-slot"><Device decorative steps={[p.screens[0]]} sensor={p.slug==='taggo'||p.slug==='trading'} mode="static" sizes="170px" eager={i===0}/></div> : <div class="pending"><i>In progress</i></div>}
+        </a>
+      </li>)}</ol></div>
+    <div class="controls" role="group" aria-label="Select a project">{projects.map((p,i)=><button data-deck-pick={i} aria-label={`Show ${p.name}`} aria-current={i===0?'true':undefined}>{p.name}</button>)}</div>
+    <div class="descriptions">{projects.map((p,i)=><section data-project-summary hidden={i!==0}><div><p>{p.role}</p><h2>{p.promise}</h2></div><a href={`/${p.slug}/`}>{p.slug==='esanad'?'Open preview':'Read case study'} ↗</a></section>)}</div>
+    <p class="visually-hidden" aria-live="polite" data-deck-live></p>
+  </section>
+</Base>
+<script>
+import { initProjectDeck } from '../../scripts/projectDeck';
+initProjectDeck();
+</script>
+<style>
+.collection{padding-block:calc(var(--header-h) + clamp(2rem,4vw,4rem)) 4rem;--card-w:clamp(13.5rem,40vw,29rem);--card-h:clamp(23rem,39vw,30rem);--radius:calc(var(--card-w) * .82)}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem}
+h1{font:520 clamp(3rem,6vw,6rem)/1 var(--font-display);letter-spacing:-.065em}h1 i,.pending i{font-family:Georgia,serif;font-weight:400}
+button{cursor:pointer;background:transparent;border:0;color:var(--ink);min-height:46px}.arrows{display:flex;gap:.5rem}.arrows button{border:1px solid var(--line);border-radius:50%;width:46px;font-size:1.25rem}.arrows button:hover{background:var(--ink);color:var(--stage)}
+.drum{list-style:none;padding:0;margin:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}.jacket{display:flex;flex-direction:column;align-items:center;height:var(--card-h);padding:clamp(1rem,1.6vw,1.6rem);background:var(--stock);color:var(--ink-on-stock);text-decoration:none;overflow:hidden;position:relative;isolation:isolate}.jacket::before{content:'';position:absolute;inset:44% -30% -35% 23%;background:color-mix(in srgb,var(--stock) 89%,var(--ink-on-stock));transform:rotate(-24deg);z-index:-1}
+.jacket-head{display:flex;width:100%;align-items:center;justify-content:space-between;font-size:.76rem;font-weight:600;letter-spacing:.04em}.jacket h2{font:600 clamp(2.15rem,4vw,4rem)/1.1 var(--font-display);letter-spacing:-.065em;margin:.2em 0 .25em;align-self:start}.device-slot{--device-w:calc((var(--card-h) - 9.5rem) * .477);flex:1;display:grid;place-items:center}.pending{flex:1;display:grid;place-items:center;font-size:2.1rem}
+.is-enhanced .stage{height:calc(var(--card-h) + 3rem);position:relative;display:grid;place-items:center;perspective:2400px;overflow:clip;border-block:1px solid var(--line)}
+.is-enhanced .drum{width:var(--card-w);height:var(--card-h);position:relative;display:block;transform-style:preserve-3d;transform:translateZ(calc(-1 * var(--radius))) rotateY(var(--rotation,0deg));transition:transform .52s cubic-bezier(.22,.78,.24,1);touch-action:pan-y}
+.is-enhanced .drum li{position:absolute;inset:0;transform:rotateY(var(--position)) translateZ(var(--radius));backface-visibility:hidden}
+.is-enhanced .drum li:not([data-active=true]) .jacket{filter:brightness(.76)}.jacket:focus-visible{outline-offset:-5px}
+.controls{display:flex;gap:1rem;overflow-x:auto;align-items:center;justify-content:center;padding:.65rem 0;border-bottom:1px solid var(--line)}.controls button{font-weight:600;font-size:.88rem;padding:0 .25rem;white-space:nowrap;color:var(--ink-muted)}.controls button[aria-current]{color:var(--ink);box-shadow:inset 0 -2px var(--signal)}
+.descriptions section:not([hidden]){display:flex;justify-content:space-between;gap:1.25rem;align-items:center;padding:1.6rem 0}.descriptions p{color:var(--ink-muted);font-size:.83rem}.descriptions h2{font:500 clamp(1.25rem,2.2vw,2rem)/1.25 var(--font-display);max-width:42ch;letter-spacing:-.035em;margin-top:.5rem}.descriptions a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:.9rem;white-space:nowrap;text-underline-offset:.3em}
+.collection:not(.is-enhanced) :is(.controls,.arrows,.descriptions){display:none}
+@media(max-width:650px){.collection{--card-w:clamp(12.5rem,62vw,22rem);--card-h:23rem}.controls{justify-content:start;gap:.8rem}.descriptions section:not([hidden]){display:grid;gap:.5rem}.is-enhanced .stage{perspective:750px}}
+@media(prefers-reduced-motion:reduce){.is-enhanced .drum{transition:none}}
+</style>

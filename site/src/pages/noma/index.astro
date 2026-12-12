@@ -4,6 +4,7 @@
 // in English and Arabic, LTR/RTL components, variable-driven prototype).
 // Not used (unverified): café visits, interviews, personas with quotes,
 // the client's location, component and variable counts.
+import PrototypeFilm from '../../components/PrototypeFilm.astro';
 import CaseStudy from '../../layouts/CaseStudy.astro';
 import Chapter from '../../components/case/Chapter.astro';
 import Notes from '../../components/case/Notes.astro';
@@ -27,6 +28,7 @@ const decisions = [
   { id: 'rtl', title: 'Build reading direction into the components' },
 ];
 const chapters = [
+  { id: 'walkthrough', title: 'Watch the pickup journey' },
   { id: 'product', title: 'The product and my role' },
   ...decisions,
   { id: 'system', title: 'Design system and prototype' },
@@ -84,6 +86,8 @@ const statesAr = stateText.map(([title, caption, alt], i) => ({ image: pick(`sta
   headerScreens={project.screens}
   next={{ href: `${base}taggo/`, name: 'Taggo', promise: projects[0].promise }}
 >
+  <PrototypeFilm slot="feature" id="walkthrough" title="From cup to pickup" description="Follow a flat white from its default recipe to a confirmed order at Noma Jumeirah. The walkthrough uses the original English ordering screens." file="/media/noma-pickup" poster={pick('builder-en-01')}
+    steps={[{"time":0,"label":"Build a flat white","detail":"Review the default recipe and add it to the order for AED 22."},{"time":3.6,"label":"See the confirmation","detail":"The menu confirms that the flat white was added. Open Orders."},{"time":7.2,"label":"Review the bag","detail":"Check the flat white, Spanish lattes, quantities and total before checkout."},{"time":10.8,"label":"Confirm pickup","detail":"Review the Jumeirah store, pickup name and payment method, then place the order."},{"time":14.4,"label":"Keep the reference","detail":"The receipt confirms the pickup and displays order reference NOMA-2048."}]} />
   <Chapter id="product" title="The product and my role">
     <p>
       Noma is a pickup ordering app for a coffee shop. Customers browse the menu by category or mood, or build their own

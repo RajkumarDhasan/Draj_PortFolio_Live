@@ -1,7 +1,5 @@
 ---
 import Device from './Device.astro';
-import { Image } from 'astro:assets';
-import car from '../assets/taggo/taggo-car.png';
 import type { ProjectSummary } from '../data/projects';
 const { projects } = Astro.props as {projects:ProjectSummary[]};
 ---
@@ -9,11 +7,10 @@ const { projects } = Astro.props as {projects:ProjectSummary[]};
   <div class="controls"><div class="index" role="group" aria-label="Choose a project">
     {projects.map((p,i)=><button type="button" data-deck-pick={i} aria-label={`Show ${p.name}`} aria-current={i===0?'true':undefined}>{p.name}</button>)}
   </div><div class="arrows"><button data-deck-prev aria-label="Previous project">←</button><button data-deck-next aria-label="Next project">→</button></div></div>
-  <ol class="plates">{projects.map((p,i)=><li class:list={['plate',p.slug]} style={`--stock:${p.accent};--print:${p.onAccent}`} data-deck-card data-active={i===0?'true':'false'}>
+  <ol class="plates" data-deck-stage>{projects.map((p,i)=><li class:list={['plate',p.slug]} style={`--stock:${p.accent};--print:${p.onAccent}`} data-deck-card data-active={i===0?'true':'false'}>
     <div class="caption"><p class="category">{p.category}</p><h3>{p.name}</h3><p class="pitch">{p.promise}</p><p class="role">{p.role}</p><a data-deck-link href={`/${p.slug}/`}>{p.slug==='esanad'?'Project preview':'Read case study'} <span aria-hidden="true">↗</span></a></div>
     <div class="art">
       {p.screens[0] ? <>
-        {p.slug==='taggo' && <Image class="car" src={car} alt="" widths={[240,480]} sizes="22vw" loading="lazy" />}
         {p.screens[1] && p.slug!=='taggo' && <div class="companion"><Device steps={[p.screens[1]]} mode="static" decorative /></div>}
         <div class="lead-phone"><Device sensor={p.slug==='taggo'||p.slug==='trading'} transition={p.transitionName} steps={[p.screens[0]]} mode="static" sizes="(max-width:600px) 54vw, 240px" /></div>
       </> : <em>In progress</em>}
@@ -25,8 +22,8 @@ const { projects } = Astro.props as {projects:ProjectSummary[]};
 .controls,.index,.arrows{display:flex;align-items:center}.controls{justify-content:space-between;border-top:1px solid var(--line);margin-bottom:.9rem;gap:.6rem}.index{overflow:auto;scrollbar-width:thin;gap:clamp(.5rem,2vw,2rem)}.controls button{border:0;background:transparent;min-height:48px;cursor:pointer}.index button{position:relative;padding:.6rem .25rem;white-space:nowrap;font-size:.89rem;color:var(--ink-muted);font-weight:600}.index button[aria-current]{color:var(--ink)}.index button[aria-current]::after{content:'';position:absolute;inset:auto 0 3px;height:2px;background:var(--signal)}.arrows{gap:.15rem}.arrows button{min-width:44px;font-size:1.3rem}.controls button:hover{color:var(--signal)}
 .plates{list-style:none;perspective:1500px}.plate{display:grid;grid-template-columns:1fr 1.15fr;color:var(--print);background:var(--stock);position:relative;isolation:isolate;overflow:hidden}.plate+.plate{margin-top:1rem}.deck.is-enhanced .plate{display:none;margin:0}.deck.is-enhanced .plate[data-active=true]{display:grid;animation:turn-in .34s cubic-bezier(.18,.77,.22,1) both}
 .caption{padding:clamp(2rem,4.7vw,5rem);align-self:center;z-index:2}.category,.role{font-size:.78rem;font-weight:600}.category{text-transform:uppercase;letter-spacing:.12em}.caption h3{font:600 clamp(3rem,5.8vw,6.3rem)/.98 var(--font-display);letter-spacing:-.07em;margin:.65rem 0 1.2rem}.pitch{max-width:32ch;font-size:clamp(1rem,1.5vw,1.25rem);line-height:1.5}.role{margin:1rem 0 2rem}.caption a{display:inline-flex;align-items:center;gap:1.4rem;min-height:44px;border-bottom:1px solid;text-decoration:none;font-size:.91rem;font-weight:650}
-.art{min-height:clamp(30rem,42vw,37rem);position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate;background:color-mix(in srgb,var(--stock) 87%,white)}.art:before{content:'';position:absolute;z-index:-1;inset:9% -10% -12% 20%;transform:rotate(-18deg);background:color-mix(in srgb,var(--stock) 85%,var(--print))}.lead-phone{position:relative;width:min(40%,13.6rem);--device-w:100%;z-index:1}.car{position:absolute;width:48%;left:-6%;bottom:13%;z-index:2;filter:drop-shadow(0 12px 9px #211c152d);pointer-events:none}.taggo .lead-phone{margin-left:20%}.companion{width:min(33%,11rem);--device-w:100%;margin-right:1.5rem;transform:translateY(-1.5rem)}.art em{font:italic clamp(2rem,4vw,3.8rem)/1 Georgia,serif}.deck:not(.is-enhanced) .controls{display:none}
+.art{min-height:clamp(30rem,42vw,37rem);position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate;background:color-mix(in srgb,var(--stock) 87%,white)}.art:before{content:'';position:absolute;z-index:-1;inset:9% -10% -12% 20%;transform:rotate(-18deg);background:color-mix(in srgb,var(--stock) 85%,var(--print))}.lead-phone{position:relative;width:min(40%,13.6rem);--device-w:100%;z-index:1}.companion{width:min(33%,11rem);--device-w:100%;margin-right:1.5rem;transform:translateY(-1.5rem)}.art em{font:italic clamp(2rem,4vw,3.8rem)/1 Georgia,serif}.deck:not(.is-enhanced) .controls{display:none}
 @keyframes turn-in{from{opacity:.4;transform:translateX(2%) rotateY(-7deg) scale(.99)}}
-@media(max-width:700px){.plate{grid-template-columns:1fr}.art{grid-row:1;min-height:23rem}.lead-phone{width:9.8rem}.companion{width:7.5rem;margin-right:1rem}.caption{padding:1.65rem}.caption h3{margin-bottom:.75rem}.role{margin:.75rem 0}.car{width:40%;left:4%}.index button{font-size:.78rem}.arrows button{min-width:42px}.caption a{min-height:46px}}
+@media(max-width:700px){.plate{grid-template-columns:1fr}.art{grid-row:1;min-height:23rem}.lead-phone{width:9.8rem}.companion{width:7.5rem;margin-right:1rem}.caption{padding:1.65rem}.caption h3{margin-bottom:.75rem}.role{margin:.75rem 0}.index button{font-size:.78rem}.arrows button{min-width:42px}.caption a{min-height:46px}}
 @media(prefers-reduced-motion:reduce){.deck.is-enhanced .plate[data-active=true]{animation:none}}
 </style>

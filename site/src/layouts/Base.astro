@@ -9,7 +9,7 @@ interface Props {
   description: string;
   home?: boolean;
   /** Marks the matching header link with aria-current="page" */
-  current?: 'about' | 'contact';
+  current?: 'work' | 'about' | 'contact';
 }
 
 const { title, description, home = false, current } = Astro.props;

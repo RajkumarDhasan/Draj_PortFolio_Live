@@ -1,18 +1,17 @@
 ---
 interface Props {
   home?: boolean;
-  current?: 'about' | 'contact';
+  current?: 'work' | 'about' | 'contact';
 }
 const { home = false, current } = Astro.props;
 const base = import.meta.env.BASE_URL;
-const prefix = home ? '' : base;
 ---
 
 <header class="site-header" data-header>
   <div class="wrap site-header__inner">
     <a class="site-header__name" href={home ? '#top' : base} aria-label="Draj Kumar, home"><b class="monogram" aria-hidden="true">dk</b> Draj Kumar</a>
     <nav class="site-header__nav" aria-label="Main">
-      <a href={`${prefix}#work`} class="site-header__work">Work</a>
+      <a href={`${base}work/`} class="site-header__work" aria-current={current === 'work' ? 'page' : undefined}>Work</a>
       <a href={`${base}about/`} aria-current={current === 'about' ? 'page' : undefined}>About</a>
       <a href={`${base}contact/`} aria-current={current === 'contact' ? 'page' : undefined}>Contact</a>
     </nav>
@@ -30,11 +29,11 @@ const prefix = home ? '' : base;
 </header>
 
 <nav class="mobile-nav" aria-label="Mobile navigation" data-mobile-nav data-home={home ? 'true' : 'false'}>
-  <a href={home ? '#top' : base} data-mobile-tab="home" aria-current={home ? 'location' : undefined}>
+  <a href={home ? '#top' : base} data-mobile-tab="home" aria-current={home ? 'page' : undefined}>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z" /></svg>
     <span>Home</span>
   </a>
-  <a href={`${prefix}#work`} data-mobile-tab="work" aria-current={!home && !current ? 'page' : undefined}>
+  <a href={`${base}work/`} data-mobile-tab="work" aria-current={current === 'work' ? 'page' : (!home && !current ? 'location' : undefined)}>
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 10h18m-12-6v16" /></svg>
     <span>Work</span>
   </a>
@@ -190,24 +189,5 @@ const prefix = home ? '' : base;
     const update = () => header.classList.toggle('is-solid', window.scrollY > 8);
     update();
     window.addEventListener('scroll', update, { passive: true });
-  }
-  const mobileNav = document.querySelector<HTMLElement>('[data-mobile-nav]');
-  if (mobileNav?.dataset.home === 'true') {
-    const tabs = Array.from(mobileNav.querySelectorAll<HTMLAnchorElement>('[data-mobile-tab]'));
-    const updateTab = () => {
-      const threshold = window.innerHeight * 0.45;
-      const sections = ['work'];
-      const active = sections.find((id) => {
-        const section = document.getElementById(id);
-        return section && section.getBoundingClientRect().top <= threshold;
-      }) ?? 'home';
-      tabs.forEach((tab) => {
-        if (tab.dataset.mobileTab === active) tab.setAttribute('aria-current', 'location');
-        else tab.removeAttribute('aria-current');
-      });
-    };
-    updateTab();
-    window.addEventListener('scroll', updateTab, { passive: true });
-    window.addEventListener('resize', updateTab, { passive: true });
   }
 </script>

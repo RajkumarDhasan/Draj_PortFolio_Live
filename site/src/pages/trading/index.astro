@@ -1,4 +1,6 @@
 ---
+import PrototypeFilm from '../../components/PrototypeFilm.astro';
+import stockPoster from '../../assets/trading/frames/stock.png';
 import CaseStudy from '../../layouts/CaseStudy.astro';
 import Chapter from '../../components/case/Chapter.astro';
 import Notes from '../../components/case/Notes.astro';
@@ -19,7 +21,7 @@ const decisions=[
   {id:'wireframes',title:'From wireframe to trade ticket'},
   {id:'accessibility',title:'Design for readability and recovery'},
 ];
-const chapters=[{id:'screens',title:'Explore the interface'},...decisions,{id:'next',title:'What I would validate'}];
+const chapters=[{id:'walkthrough',title:'Watch the order ticket'},{id:'screens',title:'Explore the interface'},...decisions,{id:'next',title:'What I would validate'}];
 ---
 <CaseStudy project={project} lead="Designing the decisions between a first deposit and a first trade on the UAE’s two exchanges."
   meta={[{label:'My role',value:'Product design and UX architecture'},{label:'Markets',value:'Abu Dhabi (ADX) and Dubai (DFM)'},{label:'Languages',value:'English and Arabic'},{label:'Deliverable',value:'Figma prototype and design system'}]}
@@ -28,10 +30,14 @@ const chapters=[{id:'screens',title:'Explore the interface'},...decisions,{id:'n
   decisions={decisions} chapters={chapters}
   headerScreens={[{image:tradingGallery[7].image,alt:'Dark portfolio design with total value, performance chart and allocation.'}]}
   next={{href:'/theevents/',name:'TheEvents',promise:projects[2].promise}}>
-  <section slot="feature" class="wrap gallery-section" id="screens" aria-labelledby="gallery-heading">
+  <Fragment slot="feature">
+  <PrototypeFilm id="walkthrough" title="Inside an order ticket" description="Follow a sample ENBD order in the dark prototype. Switch from shares to a cash amount, then see what changes when the investor sets a limit price." file="/media/trading-order" poster={stockPoster}
+    steps={[{"time":0,"label":"Inspect the stock","detail":"Read the DFM quote and price history, then open Buy."},{"time":3.6,"label":"Start in shares","detail":"The market ticket shows ten shares and the estimated debit."},{"time":7.2,"label":"Enter an amount","detail":"Choose Amount to see the share budget and the estimated cost."},{"time":10.8,"label":"Set a limit","detail":"Choose Limit to add a limit price per share to the ticket."}]} />
+  <section class="wrap gallery-section" id="screens" aria-labelledby="gallery-heading">
     <p>Interactive gallery</p><h2 id="gallery-heading">Inside the trading app</h2>
     <ScreenGallery />
   </section>
+  </Fragment>
   <Chapter id="research" title="Find the points of uncertainty" lead="A number changes meaning depending on whose money it is, which exchange it comes from, and when it was last updated.">
     <p>I audited the existing Figma screens and followed their prototype paths. The Home hierarchy competed with the device’s bottom navigation. The search journey lacked a clear recovery path. A market-open label could also suggest that every quote on the screen was current.</p>
     <p>I compared the balance hierarchy, market hours and search patterns in Lightyear and Revolut. Those references helped me frame three decisions for ADX and DFM.</p>
