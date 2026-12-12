@@ -1,73 +1,107 @@
 ---
-import PrototypeFilm from '../../components/PrototypeFilm.astro';
-import stockPoster from '../../assets/trading/frames/stock.png';
 import CaseStudy from '../../layouts/CaseStudy.astro';
 import Chapter from '../../components/case/Chapter.astro';
 import Notes from '../../components/case/Notes.astro';
-import Device from '../../components/Device.astro';
+import Screens from '../../components/case/Screens.astro';
+import PrototypeFilm from '../../components/PrototypeFilm.astro';
 import ScreenGallery from '../../components/ScreenGallery.astro';
 import { projects } from '../../data/projects';
-import { tradingGallery } from '../../data/trading';
+import { bilingualScreens, tradingGallery, tradingJourneys } from '../../data/trading';
+import stockPoster from '../../assets/trading/frames/stock.png';
 import homeWire from '../../assets/trading/frames/lohome.png';
+import marketsWire from '../../assets/trading/frames/lomarkets.png';
 import ticketWire from '../../assets/trading/frames/loticket.png';
 import reviewWire from '../../assets/trading/frames/loreview.png';
-import marketsWire from '../../assets/trading/frames/lomarkets.png';
-import type { ImageMetadata } from 'astro';
-import home from '../../assets/trading/frames/homefunded.png';
-import ticket from '../../assets/trading/frames/buyticket.png';
-const project=projects[1];
-const decisions=[
-  {id:'research',title:'Find the points of uncertainty'},
-  {id:'wireframes',title:'From wireframe to trade ticket'},
-  {id:'accessibility',title:'Design for readability and recovery'},
+
+const project = projects[1];
+const decisions = tradingJourneys.map(({ id, title }) => ({ id, title }));
+const chapters = [
+  { id: 'walkthrough', title: 'Ticket walkthrough' },
+  { id: 'screens', title: 'Screen library' },
+  { id: 'research', title: 'Research and analysis' },
+  { id: 'wireframes', title: 'Early wireframes' },
+  ...tradingJourneys.map(({ id, nav }) => ({ id, title: nav })),
+  { id: 'accessibility', title: 'Accessibility and Arabic' },
+  { id: 'next', title: 'What I would validate' },
 ];
-const chapters=[{id:'walkthrough',title:'Watch the order ticket'},{id:'screens',title:'Explore the interface'},...decisions,{id:'next',title:'What I would validate'}];
+const wireframes = [
+  { image: homeWire, title: 'Home', alt: 'Home wireframe with a portfolio total, a benchmark and the contribution of individual securities.', caption: 'I put personal performance ahead of exchange indices so the first question is about the investor’s own money.' },
+  { image: marketsWire, title: 'Markets', alt: 'Markets wireframe with an ADX and DFM switch and actions to explore sectors or search companies.', caption: 'The exchange switch sets the context for the figures below it. Search gives investors who know a symbol a more direct route.' },
+  { image: ticketWire, title: 'Trade ticket', alt: 'Trade ticket wireframe with direction, order type, unit and quantity above an estimate.', caption: 'I worked out the order of the inputs before styling the controls. The dark ticket follows the same sequence.' },
+  { image: reviewWire, title: 'Order review', alt: 'Review wireframe separating estimated value, fee, debit and funding source.', caption: 'The estimate gets its own review step. The final design itemizes the broker and exchange fees and repeats the total debit.' },
+];
 ---
-<CaseStudy project={project} lead="Designing the decisions between a first deposit and a first trade on the UAE’s two exchanges."
-  meta={[{label:'My role',value:'Product design and UX architecture'},{label:'Markets',value:'Abu Dhabi (ADX) and Dubai (DFM)'},{label:'Languages',value:'English and Arabic'},{label:'Deliverable',value:'Figma prototype and design system'}]}
+
+<CaseStudy project={project}
+  lead="Designing the decisions between a first deposit and a first trade on the UAE’s two exchanges."
+  meta={[{ label: 'My role', value: 'Product design and UX architecture' }, { label: 'Markets', value: 'Abu Dhabi (ADX) and Dubai (DFM)' }, { label: 'Languages', value: 'English and Arabic' }, { label: 'Deliverable', value: 'Figma prototype and design system' }]}
   note="The balances, orders and prices are sample data from the prototype."
-  designed={['Account setup and secure return journeys','Market research, watchlists and portfolio tracking','Buy and sell tickets with quote changes, receipts and cash activity']}
-  decisions={decisions} chapters={chapters}
-  headerScreens={[{image:tradingGallery[7].image,alt:'Dark portfolio design with total value, performance chart and allocation.'}]}
-  next={{href:'/theevents/',name:'TheEvents',promise:projects[2].promise}}>
+  designed={['Account setup, identity verification and return journeys', 'Deposit tracking, available cash and funding exceptions', 'Stock research, watchlists and portfolio comparisons', 'Buy and sell tickets, price changes and order execution in English and Arabic']}
+  decisions={decisions} chapters={chapters} headerScreens={[project.screens[0]]}
+  next={{ href: '/theevents/', name: 'TheEvents', promise: projects[2].promise }}>
   <Fragment slot="feature">
-  <PrototypeFilm id="walkthrough" title="Inside an order ticket" description="Follow a sample ENBD order in the dark prototype. Switch from shares to a cash amount, then see what changes when the investor sets a limit price." file="/media/trading-order" poster={stockPoster}
-    steps={[{"time":0,"label":"Inspect the stock","detail":"Read the DFM quote and price history, then open Buy."},{"time":3.6,"label":"Start in shares","detail":"The market ticket shows ten shares and the estimated debit."},{"time":7.2,"label":"Enter an amount","detail":"Choose Amount to see the share budget and the estimated cost."},{"time":10.8,"label":"Set a limit","detail":"Choose Limit to add a limit price per share to the ticket."}]} />
-  <section class="wrap gallery-section" id="screens" aria-labelledby="gallery-heading">
-    <p>Interactive gallery</p><h2 id="gallery-heading">Inside the trading app</h2>
-    <ScreenGallery />
-  </section>
+    <PrototypeFilm id="walkthrough" title="Inside an order ticket" description="Follow a sample ENBD order in the dark prototype. Switch from shares to a cash amount, then see what changes when the investor sets a limit price." file="/media/trading-order" poster={stockPoster}
+      steps={[
+        { time: 0, label: 'Inspect the stock', detail: 'Read the DFM quote and price history, then open Buy.' },
+        { time: 3.6, label: 'Start in shares', detail: 'The market ticket shows ten shares and the estimated debit.' },
+        { time: 7.2, label: 'Enter an amount', detail: 'Choose Amount to see the share budget and the estimated cost.' },
+        { time: 10.8, label: 'Set a limit', detail: 'Choose Limit to add a limit price per share to the ticket.' },
+      ]} />
+    <section class="wrap library" id="screens" aria-label="Trading screen library">
+      <details>
+        <summary><h2>Browse all {tradingGallery.length} high-fidelity screens</h2></summary>
+        <ScreenGallery />
+      </details>
+    </section>
   </Fragment>
+
   <Chapter id="research" title="Find the points of uncertainty" lead="A number changes meaning depending on whose money it is, which exchange it comes from, and when it was last updated.">
-    <p>I audited the existing Figma screens and followed their prototype paths. The Home hierarchy competed with the device’s bottom navigation. The search journey lacked a clear recovery path. A market-open label could also suggest that every quote on the screen was current.</p>
-    <p>I compared the balance hierarchy, market hours and search patterns in Lightyear and Revolut. Those references helped me frame three decisions for ADX and DFM.</p>
-    <Notes items={[
-      {term:'Start with the account',text:'A funded account with no holdings has a different next action from an invested one. I gave available cash and a path to research priority on the funded Home.'},
-      {term:'Identify the security',text:'I kept company, symbol and exchange together. On Stock Detail the session, quote and chart range each retain their own label.'},
-      {term:'Let the investor reconsider',text:'A change in price affects the total cost. The requote screen repeats the previous price, new estimate and fee before asking for a decision.'}
-    ]} />
+    <p>I audited the Figma screens and walked the prototype paths. Home competed with the bottom navigation for attention. Search offered little help after a failed query. A market-open label could also suggest that every quote on the screen was current.</p>
+    <p>I compared how Lightyear and Revolut handle search, trading sessions and stock details. I used those observations to decide what needed to stay visible at each step. A quote needs a venue and a timestamp. A failed search needs the original query and a way forward. An order needs a receipt that says whether any shares have actually traded.</p>
     <p class="sources">Reference flows · <a href="https://mobbin.com/flows/73eb925a-8d3f-48d7-851c-c444536f27bb">Lightyear search</a> · <a href="https://mobbin.com/flows/a8a5edf4-9c5a-4fc4-bac3-83af56cef784">Market hours</a> · <a href="https://mobbin.com/flows/b923ce64-a1a6-42db-a89a-0227c8bb3dfb">Revolut stock detail</a></p>
   </Chapter>
-  <Chapter id="wireframes" title="From wireframe to trade ticket" lead="I mapped the journey around four tasks. Understand my position, explore a market, enter an order and review its cost.">
-    <div class="wire-sequence">{[[homeWire,'Home'],[marketsWire,'Markets'],[ticketWire,'Trade ticket'],[reviewWire,'Order review']].map(([img,title],i)=><figure><Device steps={[{image:img as ImageMetadata,alt:'Original low-fidelity '+title+' screen'}]} mode="static" surface="paper"/><figcaption>{i+1}. {title as string}</figcaption></figure>)}</div>
-    <p>In the ticket wireframe, direction, order type and quantity come before the estimated debit. The dark ticket preserves that sequence and turns each choice into a distinct control. The review and requote states carry the estimate forward so the investor can inspect the change before proceeding.</p>
-    <div class="pair-shots">{[{image:home,title:'Funded Home',caption:'A deposit changes the next step. Research appears directly below available cash.'},{image:ticket,title:'Buy ticket',caption:'The selected order type, share quantity and estimated cost stay together.'}].map(s=><figure><Device steps={[{image:s.image,alt:s.title}]} mode="static" surface="paper"/><figcaption><strong>{s.title}</strong> {s.caption}</figcaption></figure>)}</div>
+
+  <Chapter id="wireframes" title="From wireframe to trade ticket" lead="I started with four tasks. Understand my position, explore a market, enter an order and review its cost.">
+    <Screens mobileSingle openOriginal items={wireframes} />
   </Chapter>
-  <Chapter id="accessibility" title="Design for readability and recovery">
+
+  {tradingJourneys.map((journey, i) => (
+    <Chapter id={journey.id} label={`Decision ${i + 1} · ${journey.nav}`} title={journey.title} lead={journey.lead}>
+      <p>{journey.rationale}</p>
+      <Screens mobileSingle openOriginal sensor items={journey.items} />
+      <a class="back" href="#key-decisions">Back to design decisions ↑</a>
+    </Chapter>
+  ))}
+
+  <Chapter id="accessibility" title="Keep the same task readable in English and Arabic" lead="An Arabic-speaking investor needs to recognize the selected exchange, understand why the list is empty and find the same recovery action.">
+    <Screens mobileSingle openOriginal sensor items={bilingualScreens} />
     <Notes items={[
-      {term:'Text contrast',text:'The audit found white text on a blue button at about 3.0:1. I recommended a dark text token at about 5.9:1 for that pairing. Each component state needs its own check.'},
-      {term:'Financial meaning',text:'Signs, amounts, status labels and chart ranges communicate alongside colour. An open order receipt explicitly says that shares have yet to execute.'},
-      {term:'Reading direction',text:'The Arabic market view mirrors navigation and aligns the message to the right. Exchange symbols and financial figures retain their intended reading order.'},
-      {term:'Recovery',text:'An unavailable market list gives the user a retry action. A changed quote offers a revised total and a way to cancel.'}
-    ]}/>
+      { term: 'Text contrast', text: 'The audit measured about 3.0:1 for white text on one blue button. I recommended a dark label at about 5.9:1 for that colour pair. Each component state still needs its own check.' },
+      { term: 'Meaning beyond colour', text: 'The order receipt names its state and spells out the amount still reserved. A partial fill also has a share count, so the coloured progress bar is only one way to read execution.' },
+      { term: 'Reading direction', text: 'The navigation and message alignment mirror in Arabic. Exchange abbreviations and financial figures need their own direction checks inside right-to-left text.' },
+    ]} />
     <p class="sources">Review criteria · <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">WCAG text contrast</a> · <a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html">Non-text contrast</a> · <a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html">Target size</a></p>
   </Chapter>
+
   <Chapter id="next" title="What I would validate">
-    <p>I would ask investors to distinguish available cash from portfolio value, identify the exchange behind a quote and explain what happened after placing an order. I would also test mixed-direction reading with Arabic speakers and check focus order, screen-reader announcements and larger text in a working build.</p>
+    <ul>
+      <li>Show the pending deposit and ask how much of the transfer is available to trade.</li>
+      <li>Ask an investor to find ENBD after a mistyped search, then identify the exchange and the time of the quote.</li>
+      <li>Give someone the partial-fill receipt. Ask how many shares they own, what the remaining four will cost if filled, and which part can still be cancelled.</li>
+      <li>Repeat the receipt task in Arabic. In a working build, check reading order, announcements of changed amounts and text enlargement with assistive technology.</li>
+    </ul>
   </Chapter>
 </CaseStudy>
+
 <style>
-.gallery-section{padding-block:clamp(2.5rem,5vw,5rem);color:var(--paper-ink)}.gallery-section>p{font-size:.8rem;color:var(--paper-muted)}.gallery-section h2{font:500 clamp(2.2rem,4vw,4rem)/1.1 var(--font-display);letter-spacing:-.055em;margin:.6rem 0 1.6rem}
-.wire-sequence,.pair-shots{display:grid;gap:1.25rem;align-items:start}.wire-sequence{grid-template-columns:repeat(2,minmax(0,1fr))}.pair-shots{grid-template-columns:repeat(2,minmax(0,1fr));margin-block:1.75rem}.wire-sequence figure,.pair-shots figure{--device-w:min(100%,13.5rem);min-width:0;display:grid;justify-items:center}figcaption{margin:.8rem 0 1.5rem;font-size:.87rem;max-width:26ch}figcaption strong{display:block}.sources{font-size:.9rem}.sources a{text-underline-offset:.23em}
-@media(max-width:500px){.pair-shots,.wire-sequence{grid-template-columns:1fr}.pair-shots figure,.wire-sequence figure{--device-w:min(100%,16rem)}}
+  .library { color: var(--paper-ink); scroll-margin-top: calc(var(--header-h) + 1rem); }
+  .library details { border-block: 1px solid var(--paper-line); }
+  .library summary { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding-block: 1.2rem; list-style: none; cursor: pointer; }
+  .library summary::-webkit-details-marker { display: none; }
+  .library summary::after { content: '+'; font-size: 1.6rem; }
+  .library details[open] > summary::after { content: '−'; }
+  .library h2 { font: 510 clamp(1.3rem, 2.3vw, 2rem)/1.2 var(--font-display); letter-spacing: -.035em; }
+  .sources { font-size: .9rem; margin-top: 1.4rem; }
+  .sources a, .back { text-underline-offset: .23em; }
+  .back { display: inline-flex; align-items: center; min-height: 44px; margin-top: 1.5rem; font-size: .88rem; }
 </style>

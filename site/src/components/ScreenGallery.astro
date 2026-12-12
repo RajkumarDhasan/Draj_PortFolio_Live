@@ -1,11 +1,11 @@
 ---
 import Device from './Device.astro';
-import { tradingGallery } from '../data/trading';
+import { galleryGroups, tradingGallery } from '../data/trading';
 ---
 <screen-gallery class="gallery">
-<div class="gallery-tools"><label>Explore a screen <select>{tradingGallery.map((s,i)=><option value={i}>{s.label}</option>)}</select></label><div><button type="button" data-prev aria-label="Previous app screen">←</button><button type="button" data-next aria-label="Next app screen">→</button></div></div>
+<div class="gallery-tools"><label>Explore a screen <select>{galleryGroups.map(group=><optgroup label={group.name}>{group.items.map(screen=><option>{screen.label}</option>)}</optgroup>)}</select></label><div><button type="button" data-prev aria-label="Previous app screen">←</button><button type="button" data-next aria-label="Next app screen">→</button></div></div>
 {tradingGallery.map((s,i)=><figure>
-  <div class="gallery-phone"><Device sensor steps={[{image:s.image,alt:s.label+' — '+s.caption}]} mode="static" sizes="(max-width:600px) 65vw, 270px"/></div>
+  <div class="gallery-phone"><Device sensor steps={[{image:s.image,alt:s.alt}]} mode="static" sizes="(max-width:600px) 65vw, 270px"/></div>
   <figcaption><small>{String(i+1).padStart(2,'0')} / {String(tradingGallery.length).padStart(2,'0')} · {s.label}</small><h3>{s.title}</h3><p>{s.caption}</p><a href={s.image.src} target="_blank" rel="noopener">View original screen ↗</a></figcaption>
 </figure>)}
 <span class="visually-hidden" aria-live="polite"></span>
@@ -34,5 +34,6 @@ if(!customElements.get('screen-gallery'))customElements.define('screen-gallery',
 .gallery{display:block;background:#151b2b;color:#f7f7f4}.gallery-tools{display:none;align-items:end;justify-content:space-between;gap:.5rem;padding:1rem clamp(1rem,2vw,2rem);border-bottom:1px solid #42495a}.gallery[data-ready] .gallery-tools{display:flex}
 .gallery-tools label{font-size:.77rem;color:#d7d9e4}.gallery-tools select{display:block;margin-top:.25rem;background:#22293a;color:white;border:1px solid #677185;padding:.5rem;font:inherit;font-size:.94rem;min-height:44px}.gallery-tools button{min-width:44px;min-height:44px;background:transparent;border:0;color:white;cursor:pointer;font-size:1.3rem}
 figure{display:grid;grid-template-columns:1fr .9fr;align-items:center;gap:clamp(1.5rem,3vw,3.5rem);padding:clamp(1.35rem,3vw,3rem);animation:screen-in .24s ease-out}figure[hidden]{display:none}.gallery-phone{--device-w:min(100%,16rem);display:grid;place-items:center}figcaption small{color:#afbde1;font-size:.76rem}figcaption h3{font:500 clamp(1.6rem,2.4vw,2.35rem)/1.08 var(--font-display);letter-spacing:-.04em;margin:1rem 0 .8rem}figcaption p{font-size:1rem;line-height:1.5;color:#e1e4ed}figcaption a{display:inline-flex;align-items:center;min-height:44px;margin-top:.8rem;color:white;font-size:.85rem;text-underline-offset:.25em}
+.gallery-tools label,.gallery-tools select{min-width:0;max-width:100%}.gallery-tools>div{flex-shrink:0}.gallery figcaption a{color:white}
 @keyframes screen-in{from{opacity:.55;transform:translateY(4px)}}@media(max-width:640px){figure{grid-template-columns:1fr}.gallery-phone{--device-w:min(70%,15rem)}}@media(prefers-reduced-motion:reduce){figure{animation:none}}
 </style>

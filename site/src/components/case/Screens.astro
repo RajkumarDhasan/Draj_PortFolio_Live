@@ -11,12 +11,15 @@ interface Props {
   size?: 'sm' | 'md';
   /** Let evidence-heavy case studies show one readable screen per row on phones. */
   mobileSingle?: boolean;
+  sensor?: boolean;
+  openOriginal?: boolean;
 }
-const { items, size = 'md', mobileSingle = false } = Astro.props;
-const sizes =
+const { items, size = 'md', mobileSingle = false, sensor = false, openOriginal = false } = Astro.props;
+const desktopSizes =
   size === 'sm'
     ? '(min-width: 1100px) 200px, (min-width: 600px) 28vw, 44vw'
     : '(min-width: 1100px) 240px, (min-width: 600px) 30vw, 44vw';
+const sizes = mobileSingle ? '(max-width: 599px) 80vw, ' + desktopSizes : desktopSizes;
 ---
 
 <ol class:list={['screens', `screens--${size}`, mobileSingle && 'screens--single-mobile']}>
@@ -25,11 +28,12 @@ const sizes =
       <li>
         <figure class="screen">
           <div class="screen__phone">
-            <Device steps={[{ image: s.image, alt: s.alt, screen: s.screen, scroll: s.scroll }]} mode="static" surface="paper" sizes={sizes} />
+            <Device sensor={sensor} steps={[{ image: s.image, alt: s.alt, screen: s.screen, scroll: s.scroll }]} mode="static" surface="paper" sizes={sizes} />
           </div>
           <figcaption>
             <strong>{s.title}</strong>
             <span>{s.caption}</span>
+            {openOriginal && <a class="screen__original" href={s.image.src} target="_blank" rel="noopener" aria-label={`View original screen, ${s.title} (opens in a new tab)`}>View original screen ↗</a>}
             {s.scroll && i === 0 && <span class="screen__hint">Scroll inside each phone to see the full screen.</span>}
           </figcaption>
         </figure>
@@ -74,4 +78,5 @@ const sizes =
     color: var(--paper-ink);
   }
   .screen__hint { color: var(--paper-muted); font-size: 0.85em; }
+  .screen__original { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; font-size: .85rem; text-underline-offset: .22em; }
 </style>
