@@ -4,6 +4,7 @@ import Chapter from '../../components/case/Chapter.astro';
 import Notes from '../../components/case/Notes.astro';
 import Screens from '../../components/case/Screens.astro';
 import PrototypeFilm from '../../components/PrototypeFilm.astro';
+import CompanyScreens from '../../components/CompanyScreens.astro';
 import ScreenGallery from '../../components/ScreenGallery.astro';
 import { projects } from '../../data/projects';
 import { bilingualScreens, tradingGallery, tradingJourneys } from '../../data/trading';
@@ -16,7 +17,9 @@ import reviewWire from '../../assets/trading/frames/loreview.png';
 const project = projects[1];
 const decisions = tradingJourneys.map(({ id, title }) => ({ id, title }));
 const chapters = [
-  { id: 'walkthrough', title: 'Ticket walkthrough' },
+  { id: 'walkthrough', title: 'Buy a stock' },
+  { id: 'ticket-walkthrough', title: 'Ticket walkthrough' },
+  { id: 'companies', title: 'Companies in the prototype' },
   { id: 'screens', title: 'Screen library' },
   { id: 'research', title: 'Research and analysis' },
   { id: 'wireframes', title: 'Early wireframes' },
@@ -39,8 +42,21 @@ const wireframes = [
   designed={['Account setup, identity verification and return journeys', 'Deposit tracking, available cash and funding exceptions', 'Stock research, watchlists and portfolio comparisons', 'Buy and sell tickets, price changes and order execution in English and Arabic']}
   decisions={decisions} chapters={chapters} headerScreens={[project.screens[0]]}
   next={{ href: '/theevents/', name: 'TheEvents', promise: projects[2].promise }}>
+  <nav class="case-links" slot="case-links" aria-label="Explore the trading case study">
+    <a href="#companies">Explore six UAE stocks ↓</a><a href="/trading/research/">Research notebook ↗</a>
+  </nav>
+  <PrototypeFilm header slot="header-media" id="walkthrough" title="Buy Emirates NBD shares" description="A sample market buy of ten ENBD shares on DFM." file="/media/trading-buy" poster={stockPoster}
+    steps={[
+      {time:0,label:'Read the quote',detail:'Open Buy from the Emirates NBD stock page on DFM.'},
+      {time:3.6,label:'Enter ten shares',detail:'Choose a market buy in shares and check the estimated debit.'},
+      {time:7.2,label:'Review the cost',detail:'AED 124 of shares plus AED 2.50 in fees gives a total of AED 126.50.'},
+      {time:10.8,label:'Confirm identity',detail:'The simulated identity check approves this order.'},
+      {time:14.4,label:'Order submitted',detail:'The open receipt identifies the reserved cash.'},
+      {time:18,label:'Order filled',detail:'The completed receipt records ten executed shares and their total cost.'},
+    ]} />
   <Fragment slot="feature">
-    <PrototypeFilm id="walkthrough" title="Inside an order ticket" description="Follow a sample ENBD order in the dark prototype. Switch from shares to a cash amount, then see what changes when the investor sets a limit price." file="/media/trading-order" poster={stockPoster}
+    <CompanyScreens />
+    <PrototypeFilm id="ticket-walkthrough" title="Inside an order ticket" description="Follow a sample ENBD order in the dark prototype. Switch from shares to a cash amount, then see what changes when the investor sets a limit price." file="/media/trading-order" poster={stockPoster}
       steps={[
         { time: 0, label: 'Inspect the stock', detail: 'Read the DFM quote and price history, then open Buy.' },
         { time: 3.6, label: 'Start in shares', detail: 'The market ticket shows ten shares and the estimated debit.' },
@@ -49,7 +65,7 @@ const wireframes = [
       ]} />
     <section class="wrap library" id="screens" aria-label="Trading screen library">
       <details>
-        <summary><h2>Browse all {tradingGallery.length} high-fidelity screens</h2></summary>
+        <summary><h2>Browse {tradingGallery.length} journey screens</h2></summary>
         <ScreenGallery />
       </details>
     </section>
@@ -59,6 +75,13 @@ const wireframes = [
     <p>I audited the Figma screens and walked the prototype paths. Home competed with the bottom navigation for attention. Search offered little help after a failed query. A market-open label could also suggest that every quote on the screen was current.</p>
     <p>I compared how Lightyear and Revolut handle search, trading sessions and stock details. I used those observations to decide what needed to stay visible at each step. A quote needs a venue and a timestamp. A failed search needs the original query and a way forward. An order needs a receipt that says whether any shares have actually traded.</p>
     <p class="sources">Reference flows · <a href="https://mobbin.com/flows/73eb925a-8d3f-48d7-851c-c444536f27bb">Lightyear search</a> · <a href="https://mobbin.com/flows/a8a5edf4-9c5a-4fc4-bac3-83af56cef784">Market hours</a> · <a href="https://mobbin.com/flows/b923ce64-a1a6-42db-a89a-0227c8bb3dfb">Revolut stock detail</a></p>
+    <h3>What the baseline revealed</h3>
+    <p>I reviewed 31 primary screens and eight edge states in the early prototype. Home’s tab bar overlapped the bottom safe area by 17 px. A portfolio total was prominent, but the date and origin of a quote could be hard to establish. The early inventory had a buy path and left gaps around selling, search recovery and Arabic reading order.</p>
+    <h3>What changed the design direction</h3>
+    <p>I compared three ways of organizing the same tasks. A daily brief prioritized orientation, a research workspace prioritized depth, and a third direction kept account context close to market evidence. In that third direction, a beginner could read a headline value while an experienced investor could inspect the venue, period and source. I tested the layout against 360 px widths and signed values in Arabic.</p>
+    <h3>What we verified</h3>
+    <p>The later Figma review exercised nine flows in both English and Arabic. The market buy reached review, identity confirmation and a filled receipt. The review also recorded a missing Done action and an enabled TAQA Buy control without a matching ticket. Those are prototype findings. The separate moderated study plan proposes five English and five Arabic sessions to test comprehension.</p>
+    <a class="notebook-link" href="/trading/research/">Read the full research notebook ↗</a>
   </Chapter>
 
   <Chapter id="wireframes" title="From wireframe to trade ticket" lead="I started with four tasks. Understand my position, explore a market, enter an order and review its cost.">
@@ -94,6 +117,7 @@ const wireframes = [
 </CaseStudy>
 
 <style>
+  .case-links{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.7rem}.case-links a{display:inline-flex;align-items:center;min-height:44px;font-size:.9rem;text-underline-offset:.3em}
   .library { color: var(--paper-ink); scroll-margin-top: calc(var(--header-h) + 1rem); }
   .library details { border-block: 1px solid var(--paper-line); }
   .library summary { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding-block: 1.2rem; list-style: none; cursor: pointer; }
@@ -103,5 +127,6 @@ const wireframes = [
   .library h2 { font: 510 clamp(1.3rem, 2.3vw, 2rem)/1.2 var(--font-display); letter-spacing: -.035em; }
   .sources { font-size: .9rem; margin-top: 1.4rem; }
   .sources a, .back { text-underline-offset: .23em; }
+  .notebook-link{display:inline-flex;align-items:center;min-height:48px;margin-top:1rem;font-weight:650;text-underline-offset:.3em}
   .back { display: inline-flex; align-items: center; min-height: 44px; margin-top: 1.5rem; font-size: .88rem; }
 </style>

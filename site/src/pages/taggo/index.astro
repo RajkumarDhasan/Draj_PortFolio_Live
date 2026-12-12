@@ -4,6 +4,8 @@
 // Not used (unverified): interview and usability-test counts, rider segments
 // and percentages, market statistics, ratings, booking-time or revenue
 // outcomes, screen and component counts, the "Arabic-first" claim.
+import AppPlayback from '../../components/AppPlayback.astro';
+import taggoPoster from '../../assets/taggo/prototype-home.png';
 import CaseStudy from '../../layouts/CaseStudy.astro';
 import Chapter from '../../components/case/Chapter.astro';
 import Notes from '../../components/case/Notes.astro';
@@ -85,6 +87,9 @@ const rideCaptions = [
   headerScreens={project.screens}
   next={{ href: `${base}trading/`, name: 'Trading app', promise: projects[1].promise }}
 >
+  <AppPlayback slot="header-media" poster={taggoPoster} title="the interactive Taggo app"
+    embed="https://embed.figma.com/proto/rX7tPJ4gCV9VZ6k12W1fKv/TaGGo-App-V1?page-id=0%3A1&node-id=1-18&starting-point-node-id=1%3A18&scaling=scale-down&content-scaling=fixed&embed-host=draj.me&footer=false"
+    external="https://www.figma.com/proto/rX7tPJ4gCV9VZ6k12W1fKv/TaGGo-App-V1?page-id=0%3A1&node-id=1-18&starting-point-node-id=1%3A18&scaling=scale-down" />
   <Chapter id="product" title="The product and my role">
     <p>
       On the customer home screen, “Where to?” starts a ride. The service tiles lead to cargo, car recovery, bike delivery and rental. I gave each service an illustration and a short label so a rider can recognise the right entry point before entering an address. Drivers use a separate app to accept and complete the job.

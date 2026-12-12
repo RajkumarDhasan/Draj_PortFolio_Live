@@ -1,0 +1,33 @@
+---
+const stages = [
+  { name:'Define the task', question:'What should a person be able to do?', text:'Start with one person, one situation and an observable finish. For Trading, that meant finding a UAE stock and explaining the total cost before committing money. I write the assumption beside the task so research can challenge it.', tool:'A one-page brief and a FigJam task map.' },
+  { name:'Collect evidence', question:'Where does the current journey break?', text:'Walk the existing product and capture the exact point of confusion. Compare the same task in other apps. Keep what you saw, what someone told you and what you still need to test in separate notes.', tool:'Mobbin for reference flows, FigJam for observations and an evidence register for sources.' },
+  { name:'Map the states', question:'What happens before, after and when something fails?', text:'Sketch the shortest route, then add the branches. A buy order can wait, fill partly or fail. Giving each state an owner, a message and a next action changes the wireframe before visual styling begins.', tool:'FigJam for paths and Figma for low-fidelity screens.' },
+  { name:'Prototype the decision', question:'Can someone finish the task and explain the result?', text:'Build the smallest interactive version that exercises the difficult choice. Test a revised price, a fee or an unavailable result. Use realistic labels and sample amounts so people can explain what they expect to happen.', tool:'Figma components, variables and prototype interactions.' },
+  { name:'Test and hand off', question:'Can the team build and verify the same behaviour?', text:'Observe people attempting the task without coaching. Record hesitations separately from failures. At handoff, pair each decision with a screen, its data requirements and a testable acceptance condition. Repeat the checks on a narrow screen and in the other reading direction.', tool:'Figma Dev Mode for handoff and an issue tracker for acceptance checks.' },
+  { name:'Build a working slice', question:'Does it survive real input and interrupted requests?', text:'Connect one journey end to end before expanding. Check keyboard and touch input, slow responses, duplicate taps, text enlargement and how the experience resumes. Review the deployed build on a phone.', tool:'Git for reviewable changes, browser developer tools and Playwright for repeatable journeys.' },
+];
+const assistants = [
+  { name:'NotebookLM', use:'Make research traceable', input:'Give it the approved brief, interview notes or audit documents. Ask which sources mention the same problem and where they disagree.', check:'Open each cited passage before moving a finding into the design brief.', url:'https://support.google.com/gemininotebook/answer/16269187' },
+  { name:'Claude', use:'Try an interaction quickly', input:'Give it a state diagram and sample data. Ask for a small interactive artifact that explores the difficult branch, such as accepting a changed quote.', check:'Compare the resulting controls, copy and transitions with the source design and test the branch yourself.', url:'https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them' },
+  { name:'Codex', use:'Implement and test the approved flow', input:'Give it the repository, the agreed screens and acceptance criteria. Ask it to implement a small change, run the project and test both success and recovery.', check:'Review the diff, run the journey in the browser and verify what actually shipped.', url:'https://openai.com/codex/' },
+];
+---
+<section class="practice wrap" aria-labelledby="build-title">
+  <header><p>From brief to build</p><h2 id="build-title">How I’d start<br/>an <i>application.</i></h2></header>
+  <div class="steps">{stages.map(s=><article><h3>{s.name}</h3><div><h4>{s.question}</h4><p>{s.text}</p><small>{s.tool}</small></div></article>)}</div>
+</section>
+<section class="ai" aria-labelledby="ai-title"><div class="wrap">
+  <h2 id="ai-title">Where AI fits <i>in the work.</i></h2>
+  <p class="intro">I choose the tool by the output the team needs. A research synthesis needs sources, an interaction needs something people can try, and implementation needs code the team can review.</p>
+  <div class="tools">{assistants.map(a=><article><p class="tool">{a.name}</p><h3>{a.use}</h3><p>{a.input}</p><p>{a.check}</p><a href={a.url}>{a.name} documentation ↗</a></article>)}</div>
+</div></section>
+<style>
+.practice{padding-block:clamp(3rem,6vw,6rem);border-top:1px solid var(--line);display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+header>p,.tool{font-size:.83rem;font-weight:650;letter-spacing:.035em}
+h2{font:520 clamp(2.4rem,4.8vw,4.6rem)/1.02 var(--font-display);letter-spacing:-.06em;margin:.75rem 0 1rem}h2 i{font-family:Georgia,serif;font-weight:400}
+.steps article{border-top:1px solid var(--line);padding-block:1.4rem}.steps h3{font-size:.8rem;color:var(--ink-muted);margin-bottom:.5rem}h4,.tools h3{font:550 clamp(1.35rem,2.1vw,2rem)/1.16 var(--font-display);letter-spacing:-.035em}
+.steps p,.tools p,.intro{line-height:1.58;margin-top:.65rem;max-width:60ch}.steps p{color:var(--ink-soft)}small{display:block;margin-top:.75rem;color:var(--ink);font-size:.86rem;font-weight:600}
+.ai{padding-block:clamp(3rem,6vw,6rem);background:#dedbf2;color:#242334}.ai h2{margin-top:0}.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;margin-top:2rem}.tools article{border-top:1px solid #aaa3bc}.tools h3{margin:.6rem 0}.tools a{display:inline-flex;align-items:center;min-height:44px;margin-top:.6rem;font-size:.85rem;color:inherit;text-underline-offset:.25em}
+@media(max-width:800px){.practice,.tools{grid-template-columns:1fr;gap:1.2rem}.practice h2 br{display:none}}
+</style>

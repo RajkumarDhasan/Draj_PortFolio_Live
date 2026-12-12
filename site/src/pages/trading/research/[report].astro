@@ -1,0 +1,21 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { reports } from '../../../data/research';
+export function getStaticPaths() {
+  return reports.map((report,i) => ({ params: { report: report.slug }, props: { report, next: reports[i+1] } }));
+}
+const { report, next } = Astro.props;
+const { Content } = report;
+---
+<Base title={report.title + ' — Trading research'} description={report.title + ' from the UAE trading app research notebook.'} current="work">
+  <article class="report">
+    <header><a href="/trading/research/">← Research notebook</a><p>{report.group}</p><h1>{report.title}</h1></header>
+    <div class="manuscript"><Content /></div>
+    <footer><a href="/trading/#research">Return to the case study</a>{next && <a href={`/trading/research/${next.slug}/`}>Next · {next.title} →</a>}</footer>
+  </article>
+</Base>
+<style>
+.report{width:min(100% - 2rem,57rem);margin:auto;padding-block:calc(var(--header-h) + 2.5rem) 5rem;overflow-wrap:anywhere}header{border-bottom:1px solid var(--line);padding-bottom:1.5rem}header a,footer a{font-size:.93rem;text-underline-offset:.25em}header p{font-size:.82rem;color:var(--ink-muted);margin:2.2rem 0 .65rem}h1{font:520 clamp(2.15rem,4.6vw,4.25rem)/1.07 var(--font-display);letter-spacing:-.055em}
+.manuscript{line-height:1.65;color:var(--ink-soft)}.manuscript :global(:is(p,ul,ol,blockquote,pre,table)){margin:1rem 0}.manuscript :global(:is(h2,h3,h4)){color:var(--ink);margin:2rem 0 .65rem;line-height:1.22}.manuscript :global(h2){font:540 clamp(1.45rem,2.5vw,2.15rem)/1.18 var(--font-display);letter-spacing:-.035em}.manuscript :global(:is(ul,ol)){padding-left:1.5rem}.manuscript :global(li+li){margin-top:.55em}.manuscript :global(a){text-underline-offset:.2em}.manuscript :global(table){display:block;width:100%;overflow-x:auto;border-collapse:collapse}.manuscript :global(:is(td,th)){padding:.7rem;text-align:start;min-width:8.5rem;border:1px solid var(--line);vertical-align:top}.manuscript :global(pre){overflow:auto;padding:1rem;background:var(--panel);white-space:pre-wrap}
+footer{border-top:1px solid var(--line);margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}footer a{display:inline-flex;align-items:center;min-height:48px}
+</style>

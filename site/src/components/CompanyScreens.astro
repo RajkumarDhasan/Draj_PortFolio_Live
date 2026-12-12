@@ -1,0 +1,58 @@
+---
+import Device from './Device.astro';
+import enbd from '../assets/trading/frames/stock.png';
+import fab from '../assets/trading/frames/fab.png';
+import aldar from '../assets/trading/frames/aldar.png';
+import emaar from '../assets/trading/frames/emaar.png';
+import dewa from '../assets/trading/frames/dewa.png';
+import taqa from '../assets/trading/frames/taqa.png';
+
+const companies = [
+  {ticker:'ENBD', name:'Emirates NBD', venue:'DFM', image:enbd},
+  {ticker:'FAB', name:'First Abu Dhabi Bank', venue:'ADX', image:fab},
+  {ticker:'ALDAR', name:'Aldar Properties', venue:'ADX', image:aldar},
+  {ticker:'EMAAR', name:'Emaar Properties', venue:'DFM', image:emaar},
+  {ticker:'DEWA', name:'Dubai Electricity and Water Authority', venue:'DFM', image:dewa},
+  {ticker:'TAQA', name:'Abu Dhabi National Energy Company', venue:'ADX', image:taqa},
+];
+---
+<section class="companies wrap" id="companies" aria-labelledby="company-title">
+  <company-directory>
+    <div>
+      <p class="kicker">Stock research · ADX and DFM</p>
+      <h2 id="company-title">Inside a company quote</h2>
+      <p>Pick a company to inspect its original stock screen. Each one puts the exchange, quote time and price history beside the decision to buy or sell. Prices are illustrative.</p>
+      <ul>{companies.map((c,i)=><li><a href={c.image.src} data-company={i} aria-current={i===0?'true':undefined}><b>{c.ticker}</b><span>{c.name}</span><small>{c.venue}</small></a></li>)}</ul>
+    </div>
+    <div class="display">{companies.map((c,i)=><figure hidden={i!==0}>
+      <Device sensor steps={[{image:c.image,alt:c.name+' stock detail on '+c.venue+' with the sample price and chart.'}]} mode="static" surface="paper" />
+      <figcaption><a href={c.image.src} target="_blank" rel="noopener">Open {c.ticker} screen ↗</a></figcaption>
+    </figure>)}</div>
+    <span class="visually-hidden" aria-live="polite"></span>
+  </company-directory>
+</section>
+<script>
+class CompanyDirectory extends HTMLElement{
+  connectedCallback(){
+    const choices=Array.from(this.querySelectorAll<HTMLAnchorElement>('[data-company]'));
+    const screens=this.querySelectorAll('figure');
+    choices.forEach((choice,index)=>choice.addEventListener('click',event=>{
+      if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+      event.preventDefault();
+      choices.forEach(link=>link.removeAttribute('aria-current'));
+      choice.setAttribute('aria-current','true');
+      screens.forEach((screen,i)=>{screen.hidden=i!==index;});
+      const live=this.querySelector('[aria-live]');
+      if(live)live.textContent=choice.innerText+' selected';
+    }));
+  }
+}
+if(!customElements.get('company-directory'))customElements.define('company-directory',CompanyDirectory);
+</script>
+<style>
+.companies{padding-block:clamp(2.6rem,6vw,6rem);scroll-margin-top:var(--header-h)}company-directory{display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:clamp(2rem,6vw,6rem)}
+.kicker{font-size:.8rem;letter-spacing:.05em;font-weight:650}h2{font:520 clamp(2.2rem,4vw,4.4rem)/1.04 var(--font-display);letter-spacing:-.06em;margin:.6rem 0 1rem}
+h2+p{max-width:48ch;color:var(--paper-soft)}ul{list-style:none;padding:0;margin:1.5rem 0 0;border-bottom:1px solid var(--paper-line)}li a{display:grid;grid-template-columns:4.2rem 1fr auto;align-items:center;gap:.65rem;padding:.8rem .5rem;min-height:48px;text-decoration:none;border-top:1px solid var(--paper-line)}a[aria-current]{background:#dce8f7;box-shadow:inset 3px 0 #26588b}li span{font-size:.93rem}small{font-size:.75rem;font-weight:600}
+.display{background:#d9e5f3;padding:1.65rem 1rem .35rem;text-align:center}.display figure:not([hidden]){display:grid;justify-items:center;--device-w:min(100%,14.5rem)}figcaption a{display:inline-flex;align-items:center;min-height:44px;font-size:.82rem}
+@media(max-width:700px){company-directory{grid-template-columns:1fr;gap:1rem}li a{padding:.55rem;grid-template-columns:3.5rem 1fr auto}}
+</style>

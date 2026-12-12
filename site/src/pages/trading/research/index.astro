@@ -1,0 +1,20 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { groups, reports } from '../../../data/research';
+---
+<Base title="Trading research notebook — Draj Kumar" description="Read the design research, exchange research, competitive analysis, design decisions and prototype validation behind the UAE trading app." current="work">
+  <article class="notebook">
+    <a href="/trading/#research">← Trading case study</a>
+    <h1>The research behind <i>Trading.</i></h1>
+    <p class="lede">The work started with a practical question. Could someone find a UAE company, interpret its quote and explain what would happen to their money before placing an order?</p>
+    <p class="context">These {reports.length} project reports follow the work from the initial audit through the bilingual dark prototype. Earlier reports use the working name Amanah. Read the validation plan alongside the later prototype checks to distinguish planned participant sessions from interactions exercised in Figma.</p>
+    <div class="index">{groups.map(group=><section><h2>{group}</h2><ul>{reports.filter(r=>r.group===group).map(r=><li><a href={`/trading/research/${r.slug}/`}>{r.title}<span aria-hidden="true">↗</span></a></li>)}</ul></section>)}</div>
+  </article>
+</Base>
+<style>
+.notebook{width:min(100% - 2rem,66rem);margin:auto;padding-block:calc(var(--header-h) + 3rem) 5rem}
+.notebook>a{font-size:.9rem;color:var(--ink-soft);text-underline-offset:.25em}h1{max-width:14ch;font:520 clamp(2.7rem,6vw,6rem)/1.04 var(--font-display);letter-spacing:-.065em;margin:1.6rem 0}h1 i{font-family:Georgia,serif;font-weight:400}
+.lede{max-width:52ch;font-size:clamp(1.15rem,2vw,1.5rem)}.context{max-width:72ch;margin:1rem 0 2.5rem;color:var(--ink-soft)}
+.index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem}.index section{border-top:2px solid var(--signal);padding-top:1rem}h2{font:550 1.55rem/1.15 var(--font-display);letter-spacing:-.04em}ul{padding:0;margin:.8rem 0;list-style:none}li a{display:flex;justify-content:space-between;gap:1rem;align-items:center;min-height:44px;padding:.4rem 0;border-bottom:1px solid var(--line);text-decoration:none}li a:hover{text-decoration:underline}
+@media(max-width:700px){.index{grid-template-columns:1fr}}
+</style>

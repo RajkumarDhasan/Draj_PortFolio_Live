@@ -1,0 +1,83 @@
+---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+type Props = { poster: ImageMetadata; title: string } & (
+  { file: string; embed?: never; external?: never } |
+  { file?: never; embed: string; external: string }
+);
+const { poster, title, file, embed, external } = Astro.props;
+const still = await getImage({ src: poster, width: poster.width, format: 'webp', quality: 94 });
+---
+<app-playback class="player">
+  <div class="glass">
+    {file ? (
+      <video controls playsinline preload="none" poster={still.src} width={poster.width} height={poster.height} aria-label={title}>
+        <source src={file + '.mp4'} type="video/mp4" />
+        <track kind="captions" label="English" srclang="en" src={file + '.vtt'} />
+        <a href={file + '.mp4'}>Open video</a>
+      </video>
+    ) : <img src={still.src} width={poster.width} height={poster.height} alt="Taggo services home in the linked prototype" />}
+    <button type="button" class="start" aria-label={`Play ${title}`} data-embed={embed}>
+      <span class="disc" aria-hidden="true"><i></i></span>
+    </button>
+  </div>
+  {external && <a class="external" href={external} target="_blank" rel="noopener">Open prototype in Figma ↗</a>}
+  <span class="status" role="status"></span>
+</app-playback>
+<script>
+  class AppPlayback extends HTMLElement {
+    connectedCallback() {
+      if (this.hasAttribute('data-ready')) return;
+      const button = this.querySelector<HTMLButtonElement>('.start');
+      const video = this.querySelector('video');
+      const status = this.querySelector<HTMLElement>('[role=status]');
+      if (!button) return;
+      this.dataset.ready = '';
+      if (video) video.controls = false;
+      const uncover = () => { button.hidden = true; if (video) video.controls = true; };
+      const reset = () => { button.hidden = false; if (video) video.controls = false; };
+      video?.addEventListener('playing', uncover);
+      video?.addEventListener('ended', reset);
+      video?.addEventListener('error', () => {
+        if (status) status.textContent = 'The video could not load. Try playing it again.';
+        reset();
+      });
+      button.addEventListener('click', async () => {
+        if (video) {
+          try {
+            if (video.ended) video.currentTime = 0;
+            await video.play();
+            video.focus({ preventScroll: true });
+            if (status) status.textContent = '';
+          } catch {
+            if (status) status.textContent = 'Playback could not start. Try again.';
+          }
+        } else if (button.dataset.embed) {
+          const frame = document.createElement('iframe');
+          frame.title = 'Interactive Taggo app prototype';
+          frame.allowFullscreen = true;
+          if (status) status.textContent = 'Opening the Taggo prototype…';
+          frame.addEventListener('load', () => {
+            if (status) status.textContent = '';
+          }, { once: true });
+          frame.src = button.dataset.embed;
+          button.parentElement?.append(frame);
+          uncover();
+          frame.focus({ preventScroll: true });
+        }
+      });
+    }
+  }
+  if (!customElements.get('app-playback')) customElements.define('app-playback', AppPlayback);
+</script>
+<style>
+.player{display:grid;justify-items:center;gap:.5rem;width:min(100%,var(--player-w,17rem))}
+.glass{position:relative;isolation:isolate;width:100%;border:5px solid #23242b;border-radius:clamp(17px,2vw,30px);background:#101218;overflow:hidden;box-shadow:0 1.2rem 2.2rem -.9rem #12152166}
+.glass video,.glass img{display:block;width:100%;height:auto}.glass :global(iframe){position:absolute;inset:0;width:100%;height:100%;border:0;background:#101218}
+.start{display:none}.player[data-ready] .start:not([hidden]){position:absolute;inset:0;display:grid;place-items:center;width:100%;height:100%;border:0;cursor:pointer;background:rgb(4 7 17 / .70)}
+.disc{display:grid;place-items:center;width:clamp(58px,5.4vw,76px);aspect-ratio:1;border-radius:50%;background:#fff9ef;box-shadow:0 4px 32px #0005;transition:transform .22s ease}
+.disc i{width:0;height:0;margin-left:5px;border-block:10px solid transparent;border-left:16px solid #191925}
+.start:hover .disc,.start:focus-visible .disc{transform:scale(1.08)}.start:focus-visible{outline:3px solid white;outline-offset:-5px}
+.external{color:inherit;text-underline-offset:.25em;font-size:.82rem;min-height:44px;display:inline-flex;align-items:center}.status:empty{display:none}.status{font-size:.85rem}
+</style>
