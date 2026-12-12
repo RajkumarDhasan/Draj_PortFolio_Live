@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 const base = import.meta.env.BASE_URL;
 ---
 
-<Base title="eSanad | Work in progress | Rajkumar Portfolio" description="eSanad is an in-progress project in Rajkumar Dhasan's product design portfolio. The full case study is coming as the work develops.">
+<Base title="eSanad | Work in progress | Draj Kumar" description="eSanad is an in-progress project in Draj Kumar's product design portfolio. The full case study is coming as the work develops.">
   <section class="preview wrap" aria-labelledby="preview-title">
     <div class="preview__copy">
       <a class="preview__back" href={`${base}#work`}>← All work</a>
@@ -35,7 +35,7 @@ const base = import.meta.env.BASE_URL;
   .preview__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; margin-top: 2.5rem; }
   .preview__actions .btn { background: #b8a2ff; color: #17130f; }
   .preview__actions > a:last-child { text-underline-offset: .25em; }
-  .preview__art { position: relative; min-height: 29rem; perspective: 800px; }
+  .preview__art { overflow:clip; position: relative; min-height: 29rem; perspective: 800px; }
   .preview__sheet { position: absolute; inset: 15% 15%; border: 1px solid rgba(184,162,255,.45); border-radius: 1.5rem; background: color-mix(in srgb, #b8a2ff 9%, var(--stage-raised)); box-shadow: 1rem 2rem 4rem rgba(0,0,0,.2); }
   .preview__sheet--back { transform: translate3d(5rem,-2rem,-70px) rotateY(-24deg); }
   .preview__sheet--back span { position: absolute; right: 1.5rem; top: 1.5rem; color: #b8a2ff; font-size: .65rem; letter-spacing: .18em; }

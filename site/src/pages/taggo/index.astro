@@ -60,7 +60,7 @@ const rideCaptions = [
 
 <CaseStudy
   project={project}
-  lead="A UAE mobility app for rides, car rental, cargo and car recovery, with separate apps for customers and drivers."
+  lead="From a single pickup to a vehicle recovery, Taggo brings five services into one Abu Dhabi mobility app. I designed the journey on both sides of the booking."
   meta={[
     { label: 'Product status', value: 'Published on iOS and Android' },
     { label: 'My role', value: 'UX/UI designer' },
@@ -82,14 +82,12 @@ const rideCaptions = [
   ]}
   decisions={decisions}
   chapters={chapters}
-  headerScreens={taggoSteps}
-  rememberScreen
+  headerScreens={project.screens}
   next={{ href: `${base}trading/`, name: 'Trading app', promise: projects[1].promise }}
 >
   <Chapter id="product" title="The product and my role">
     <p>
-      Taggo brings four core services into one app: Live Ride, Car Rental, Cargo and Car Recovery. A VIP chauffeur
-      service is a separate offering and is not part of this case study. Customers and drivers use separate apps.
+      On the customer home screen, “Where to?” starts a ride. The service tiles lead to cargo, car recovery, bike delivery and rental. I gave each service an illustration and a short label so a rider can recognise the right entry point before entering an address. Drivers use a separate app to accept and complete the job.
     </p>
     <p>
       I worked as the UX/UI designer on both apps. The direction came from stakeholder discussions and a review of
@@ -111,7 +109,7 @@ const rideCaptions = [
         { term: 'Still to test', text: 'Whether riders understand what the fare includes, and how easily they reach destination entry one-handed.' },
       ]}
     />
-    <Screens
+    <Screens mobileSingle
       size="sm"
       items={taggoSteps.map((s, i) => ({ image: s.image, alt: s.alt, title: `${s.n} ${s.label}`, caption: rideCaptions[i] }))}
     />
@@ -126,7 +124,7 @@ const rideCaptions = [
         { term: 'Still to test', text: 'Whether riders read the fee and its reason correctly before confirming.' },
       ]}
     />
-    <Screens
+    <Screens mobileSingle
       items={[
         { image: cancelAed5, alt: 'Cancel this ride? AED 5 will be deducted because a driver is assigned. Buttons: Cancel ride · AED 5 and Keep my ride.', title: 'A driver is assigned: AED 5', caption: 'The fee and its reason are stated before confirming, and the cancel button repeats the amount.' },
         { image: cancelAed0, alt: 'Cancel this ride? No driver is assigned, nothing will be deducted. Buttons: Cancel ride · AED 0 and Keep my ride.', title: 'No driver yet: AED 0', caption: 'The same layout says plainly that nothing will be deducted, so the rider never has to guess.' },
@@ -144,7 +142,7 @@ const rideCaptions = [
         { term: 'Still to test', text: 'Whether customers accept or decline price changes with confidence, and whether the countdown is clear.' },
       ]}
     />
-    <Screens
+    <Screens mobileSingle
       items={[
         { image: recEstimate, alt: 'Price estimate: AED 480 estimated total, held for 09:58, with a breakdown of call-out fee, distance, crossing and covered truck, and a note that the driver may request more if winching is needed.', title: 'Estimate with the breakdown', caption: '“How is this calculated?” lists every charge, and a note explains that any extra must be approved before it is charged.' },
         { image: recPaused, alt: 'Map with a red banner: Your driver needs to change the price. Tap to review, your job is paused. Below, the driver Ahmed K. arriving in 6 minutes.', title: 'The job pauses for review', caption: 'A price-change request pauses the job until the customer reviews it. The job is not cancelled.' },
@@ -163,7 +161,7 @@ const rideCaptions = [
         { term: 'Still to test', text: 'How quickly drivers judge a job offer while working.' },
       ]}
     />
-    <Screens
+    <Screens mobileSingle
       items={[
         { image: drvServices, alt: 'Driver home, online: What services are you offering today? Towing selected, plus Battery Boost, Tyre, Fuel, Lost Key and Flatbed Haul. Licence, permit and insurance valid. Go online · receive jobs.', title: 'Choose services before going online', caption: 'Offers match the truck’s equipment, and a check confirms licence, permit and insurance before the driver goes online.' },
         { image: drvOffer, alt: 'New recovery request card: payout, pickup and drop-off, distance and duration, the vehicle and its problem, with Decline and Accept buttons and an expiry timer.', title: 'One job, one card', caption: 'Payout, route, distance and the vehicle’s problem in one view. Decline and Accept are clearly separated, and the offer expires on a visible timer.' },
@@ -174,7 +172,7 @@ const rideCaptions = [
   </Chapter>
 
   <Chapter id="more" title="Other services I designed" lead="Rides are one of four services. The same patterns carry into cargo, rental and the account screens.">
-    <Screens
+    <Screens mobileSingle
       size="sm"
       items={[
         { image: cargo1, alt: 'Cargo booking step 1 of 3: sender and receiver details with addresses and phone numbers, and delivery instructions.', title: 'Cargo: sender and receiver', caption: 'A three-step booking (addresses, cargo, payment) so each screen asks for one kind of information.' },

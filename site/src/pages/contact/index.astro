@@ -1,61 +1,60 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { contact } from '../../data/projects';
-const base = import.meta.env.BASE_URL;
 ---
-
-<Base title="Contact | Rajkumar Dhasan" description="Contact Rajkumar Dhasan about product design, UX/UI roles and thoughtful digital experiences in Abu Dhabi." current="contact">
-  <article class="contact-page">
-    <div class="wrap contact-page__main">
-      <div class="contact-page__intro">
-        <p class="contact-page__eyebrow"><span aria-hidden="true">●</span> OPEN TO PRODUCT DESIGN CONVERSATIONS</p>
-        <h1>Let's make the <em>complex</em> feel clear<span>.</span></h1>
-        <p>If you are building a product where the details matter, I’d like to hear what you’re working on.</p>
-      </div>
-
-      <div class="contact-page__methods">
-        <p class="contact-page__small">01 / GET IN TOUCH</p>
-        <a class="contact-page__email" href={`mailto:${contact.email}?subject=Product%20design%20conversation`}><span>Email me directly</span><strong>{contact.email}</strong><b aria-hidden="true">↗</b></a>
-        <div class="contact-page__links">
-          <a href={contact.linkedin} target="_blank" rel="noopener noreferrer"><span>Connect on LinkedIn</span><span aria-hidden="true">↗</span></a>
-          <a href={contact.phoneHref}><span>Call {contact.phone}</span><span aria-hidden="true">↗</span></a>
-        </div>
-        <p class="contact-page__location">Based in {contact.location}. Available for conversations about product design roles and projects.</p>
-      </div>
-    </div>
-    <div class="wrap contact-page__bottom">
-      <p>Helpful context: the product, the problem, and what you would like to discuss.</p>
-      <a href={`${base}#work`}>Explore the work <span aria-hidden="true">↗</span></a>
-    </div>
-  </article>
-  <footer class="contact-page__footer"><div class="wrap">© 2026 Rajkumar Dhasan</div></footer>
-</Base>
-
+<Base title="Contact — Draj Kumar" description="Send Draj Kumar a project enquiry or a note about a product design role." current="contact">
+<div class="wrap letter">
+  <header><p>Contact</p><h1>Write to <i>Draj.</i></h1><p class="lead">Tell me about the product, the people who use it, or the role you have in mind.</p>
+    <address><a href={`mailto:${contact.email}`}>{contact.email}</a><a href={contact.linkedin}>LinkedIn ↗</a><a href={contact.phoneHref}>{contact.phone}</a><span>{contact.location}</span></address>
+  </header>
+  <form action={`https://formsubmit.co/${contact.email}`} data-endpoint={`https://formsubmit.co/ajax/${contact.email}`} method="post">
+    <div class="pair"><label>Your name<input name="name" required autocomplete="name" maxlength="120" /></label><label>Email address<input name="email" type="email" required autocomplete="email" maxlength="254" /></label></div>
+    <label>Subject <small>(optional)</small><input name="subject" maxlength="160" /></label>
+    <label>Message<textarea name="message" required rows="5" maxlength="6000"></textarea></label>
+    <input name="_honey" type="text" tabindex="-1" autocomplete="off" hidden />
+    <input name="_subject" type="hidden" value="New message from draj.me" />
+    <div class="send"><p>Delivered to my inbox via FormSubmit.</p><button type="submit">Send message ↗</button></div>
+    <p class="feedback" role="status" aria-live="polite"></p>
+  </form>
+</div></Base>
+<script>
+const form=document.querySelector<HTMLFormElement>('form[data-endpoint]');
+if(form){
+  const button=form.querySelector<HTMLButtonElement>('button')!;
+  const status=form.querySelector<HTMLElement>('[role=status]')!;
+  let sending=false;
+  form.addEventListener('input',event=>{
+    if(event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) event.target.setCustomValidity('');
+  });
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();
+    if(sending) return;
+    for(const field of form.querySelectorAll<HTMLInputElement|HTMLTextAreaElement>('[required]')){
+      field.value=field.value.trim();
+      if(!field.value)field.setCustomValidity('Please complete this field.');
+    }
+    if(!form.reportValidity()) return;
+    const fields=new FormData(form);
+    sending=true;button.disabled=true;button.textContent='Sending…';form.setAttribute('aria-busy','true');status.textContent='';
+    const controller=new AbortController();
+    const timer=window.setTimeout(()=>controller.abort(),20000);
+    try{
+      const response=await fetch(form.dataset.endpoint!,{method:'POST',headers:{Accept:'application/json','Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(fields)),signal:controller.signal});
+      const result=await response.json();
+      if(!response.ok || String(result.success)!=='true' || /needs activation|activate (this|the) form/i.test(String(result.message))) throw new Error('Delivery unavailable');
+      form.reset();status.dataset.state='sent';status.textContent='Thank you for writing. Your message was accepted for delivery to Draj.';
+    }catch{
+      status.dataset.state='error';status.textContent='Delivery could not be confirmed. Your message is still here. Try again or email drajkumar13@gmail.com directly.';
+    }finally{
+      clearTimeout(timer);sending=false;button.disabled=false;button.textContent='Send message ↗';form.removeAttribute('aria-busy');
+    }
+  });
+}
+</script>
 <style>
-  .contact-page { position:relative; min-height:calc(100svh - var(--header-h)); padding-top:calc(var(--header-h) + clamp(3rem,6vw,6rem)); }
-  .contact-page::before { content:''; position:absolute; inset:0; pointer-events:none; opacity:.14; background-image:linear-gradient(to right,var(--line) 1px,transparent 1px); background-size:calc(100% / 12) 100%; mask-image:linear-gradient(to bottom,transparent,#000 20%,transparent); }
-  .contact-page__main { position:relative; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:clamp(3rem,8vw,10rem); align-items:end; padding-bottom:clamp(5rem,8vw,8rem); }
-  .contact-page__eyebrow,.contact-page__small { color:var(--taggo); font-size:.72rem; font-weight:700; letter-spacing:.14em; }
-  .contact-page__eyebrow span { margin-right:.5rem; font-size:.6rem; }
-  .contact-page h1 { max-width:11ch; margin-top:clamp(3rem,6vw,6rem); font-family:var(--font-display); font-size:clamp(3.5rem,7vw,8rem); font-weight:450; line-height:.96; letter-spacing:-.06em; text-wrap:balance; }
-  .contact-page h1 em { color:var(--taggo); font-weight:inherit; font-style:normal; }
-  .contact-page h1 > span { color:var(--taggo); }
-  .contact-page__intro > p:last-child { max-width:38ch; margin-top:2rem; color:var(--ink-soft); font-size:clamp(1.1rem,1.5vw,1.4rem); }
-  .contact-page__methods { padding:2rem; border:1px solid var(--line); background:var(--stage-raised); }
-  .contact-page__email { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.25rem 1rem; margin-top:2.5rem; padding-bottom:2rem; border-bottom:1px solid var(--line); text-decoration:none; }
-  .contact-page__email > span { grid-column:1; color:var(--ink-muted); font-size:.78rem; }
-  .contact-page__email strong { grid-column:1; overflow-wrap:anywhere; font-family:var(--font-display); font-size:clamp(1.35rem,2.4vw,2.2rem); font-weight:500; letter-spacing:-.025em; }
-  .contact-page__email b { grid-column:2; grid-row:1/3; align-self:center; color:var(--taggo); font-size:2rem; font-weight:400; }
-  .contact-page__email:hover strong { color:var(--taggo); }
-  .contact-page__links { display:grid; }
-  .contact-page__links a { display:flex; justify-content:space-between; align-items:center; min-height:58px; border-bottom:1px solid var(--line); text-decoration:none; font-size:.91rem; font-weight:600; }
-  .contact-page__links a:hover { color:var(--taggo); }
-  .contact-page__links a span:last-child { color:var(--taggo); }
-  .contact-page__location { margin-top:2rem; color:var(--ink-muted); font-size:.83rem; }
-  .contact-page__bottom { position:relative; display:flex; justify-content:space-between; gap:2rem; padding-block:1.5rem; border-top:1px solid var(--line); color:var(--ink-muted); font-size:.8rem; }
-  .contact-page__bottom a { flex:none; color:var(--ink); font-weight:700; text-decoration:none; border-bottom:1px solid var(--taggo); }
-  .contact-page__bottom a span { color:var(--taggo); }
-  .contact-page__footer { padding-block:1.5rem; border-top:1px solid var(--line); color:var(--ink-muted); font-size:.76rem; }
-  @media (max-width:800px) { .contact-page__main { grid-template-columns:1fr; } .contact-page h1 { max-width:13ch; margin-top:3rem; } }
-  @media (max-width:599px) { .contact-page__main { gap:3rem; } .contact-page h1 { font-size:clamp(3rem,13vw,4.8rem); } .contact-page__methods { padding:1.25rem; } .contact-page__bottom { display:grid; } }
+.letter{padding-block:calc(var(--header-h) + clamp(2rem,6vw,6rem)) 5rem;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(3rem,8vw,8rem)}
+header>p:first-child{font-size:.85rem;color:var(--ink-muted)}h1{font:520 clamp(3.6rem,6vw,6.7rem)/1 var(--font-display);letter-spacing:-.07em;margin:.8rem 0 1.4rem}h1 i{font-family:Georgia,serif;font-weight:400}.lead{color:var(--ink-soft);max-width:32ch;font-size:1.15rem}address{display:grid;justify-items:start;margin-top:2rem;font-style:normal;gap:.75rem;font-size:.92rem}address a{text-underline-offset:.25em}address span{color:var(--ink-muted)}
+form{border-top:3px solid var(--signal);padding-top:2rem}.pair{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}label{display:block;margin-bottom:1.6rem;font-size:.95rem;font-weight:600}small,.send p{color:var(--ink-muted);font-size:.8rem;font-weight:400}
+input:not([hidden]),textarea{display:block;width:100%;border:0;border-bottom:1px solid var(--ink-muted);background:var(--stage-raised);color:var(--ink);font:inherit;font-weight:400;border-radius:0;margin-top:.5rem;padding:.8rem}.send{display:flex;align-items:center;justify-content:space-between;gap:1rem}.send button{border:0;background:var(--ink);color:var(--stage);font-weight:650;min-height:50px;padding:.6rem 1.25rem;cursor:pointer}.send button:disabled{opacity:.62}.feedback{margin-top:1.1rem;font-size:.94rem}.feedback:not(:empty){border-left:3px solid var(--signal);padding:.8rem 1rem;background:var(--stage-raised)}textarea{resize:vertical;min-height:8rem}
+@media(max-width:780px){.letter{grid-template-columns:1fr}.pair{gap:.8rem}}@media(max-width:440px){.pair{grid-template-columns:1fr;gap:0}.letter{gap:2rem}}
 </style>

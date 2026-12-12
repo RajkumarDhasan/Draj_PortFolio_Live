@@ -4,13 +4,14 @@
 
 :root {
   /* Surfaces and text (contrast measured on --stage) */
-  --stage: #17130f;          /* deep warm black */
-  --stage-raised: #221d18;
+  --signal: #ff8168;
+  --stage: #171820;          /* deep warm black */
+  --stage-raised: #22232d;
   --ink: #f2ece2;            /* 15.7:1 on stage */
-  --ink-soft: #d9d1c5;
-  --ink-muted: #a39a8c;      /* 6.6:1 on stage */
+  --ink-soft: #d3d2d8;
+  --ink-muted: #b2b1bc;      /* 6.6:1 on stage */
   --line: rgba(242, 236, 226, 0.14);
-  --header-surface: rgba(23, 19, 15, 0.92);
+  --header-surface: rgba(23,24,32,.95);
   --title-accent: #c9b7dc;
   --hero-color-1: #8be9ff;
   --hero-color-2: #b8a2ff;
@@ -60,7 +61,8 @@
 
 html[data-theme='light'] {
   color-scheme: light;
-  --stage: #f7f4ef;
+  --signal: #a73420;
+  --stage: #f7f5f0;
   --stage-raised: #eee9e2;
   --ink: #211c19;
   --ink-soft: #453c35;
@@ -219,3 +221,6 @@ html.no-motion-fallback .device-enter {
   /* No shared-element movement: the page simply fades */
   .vt-device { view-transition-name: none !important; }
 }
+
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.in-view{animation:chapter-appear .48s var(--ease-out) both}@keyframes chapter-appear{from{opacity:.4;transform:translateY(12px)}}}
+html[data-theme="light"] :focus-visible{outline-color:#623824}

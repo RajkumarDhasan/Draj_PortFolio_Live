@@ -1,18 +1,6 @@
 ---
-// One phone frame for every standalone mobile screen on the site: a restrained
-// iPhone 18 Pro silhouette drawn in CSS (no mockup image).
-//
-// Geometry, from Apple's published figures:
-//   body 71.9 x 150.0 mm; display 1206 x 2622 px (aspect 0.45995).
-//   At ~460 ppi the display is ~66.6 x 144.8 mm, so the bezel is ~2.6 mm on
-//   every side, about 3.65% of the body width.
-//   Display corner radius and Dynamic Island are drawn proportionally
-//   (island ~32% of display width, ~9.4% tall, ~2.8% from the top).
-//
-// The screenshot is never cropped or scaled up: it is fitted whole inside the
-// display (object-fit: contain), and any ratio difference shows the dark
-// display fill. The display mask uses the same radius as the inner bezel
-// edge, so there are no light wedges at the corners.
+// Front elevation based on the iPhone 17 Pro Max body (78 × 163.4 mm)
+// and 1320 × 2868 px display. Original artwork supplies its own status area.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
@@ -27,6 +15,8 @@ type Shot = {
 
 interface Props {
   steps: Shot[];
+  /** The central sensor sits in the blank status area of these full-screen exports. */
+  sensor?: boolean;
   /** 'player': images cycle via script; 'static': the page decides which screen shows */
   mode?: 'player' | 'static';
   /** Shared-element name for the homepage -> case-study transition */
@@ -42,6 +32,7 @@ interface Props {
 
 const {
   steps,
+  sensor = false,
   mode = 'player',
   transition,
   decorative = false,
@@ -69,7 +60,7 @@ const scroll = mode === 'static' && steps.length === 1 && steps[0]?.scroll === t
             alt={decorative ? '' : s.alt}
             widths={widthsFor(s.image.width)}
             sizes={sizes}
-            quality={82}
+            format="webp" quality={96}
             loading={eager || (mode === 'player' && i === 0) ? 'eager' : 'lazy'}
             decoding="async"
             class:list={['device__img', s.screen && 'device__img--screen', (mode === 'player' || steps.length === 1) && i === 0 && 'is-active']}
@@ -80,7 +71,7 @@ const scroll = mode === 'static' && steps.length === 1 && steps[0]?.scroll === t
         ))
       }
     </div>
-    <span class="device__island" aria-hidden="true"></span>
+    {sensor && <span class="sensor" aria-hidden="true"/>}
   </div>
 </div>
 
@@ -93,17 +84,22 @@ const scroll = mode === 'static' && steps.length === 1 && steps[0]?.scroll === t
   /* All frame measurements are % of the body width (cqw) so the silhouette
      keeps its proportions at every size. */
   .device__body {
-    --bezel: 3.65cqw;
+    --bezel: 3.28cqw;
     --display-r: 13cqw; /* ~14% of the display width */
     position: relative;
-    aspect-ratio: 71.9 / 150;
-    padding: var(--bezel);
+    aspect-ratio: 78 / 163.4;
+    padding: 3.21cqw var(--bezel);
     border-radius: calc(var(--display-r) + var(--bezel));
-    background: #0b0a09;
+    background: #242529;
+    outline: 1px solid #85878b;
     box-shadow:
       inset 0 0 0 1px rgba(242, 236, 226, 0.14),
       0 2.5rem 5rem -1.5rem rgba(0, 0, 0, 0.6);
   }
+  .sensor { position:absolute; top:5.5cqw; left:50%; transform:translateX(-50%); width:25cqw; height:6.6cqw; border-radius:9cqw; background:#07080a; pointer-events:none; }
+  .device__body::before,.device__body::after { content:''; position:absolute; width:.65cqw; background:#7b7e84; border-radius:.4cqw; }
+  .device__body::before { left:-.6cqw; top:23%; height:7%; box-shadow:0 17cqw #7b7e84; }
+  .device__body::after { right:-.6cqw; top:31%; height:11%; }
   .device--paper .device__body {
     box-shadow:
       inset 0 0 0 1px rgba(255, 255, 255, 0.12),
@@ -153,18 +149,7 @@ const scroll = mode === 'static' && steps.length === 1 && steps[0]?.scroll === t
     width: 100%;
     height: auto;
   }
-  .device__island {
-    position: absolute;
-    z-index: 1;
-    top: 6.25cqw;
-    left: 50%;
-    width: 29.5cqw;
-    height: 8.7cqw;
-    transform: translateX(-50%);
-    border-radius: 999px;
-    background: #000;
-    pointer-events: none;
-  }
+
   @media (prefers-reduced-motion: reduce) {
     .device__display :global(.device__img) { transition: none; }
   }

@@ -24,7 +24,7 @@ const { title, description, home = false, current } = Astro.props;
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#17130f" />
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="/favicon.svg" />
     <script is:inline>
       (function () {
         var d = document.documentElement;
@@ -55,5 +55,13 @@ const { title, description, home = false, current } = Astro.props;
     <main id="main" tabindex="-1">
       <slot />
     </main>
+    <script>
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
+        const observer=new IntersectionObserver(entries=>{
+          for(const entry of entries) if(entry.isIntersecting){entry.target.classList.add('in-view');observer.unobserve(entry.target);}
+        },{threshold:.15});
+        document.querySelectorAll('.chapter__title,.work-head,.ab-section h2').forEach(el=>observer.observe(el));
+      }
+    </script>
   </body>
 </html>

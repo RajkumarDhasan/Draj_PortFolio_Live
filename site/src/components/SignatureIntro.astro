@@ -1,0 +1,10 @@
+<div class="signature-intro" aria-hidden="true"><div>Draj <i>Kumar</i><span></span></div></div>
+<style>
+.signature-intro{display:none}
+@media(prefers-reduced-motion:no-preference){
+:global(html[data-intro]) .signature-intro{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:#181824;color:#f4f0e8;pointer-events:none;animation:open-cover .46s cubic-bezier(.75,0,.18,1) .48s both}
+.signature-intro div{position:relative;font:530 clamp(3.5rem,8vw,7rem)/1 var(--font-display);letter-spacing:-.075em;animation:signature .4s ease-out both}
+.signature-intro i{font-family:Georgia,serif;font-weight:400}.signature-intro span{position:absolute;left:0;right:0;bottom:-.12em;height:3px;background:#fc654c;transform-origin:left;animation:rule-in .42s ease-out both}
+@keyframes rule-in{from{transform:scaleX(0)}}@keyframes signature{from{opacity:0;transform:perspective(400px) rotateX(-25deg) translateY(12px)}}@keyframes open-cover{to{clip-path:inset(0 0 100%);visibility:hidden}}
+}
+</style>

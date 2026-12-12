@@ -1,89 +1,31 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
+import SignatureIntro from '../components/SignatureIntro.astro';
 import ProjectDeck from '../components/ProjectDeck.astro';
 import { projects } from '../data/projects';
 ---
-
-<Base
-  title="Rajkumar Portfolio | Product Designer"
-  description="Rajkumar Dhasan's product design portfolio: Taggo, a UAE trading app exploration, TheEvents, eSanad and Noma. Explore the decisions behind each project."
-  home
->
+<Base title="Draj Kumar — Product Designer" description="Product design from Abu Dhabi. Explore Draj Kumar’s mobile work across mobility, investing, commerce and hospitality." home>
+  <script is:inline slot="head">
+    try { if (!location.hash && !sessionStorage.getItem('draj-introduction') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.dataset.intro=''; sessionStorage.setItem('draj-introduction','seen');
+    }} catch {}
+  </script>
+  <SignatureIntro slot="overlay" />
   <Hero />
-
-  <section id="work" class="work" aria-labelledby="work-title">
-    <div class="wrap work__head">
-      <div><p class="work__label">01 / THE WORK</p><h2 id="work-title" class="section-title">Selected work<span>.</span></h2></div>
-      <p class="section-lead">Five different problems. One thread: make the next decision easier to understand.</p>
-    </div>
-    <div class="wrap"><ProjectDeck projects={projects} /></div>
-  </section>
-
-  <section class="contact" aria-labelledby="contact-title">
-    <div class="wrap">
-      <p class="work__label">02 / WHAT'S NEXT</p>
-      <h2 id="contact-title" class="section-title">Have a complex product problem?</h2>
-      <a href="/contact/" class="contact__link">Let's talk about it <span aria-hidden="true">↗</span></a>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="wrap">
-      <p>© 2026 Rajkumar Dhasan</p>
-    </div>
-  </footer>
+  <section id="work" class="work"><div class="wrap">
+    <div class="work-head"><h2>Selected <i>work</i></h2><a href="/about/">About my practice ↗</a></div>
+    <ProjectDeck projects={projects} />
+  </div></section>
+  <footer class="wrap end"><div><p>Have a role or project in mind?</p><a href="/contact/">Get in touch <span>↗</span></a></div><small>© Draj Kumar</small></footer>
 </Base>
-
 <script>
-  import { initProjectDeck } from '../scripts/projectDeck';
-
-  document.documentElement.classList.add('js-ready');
-  initProjectDeck();
+import { initProjectDeck } from '../scripts/projectDeck';
+initProjectDeck();
 </script>
-
 <style>
-  .section-title {
-    font-family: var(--font-display);
-    font-weight: 450;
-    font-size: clamp(3rem,6vw,6rem);
-    line-height: 1;
-    letter-spacing: -0.05em;
-  }
-  .section-title span { color: var(--taggo); }
-  .section-lead {
-    max-width: 38rem;
-    color: var(--ink-soft);
-    font-size: clamp(1.1rem,1.6vw,1.35rem);
-  }
-  .work__label { margin-bottom:1rem; color:var(--taggo); font-size:.7rem; font-weight:700; letter-spacing:.14em; }
-  .work__head { display:flex; justify-content:space-between; align-items:end; gap:2rem; padding-top: clamp(5rem, 7vw, 8rem); padding-bottom: clamp(2rem, 3vw, 3rem); }
-
-  .contact {
-    border-top: 1px solid var(--line);
-    padding-block: clamp(5rem, 7vw, 9rem);
-  }
-  .contact__link {
-    display: inline-flex;
-    align-items: center;
-    gap:2rem;
-    margin-top:2rem;
-    min-height: 44px;
-    font-weight: 600;
-    font-size:clamp(1.2rem,2vw,1.8rem);
-    text-decoration:none;
-    border-bottom:1px solid var(--taggo);
-  }
-  .contact__link span { color:var(--taggo); }
-  .footer {
-    border-top: 1px solid var(--line);
-    padding-block: 2rem;
-    color: var(--ink-muted);
-    font-size: var(--fs-caption);
-  }
-  @media (max-width: 599px) {
-    .work__head { display:block; padding-top: 4.5rem; padding-bottom: 2.5rem; }
-    .section-lead { margin-top:1.25rem; }
-    .contact { padding-block: 4.5rem; }
-  }
+.work{border-top:1px solid var(--line);padding:clamp(2.5rem,5vw,5rem) 0}
+.work-head,.end{display:flex;align-items:baseline;justify-content:space-between;gap:1.25rem}
+.work-head{margin-bottom:1.75rem}.work-head h2,.end a{font:530 clamp(2.4rem,4.4vw,4.3rem)/1.1 var(--font-display);letter-spacing:-.06em}.work-head h2 i{font-family:Georgia,serif;font-weight:400}
+.work-head a{font-size:.85rem;text-underline-offset:.35em}.end{border-top:1px solid var(--line);padding-block:clamp(3rem,7vw,7rem);align-items:end}.end p,.end small{font-size:.85rem;color:var(--ink-soft)}.end a{display:inline-block;text-decoration:none;margin-top:.75rem}.end a span{color:var(--signal)}@media(max-width:540px){.end{display:grid}.work-head{align-items:center}}
 </style>

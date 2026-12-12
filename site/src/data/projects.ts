@@ -5,12 +5,11 @@
 import type { ImageMetadata } from 'astro';
 import taggoLogo from '../assets/logos/taggo.png';
 import theeventsLogo from '../assets/logos/theevents.png';
-import { taggoSteps } from './taggo';
+import taggoHome from '../assets/taggo/services-home.png';
 import eventsHome from '../assets/theevents/buyer/01-home.png';
 import nomaBuilder from '../assets/noma/builder-en-04.png';
-import tradingHome from '../assets/trading/home-en.png';
-import tradingMarkets from '../assets/trading/markets-en.png';
-import tradingDetail from '../assets/trading/detail-en.png';
+import tradingHome from '../assets/trading/frames/portfolio.png';
+import tradingMarkets from '../assets/trading/frames/stock.png';
 
 export type Screen = { image: ImageMetadata; alt: string };
 
@@ -38,7 +37,7 @@ export const projects: ProjectSummary[] = [
     logo: taggoLogo,
     category: 'Mobility',
     status: 'Published on iOS and Android',
-    promise: 'Booking, cancelling and recovering a car, with the cost clear before you commit.',
+    promise: 'One home for getting around Abu Dhabi. I designed how riders book, see their fare and handle a change of plan.',
     role: 'UX/UI designer · customer and driver apps',
     decisions: [
       'Fare and payment shown before you book',
@@ -47,7 +46,7 @@ export const projects: ProjectSummary[] = [
     ],
     accent: '#f0dd50',
     onAccent: '#17130f',
-    screens: taggoSteps,
+    screens: [{ image: taggoHome, alt: 'Taggo home with ride, cargo, recovery, bike delivery and rental services.' }],
     player: true,
     transitionName: 'taggo-device',
   },
@@ -66,9 +65,8 @@ export const projects: ProjectSummary[] = [
     accent: '#75c7f4',
     onAccent: '#112034',
     screens: [
-      { image: tradingHome, alt: 'Trading app English home design with portfolio, UAE market snapshot and watchlist.' },
-      { image: tradingMarkets, alt: 'Trading app Markets design with ADX and DFM selection and market status.' },
-      { image: tradingDetail, alt: 'Trading app stock detail design with quote, market status and sample price history.' },
+      { image: tradingHome, alt: 'Dark portfolio overview with total value, benchmark and allocation.' },
+      { image: tradingMarkets, alt: 'Dark stock detail with quote and price history.' },
     ],
     transitionName: 'trading-device',
   },

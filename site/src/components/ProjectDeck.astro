@@ -1,137 +1,32 @@
 ---
+import Device from './Device.astro';
 import { Image } from 'astro:assets';
+import car from '../assets/taggo/taggo-car.png';
 import type { ProjectSummary } from '../data/projects';
-
-interface Props { projects: ProjectSummary[] }
-const { projects } = Astro.props;
-const base = import.meta.env.BASE_URL;
+const { projects } = Astro.props as {projects:ProjectSummary[]};
 ---
-
-<div class="showcase" data-project-deck aria-label="Selected projects">
-  <div class="showcase__topline">
-    <p>Selected projects <span aria-hidden="true">/</span> {String(projects.length).padStart(2, '0')}</p>
-    <p>Use the arrows, tabs or swipe to browse</p>
-  </div>
-
-  <ol class="showcase__panels">
-    {projects.map((project, index) => (
-      <li class="project" data-deck-card data-active={index === 0 ? 'true' : 'false'} style={`--project-accent:${project.accent};--project-ink:${project.onAccent}`}>
-        <div class="project__copy">
-          <div class="project__eyebrow"><span>{String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span><span>{project.category}</span></div>
-          <div class="project__story">
-            <p class="project__status">{project.status}</p>
-            <h3>{project.name}</h3>
-            <p class="project__promise">{project.promise}</p>
-            <p class="project__role">{project.role}</p>
-          </div>
-          <div class="project__foot">
-            <a href={`${base}${project.slug}/`} data-deck-link>{project.slug === 'esanad' ? 'View project preview' : 'Explore the case study'} <span aria-hidden="true">↗</span></a>
-            <span>{project.slug === 'esanad' ? 'Story in progress' : `${project.decisions.length} design decisions`}</span>
-          </div>
-        </div>
-        <div class:list={['project__art', project.slug === 'esanad' && 'project__art--pending']}>
-          <span class="project__art-label" aria-hidden="true">{project.slug === 'esanad' ? 'IN PROGRESS' : 'SELECTED INTERFACE'}</span>
-          <span class="project__art-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-          {project.screens.length ? (
-            <div class="project__screens">
-              {project.screens.slice(0, 2).map((screen, screenIndex) => (
-                <Image src={screen.image} alt={screen.alt} class:list={['project__screen', screenIndex === 1 && 'project__screen--secondary']} widths={[260, 390, 520]} sizes="(max-width: 700px) 55vw, 28vw" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
-              ))}
-            </div>
-          ) : (
-            <div class="project__coming" aria-hidden="true"><span>e.</span><small>A story in the making</small></div>
-          )}
-          <span class="project__art-caption" aria-hidden="true">{project.slug === 'trading' ? 'ADX / DFM · EN / AR' : project.slug === 'esanad' ? 'MORE TO COME' : 'PRODUCT EXPERIENCE'}</span>
-        </div>
-      </li>
-    ))}
-  </ol>
-
-  <div class="showcase__navigation" aria-label="Browse projects">
-    <button type="button" class="showcase__arrow" data-deck-prev aria-label="Previous project"><span aria-hidden="true">←</span></button>
-    <div class="showcase__tabs" role="group" aria-label="Choose a project">
-      {projects.map((project, index) => <button type="button" data-deck-pick={index} aria-label={`Show ${project.name}`} aria-current={index === 0 ? 'true' : undefined}><span>{String(index + 1).padStart(2, '0')}</span><strong>{project.name}</strong></button>)}
+<div class="deck" data-project-deck aria-label="Browse selected projects">
+  <div class="controls"><div class="index" role="group" aria-label="Choose a project">
+    {projects.map((p,i)=><button type="button" data-deck-pick={i} aria-label={`Show ${p.name}`} aria-current={i===0?'true':undefined}>{p.name}</button>)}
+  </div><div class="arrows"><button data-deck-prev aria-label="Previous project">←</button><button data-deck-next aria-label="Next project">→</button></div></div>
+  <ol class="plates">{projects.map((p,i)=><li class:list={['plate',p.slug]} style={`--stock:${p.accent};--print:${p.onAccent}`} data-deck-card data-active={i===0?'true':'false'}>
+    <div class="caption"><p class="category">{p.category}</p><h3>{p.name}</h3><p class="pitch">{p.promise}</p><p class="role">{p.role}</p><a data-deck-link href={`/${p.slug}/`}>{p.slug==='esanad'?'Project preview':'Read case study'} <span aria-hidden="true">↗</span></a></div>
+    <div class="art">
+      {p.screens[0] ? <>
+        {p.slug==='taggo' && <Image class="car" src={car} alt="" widths={[240,480]} sizes="22vw" loading="lazy" />}
+        {p.screens[1] && p.slug!=='taggo' && <div class="companion"><Device steps={[p.screens[1]]} mode="static" decorative /></div>}
+        <div class="lead-phone"><Device sensor={p.slug==='taggo'||p.slug==='trading'} transition={p.transitionName} steps={[p.screens[0]]} mode="static" sizes="(max-width:600px) 54vw, 240px" /></div>
+      </> : <em>In progress</em>}
     </div>
-    <button type="button" class="showcase__arrow" data-deck-next aria-label="Next project"><span aria-hidden="true">→</span></button>
-  </div>
-  <p class="visually-hidden" aria-live="polite" data-deck-live></p>
+  </li>)}</ol>
+  <span data-deck-live class="visually-hidden" aria-live="polite"></span>
 </div>
-
 <style>
-  .showcase { padding-bottom: clamp(5rem, 9vw, 10rem); }
-  .showcase__topline { display:flex; justify-content:space-between; gap:1rem; padding-bottom:1.1rem; font-size:.72rem; font-weight:700; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-muted); }
-  .showcase__topline p:first-child { color:var(--ink); }
-  .showcase__topline span { color:var(--taggo); margin:0 .5rem; }
-  .showcase__panels { list-style:none; }
-  .project { display:grid; grid-template-columns:minmax(0, .92fr) minmax(0, 1.08fr); min-height:clamp(32rem, 47vw, 42rem); border:1px solid var(--line); background:var(--stage-raised); }
-  .project + .project { margin-top:2rem; }
-  .project__copy { min-width:0; display:flex; flex-direction:column; padding:clamp(1.5rem,3vw,3.25rem); }
-  .project__eyebrow { display:flex; justify-content:space-between; gap:1rem; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--ink-muted); }
-  .project__eyebrow span:first-child { color:var(--project-accent); }
-  .project__story { margin-block:auto; padding-block:3rem; }
-  .project__status { width:max-content; max-width:100%; margin-bottom:1rem; padding:.42rem .7rem; border:1px solid color-mix(in srgb,var(--project-accent) 50%,transparent); border-radius:2px; color:var(--project-accent); font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; }
-  .project h3 { font-family:var(--font-display); font-size:clamp(3rem,5.4vw,6.5rem); font-weight:450; line-height:.95; letter-spacing:-.055em; text-wrap:balance; }
-  .project__promise { max-width:30ch; margin-top:1.5rem; color:var(--ink-soft); font-size:clamp(1.12rem,1.5vw,1.5rem); line-height:1.42; text-wrap:balance; }
-  .project__role { margin-top:1.5rem; color:var(--ink-muted); font-size:.78rem; letter-spacing:.03em; }
-  .project__foot { display:flex; align-items:end; justify-content:space-between; gap:1.5rem; padding-top:1.25rem; border-top:1px solid var(--line); }
-  .project__foot a { display:inline-flex; align-items:center; justify-content:space-between; gap:2rem; min-height:44px; font-size:.84rem; font-weight:700; text-decoration:none; border-bottom:1px solid var(--project-accent); }
-  .project__foot a span { color:var(--project-accent); font-size:1.3rem; font-weight:400; }
-  .project__foot a:hover { color:var(--project-accent); }
-  .project__foot > span { color:var(--ink-muted); font-size:.7rem; text-align:right; text-transform:uppercase; letter-spacing:.08em; }
-  .project__art { position:relative; min-width:0; min-height:100%; display:grid; place-items:center; overflow:hidden; isolation:isolate; background:color-mix(in srgb,var(--project-accent) 20%,#1b1b1b); }
-  .project__art::before { content:''; position:absolute; inset:0; z-index:-1; opacity:.2; background-image:linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px); background-size:4rem 4rem; color:var(--project-accent); mask-image:linear-gradient(135deg,transparent,#000); }
-  .project__art::after { content:''; position:absolute; width:72%; aspect-ratio:1; border:1px solid color-mix(in srgb,var(--project-accent) 36%,transparent); border-radius:50%; z-index:-1; }
-  .project__art-label,.project__art-caption { position:absolute; left:1.5rem; z-index:2; color:var(--project-accent); font-size:.66rem; font-weight:700; letter-spacing:.14em; }
-  .project__art-label { top:1.5rem; }
-  .project__art-caption { bottom:1.5rem; }
-  .project__art-number { position:absolute; top:.35rem; right:1.25rem; color:color-mix(in srgb,var(--project-accent) 40%,transparent); font-family:var(--font-display); font-size:clamp(4rem,7vw,8rem); line-height:1; letter-spacing:-.08em; }
-  .project__screens { width:100%; height:100%; min-height:30rem; display:flex; align-items:center; justify-content:center; gap:clamp(.7rem,2vw,2rem); padding:4rem 2rem 3rem; }
-  .project__screen { width:auto; height:auto; max-width:min(41%,18rem); max-height:clamp(24rem,36vw,34rem); object-fit:contain; border-radius:clamp(1.3rem,2vw,2rem); box-shadow:0 2rem 3.5rem rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.16); transform:rotate(-5deg); }
-  .project__screen--secondary { max-width:min(35%,15rem); max-height:clamp(20rem,29vw,27rem); transform:translateY(2rem) rotate(6deg); }
-  .project__coming { width:min(70%,24rem); aspect-ratio:1; display:flex; flex-direction:column; justify-content:space-between; padding:2rem; background:var(--project-accent); color:var(--project-ink); box-shadow:1.5rem 1.5rem 0 color-mix(in srgb,var(--project-accent) 27%,transparent); transform:rotate(-7deg); }
-  .project__coming span { font-family:var(--font-display); font-size:clamp(6rem,11vw,10rem); line-height:.8; }
-  .project__coming small { font-size:1rem; font-weight:700; }
-  .showcase__navigation { display:flex; align-items:stretch; gap:.5rem; padding-top:1rem; }
-  .showcase__arrow { flex:none; width:3.5rem; min-height:4.5rem; border:1px solid var(--line); background:var(--stage-raised); cursor:pointer; font-size:1.5rem; transition:background .16s,border-color .16s; }
-  .showcase__arrow:hover { background:var(--ink); color:var(--stage); }
-  .showcase__tabs { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.5rem; flex:1; min-width:0; }
-  .showcase__tabs button { min-width:0; min-height:4.5rem; display:flex; flex-direction:column; align-items:start; justify-content:space-between; gap:.3rem; padding:.75rem 1rem; border:1px solid var(--line); background:transparent; text-align:left; cursor:pointer; transition:background .16s,border-color .16s; }
-  .showcase__tabs button:hover { border-color:var(--ink-muted); }
-  .showcase__tabs button[aria-current] { background:var(--ink); color:var(--stage); border-color:var(--ink); }
-  .showcase__tabs span { font-size:.68rem; font-variant-numeric:tabular-nums; color:var(--ink-muted); }
-  .showcase__tabs button[aria-current] span { color:var(--stage); opacity:.65; }
-  .showcase__tabs strong { font-size:.82rem; line-height:1.1; }
-  .showcase.is-enhanced .project { display:none; }
-  .showcase.is-enhanced .project[data-active='true'] { display:grid; animation:project-enter .38s cubic-bezier(.2,.75,.2,1) both; }
-  @keyframes project-enter { from { opacity:.65; transform:translateX(16px); } to { opacity:1; transform:none; } }
-  @media (max-width:800px) {
-    .project { grid-template-columns:1fr; }
-    .project__copy { min-height:24rem; }
-    .project__art { min-height:30rem; }
-    .project__screens { min-height:30rem; }
-    .project__screen { max-height:25rem; }
-    .project__screen--secondary { max-height:20rem; }
-    .showcase__tabs strong { font-size:.72rem; }
-  }
-  @media (max-width:599px) {
-    .showcase__topline p:last-child { display:none; }
-    .project__copy { min-height:0; padding:1.3rem; }
-    .project__story { padding-block:2rem; }
-    .project h3 { font-size:clamp(2.8rem,13vw,4.3rem); }
-    .project__promise { font-size:1.08rem; }
-    .project__foot > span { display:none; }
-    .project__art { min-height:27rem; }
-    .project__screens { min-height:27rem; padding:2.5rem 1.5rem; }
-    .project__screen { max-height:23rem; max-width:65%; border-radius:1.15rem; }
-    .project__screen--secondary { display:none; }
-    .project__art-number { font-size:5rem; }
-    .project__coming { width:55%; }
-    .showcase__navigation { display:grid; grid-template-columns:3rem minmax(0,1fr) 3rem; }
-    .showcase__arrow { width:3rem; min-height:3.6rem; }
-    .showcase__tabs { display:flex; overflow-x:auto; scrollbar-width:none; scroll-snap-type:x mandatory; }
-    .showcase__tabs::-webkit-scrollbar { display:none; }
-    .showcase__tabs button { flex:0 0 auto; min-height:3.6rem; min-width:4.5rem; padding:.55rem .7rem; scroll-snap-align:center; }
-    .showcase__tabs strong { font-size:.68rem; }
-  }
-  @media (prefers-reduced-motion:reduce) { .showcase.is-enhanced .project[data-active='true'] { animation:none; } }
+.controls,.index,.arrows{display:flex;align-items:center}.controls{justify-content:space-between;border-top:1px solid var(--line);margin-bottom:.9rem;gap:.6rem}.index{overflow:auto;scrollbar-width:thin;gap:clamp(.5rem,2vw,2rem)}.controls button{border:0;background:transparent;min-height:48px;cursor:pointer}.index button{position:relative;padding:.6rem .25rem;white-space:nowrap;font-size:.89rem;color:var(--ink-muted);font-weight:600}.index button[aria-current]{color:var(--ink)}.index button[aria-current]::after{content:'';position:absolute;inset:auto 0 3px;height:2px;background:var(--signal)}.arrows{gap:.15rem}.arrows button{min-width:44px;font-size:1.3rem}.controls button:hover{color:var(--signal)}
+.plates{list-style:none;perspective:1500px}.plate{display:grid;grid-template-columns:1fr 1.15fr;color:var(--print);background:var(--stock);position:relative;isolation:isolate;overflow:hidden}.plate+.plate{margin-top:1rem}.deck.is-enhanced .plate{display:none;margin:0}.deck.is-enhanced .plate[data-active=true]{display:grid;animation:turn-in .34s cubic-bezier(.18,.77,.22,1) both}
+.caption{padding:clamp(2rem,4.7vw,5rem);align-self:center;z-index:2}.category,.role{font-size:.78rem;font-weight:600}.category{text-transform:uppercase;letter-spacing:.12em}.caption h3{font:600 clamp(3rem,5.8vw,6.3rem)/.98 var(--font-display);letter-spacing:-.07em;margin:.65rem 0 1.2rem}.pitch{max-width:32ch;font-size:clamp(1rem,1.5vw,1.25rem);line-height:1.5}.role{margin:1rem 0 2rem}.caption a{display:inline-flex;align-items:center;gap:1.4rem;min-height:44px;border-bottom:1px solid;text-decoration:none;font-size:.91rem;font-weight:650}
+.art{min-height:clamp(30rem,42vw,37rem);position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate;background:color-mix(in srgb,var(--stock) 87%,white)}.art:before{content:'';position:absolute;z-index:-1;inset:9% -10% -12% 20%;transform:rotate(-18deg);background:color-mix(in srgb,var(--stock) 85%,var(--print))}.lead-phone{position:relative;width:min(40%,13.6rem);--device-w:100%;z-index:1}.car{position:absolute;width:48%;left:-6%;bottom:13%;z-index:2;filter:drop-shadow(0 12px 9px #211c152d);pointer-events:none}.taggo .lead-phone{margin-left:20%}.companion{width:min(33%,11rem);--device-w:100%;margin-right:1.5rem;transform:translateY(-1.5rem)}.art em{font:italic clamp(2rem,4vw,3.8rem)/1 Georgia,serif}.deck:not(.is-enhanced) .controls{display:none}
+@keyframes turn-in{from{opacity:.4;transform:translateX(2%) rotateY(-7deg) scale(.99)}}
+@media(max-width:700px){.plate{grid-template-columns:1fr}.art{grid-row:1;min-height:23rem}.lead-phone{width:9.8rem}.companion{width:7.5rem;margin-right:1rem}.caption{padding:1.65rem}.caption h3{margin-bottom:.75rem}.role{margin:.75rem 0}.car{width:40%;left:4%}.index button{font-size:.78rem}.arrows button{min-width:42px}.caption a{min-height:46px}}
+@media(prefers-reduced-motion:reduce){.deck.is-enhanced .plate[data-active=true]{animation:none}}
 </style>

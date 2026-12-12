@@ -27,7 +27,7 @@ const { project, lead, meta, note, designed, decisions, chapters, headerScreens,
 const base = import.meta.env.BASE_URL;
 ---
 
-<Base title={`${project.name} case study | Rajkumar Portfolio`} description={lead}>
+<Base title={`${project.name} case study | Draj Kumar`} description={lead}>
   {
     rememberScreen && (
       <Fragment slot="head">
@@ -85,13 +85,13 @@ const base = import.meta.env.BASE_URL;
           )}
           {note && <p class="case-hero__note">{note}</p>}
         </div>
-        <div class="case-hero__media" data-remember={rememberScreen ? 'true' : undefined}>
+        <div class:list={['case-hero__media', ['taggo', 'trading'].includes(project.slug) && 'case-hero__exhibit']} data-remember={rememberScreen ? 'true' : undefined}>
           <div class="case-hero__glow" aria-hidden="true"></div>
           <Device
+            sensor={project.slug==='taggo'||project.slug==='trading'}
             steps={headerScreens}
             mode="static"
             transition={project.transitionName}
-            decorative
             eager
           />
         </div>
@@ -99,6 +99,7 @@ const base = import.meta.env.BASE_URL;
     </header>
 
     <div class="paper">
+      <slot name="feature" />
       <section class="case-summary" aria-label={`${project.name} at a glance`}>
         <div class="wrap case-summary__grid">
           <div>
@@ -276,6 +277,19 @@ const base = import.meta.env.BASE_URL;
     display: grid;
     justify-items: center;
   }
+  .case-hero__exhibit {
+    width: min(100%,32rem);
+    padding: clamp(1.5rem,3vw,3rem) clamp(2rem,5vw,5rem);
+    background: color-mix(in srgb,var(--accent) 82%,white);
+    overflow: hidden;
+    justify-self: center;
+  }
+  .case-hero__exhibit::before {
+    content: ''; position: absolute; inset: 18% -25% -25% 17%;
+    z-index: -1; transform: rotate(-17deg);
+    background: color-mix(in srgb,var(--accent) 88%,#161722);
+  }
+  .case-hero__exhibit .case-hero__glow { display:none; }
   .case-hero__glow {
     position: absolute;
     z-index: -1;

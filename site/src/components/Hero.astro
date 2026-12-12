@@ -1,81 +1,44 @@
 ---
 import { Image } from 'astro:assets';
-import taggoHome from '../assets/taggo/01-confirm-pickup.png';
-import tradingHome from '../assets/trading/home-en.png';
+import portrait from '../assets/about/draj-studio.webp';
 ---
-
-<section class="hero" aria-labelledby="hero-title" data-hero>
-  <div class="wrap hero__grid">
-    <div class="hero__content">
-      <p class="hero__kicker"><span class="hero__dot" aria-hidden="true"></span> Rajkumar Dhasan <span aria-hidden="true">/</span> Product designer</p>
-      <h1 id="hero-title">Designing the <em>moment before</em> a decision<span class="hero__period">.</span></h1>
-      <p class="hero__lead">I turn complex product choices into interfaces people can understand and act on with confidence.</p>
-      <div class="hero__actions">
-        <a href="#work" class="hero__primary">Explore my work <span aria-hidden="true">↓</span></a>
-        <a href="/contact/" class="hero__secondary">Start a conversation <span aria-hidden="true">↗</span></a>
-      </div>
-      <p class="hero__note">Based in Abu Dhabi <span aria-hidden="true">·</span> Working across apps, systems and service journeys</p>
+<section class="cover" aria-labelledby="identity">
+  <div class="wrap cover-layout">
+    <div class="identity">
+      <p class="byline"><span></span> Abu Dhabi, UAE</p>
+      <h1 id="identity"><span>Draj</span> <i>Kumar</i></h1>
+      <h2>Senior Product Designer</h2>
+      <p class="summary">I design mobile products for the UAE, from booking a ride to reviewing a trade. My work brings complex journeys into focus in English and Arabic.</p>
+      <a class="cover-link" href="#work">Explore selected work <b aria-hidden="true">↓</b></a>
     </div>
-    <div class="hero__visual" aria-label="Selected interface work from Taggo and the Trading app">
-      <div class="hero__orbit" aria-hidden="true"></div>
-      <div class="hero__tile hero__tile--back"><span>02 / FINTECH</span><Image src={tradingHome} alt="Trading app portfolio, market overview and watchlist screen" widths={[240,360,480]} sizes="(max-width: 700px) 42vw, 16vw" loading="eager" /></div>
-      <div class="hero__tile hero__tile--front"><span>01 / MOBILITY</span><Image src={taggoHome} alt="Taggo pickup map and ride destination screen" widths={[240,360,480]} sizes="(max-width: 700px) 50vw, 19vw" loading="eager" /></div>
-      <div class="hero__visual-foot" aria-hidden="true"><span>DESIGN IN CONTEXT</span><span>01—05</span></div>
-    </div>
+    <figure class="portrait">
+      <div class="print"><Image src={portrait} alt="Draj sitting on his motorcycle" widths={[360,600,900]} sizes="(max-width: 700px) 76vw, 32vw" loading="eager" fetchpriority="high" /></div>
+      <figcaption>Draj Kumar <span>Product &amp; interaction design</span></figcaption>
+    </figure>
   </div>
-  <div class="wrap hero__bottom"><span>Scroll to see the work</span><span>↓</span></div>
 </section>
-
 <style>
-  .hero { position:relative; padding-top:calc(var(--header-h) + clamp(3rem,6vw,6rem)); border-bottom:1px solid var(--line); overflow:hidden; }
-  .hero::before { content:''; position:absolute; inset:0; opacity:.18; pointer-events:none; background-image:linear-gradient(to right,var(--line) 1px,transparent 1px); background-size:calc(100% / 12) 100%; mask-image:linear-gradient(to bottom,transparent,#000 25%,transparent); }
-  .hero__grid { position:relative; display:grid; grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr); gap:clamp(2rem,5vw,6rem); align-items:center; min-height:min(44rem,75svh); padding-bottom:clamp(3rem,5vw,5rem); }
-  .hero__content { position:relative; z-index:2; }
-  .hero__kicker { display:flex; align-items:center; gap:.7rem; margin-bottom:clamp(2rem,4vw,4rem); font-size:.74rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-muted); }
-  .hero__kicker > span:not(.hero__dot) { color:var(--taggo); }
-  .hero__dot { width:.6rem; height:.6rem; border-radius:50%; background:var(--taggo); box-shadow:0 0 0 .3rem color-mix(in srgb,var(--taggo) 16%,transparent); }
-  .hero h1 { max-width:11ch; font-family:var(--font-display); font-weight:450; font-size:clamp(3.6rem,6.4vw,7.5rem); letter-spacing:-.06em; line-height:.98; text-wrap:balance; }
-  .hero h1 em { font-weight:450; font-style:normal; color:var(--taggo); }
-  .hero__period { color:var(--taggo); }
-  .hero__lead { max-width:36ch; margin-top:2rem; color:var(--ink-soft); font-size:clamp(1.1rem,1.6vw,1.5rem); line-height:1.4; text-wrap:pretty; }
-  .hero__actions { display:flex; flex-wrap:wrap; gap:1.5rem 2rem; align-items:center; margin-top:2.2rem; }
-  .hero__actions a { display:inline-flex; gap:1.6rem; align-items:center; justify-content:space-between; min-height:50px; font-size:.88rem; font-weight:700; text-decoration:none; }
-  .hero__primary { padding:.8rem 1.1rem; background:var(--taggo); color:#17130f; }
-  .hero__primary:hover { background:#f6e98a; }
-  .hero__secondary { border-bottom:1px solid var(--ink-muted); }
-  .hero__secondary:hover { color:var(--taggo); border-color:var(--taggo); }
-  .hero__note { margin-top:clamp(2.5rem,6vw,6rem); color:var(--ink-muted); font-size:.72rem; font-weight:600; letter-spacing:.06em; }
-  .hero__visual { position:relative; min-height:clamp(34rem,44vw,43rem); display:grid; place-items:center; isolation:isolate; }
-  .hero__visual::before { content:''; position:absolute; inset:7% 1% 3% 1%; border:1px solid var(--line); background:color-mix(in srgb,var(--stage-raised) 85%,transparent); z-index:-2; }
-  .hero__orbit { position:absolute; width:73%; aspect-ratio:1; border:1px solid color-mix(in srgb,var(--taggo) 45%,transparent); border-radius:50%; z-index:-1; }
-  .hero__orbit::before,.hero__orbit::after { content:''; position:absolute; inset:13%; border:1px solid var(--line); border-radius:50%; }
-  .hero__orbit::after { inset:-15%; }
-  .hero__tile { position:absolute; width:clamp(11rem,18vw,16rem); display:grid; gap:.6rem; color:var(--ink-soft); font-size:.64rem; font-weight:700; letter-spacing:.12em; }
-  .hero__tile :global(img) { display:block; width:100%; height:auto; border-radius:1.5rem; box-shadow:0 1.5rem 3rem rgba(0,0,0,.3),0 0 0 1px rgba(255,255,255,.12); }
-  .hero__tile--back { left:17%; top:13%; transform:rotate(-10deg); }
-  .hero__tile--front { right:13%; bottom:11%; transform:rotate(8deg); }
-  .hero__visual-foot { position:absolute; display:flex; justify-content:space-between; left:5%; right:5%; bottom:6%; font-size:.65rem; font-weight:700; letter-spacing:.13em; color:var(--ink-muted); }
-  .hero__bottom { display:flex; justify-content:space-between; padding-block:1rem; border-top:1px solid var(--line); color:var(--ink-muted); font-size:.68rem; font-weight:700; letter-spacing:.13em; text-transform:uppercase; }
-  .hero__bottom span:last-child { color:var(--taggo); font-size:1.25rem; line-height:1; }
-  @media (max-width:850px) {
-    .hero__grid { grid-template-columns:1fr; gap:1rem; }
-    .hero h1 { max-width:13ch; font-size:clamp(3.3rem,10vw,5.5rem); }
-    .hero__visual { min-height:32rem; }
-    .hero__tile { width:clamp(10rem,27vw,14rem); }
-    .hero__note { margin-top:2.5rem; }
-  }
-  @media (max-width:599px) {
-    .hero { padding-top:calc(var(--header-h) + 3.5rem); }
-    .hero__grid { padding-bottom:2rem; }
-    .hero__kicker { margin-bottom:2.5rem; font-size:.62rem; }
-    .hero h1 { font-size:clamp(3rem,13vw,4.5rem); }
-    .hero__lead { margin-top:1.5rem; font-size:1.05rem; }
-    .hero__actions { margin-top:1.8rem; gap:1rem; }
-    .hero__note { display:none; }
-    .hero__visual { min-height:25rem; }
-    .hero__tile { width:37%; }
-    .hero__tile--back { left:15%; top:8%; }
-    .hero__tile--front { right:15%; bottom:5%; }
-    .hero__tile :global(img) { border-radius:1rem; }
-  }
+.cover{overflow:hidden; background:var(--stage);padding:calc(var(--header-h) + clamp(2rem,5vw,5rem)) 0 clamp(3rem,6vw,6rem)}
+.cover-layout{display:grid;grid-template-columns:1.14fr .86fr;gap:6%;align-items:center}
+.identity{padding-block:1rem}
+.byline,.portrait figcaption{font:600 .73rem/1.4 var(--font-text);letter-spacing:.07em}
+.byline{display:flex;align-items:center;gap:.65rem;color:var(--ink-soft)}
+.byline span{display:block;width:2rem;height:2px;background:var(--signal)}
+h1{font:540 clamp(4.2rem,8.6vw,8.1rem)/.94 var(--font-display);letter-spacing:-.075em;margin:clamp(1.25rem,3vw,2.65rem) 0 1.6rem}
+h1 span,h1 i{display:inline-block}
+h1 i{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.085em}
+h2{font:540 clamp(1.35rem,2vw,2rem)/1.1 var(--font-display);letter-spacing:-.04em}
+.summary{margin-top:1rem;max-width:36ch;color:var(--ink-soft);font-size:clamp(1rem,1.3vw,1.2rem);line-height:1.55}
+.cover-link{display:inline-flex;align-items:center;gap:1.2rem;margin-top:1.8rem;min-height:48px;text-decoration:none;border-bottom:1px solid var(--ink);font-size:.95rem;font-weight:650}
+.cover-link b{color:var(--signal);font-size:1.35rem;transition:transform .24s}.cover-link:hover b{transform:translateY(3px)}
+.portrait{position:relative;margin:1rem auto;width:min(84%,25.5rem);perspective:1100px}
+.print{position:relative;margin:0;aspect-ratio:4/5;transform:rotate(3deg);background:#d8d5cb;isolation:isolate;transition:transform .4s var(--ease-out)}
+.print::before,.print::after{content:'';position:absolute;inset:0;z-index:-1;transform-origin:50% 80%}
+.print::before{background:#fa593c;transform:rotate(-9deg) translate(-3%,1%)}
+.print::after{background:#797af1;transform:rotate(-5deg) translate(-1%,1%)}
+.print img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;filter:grayscale(1);border:.48rem solid #eae6dc}
+.portrait:hover .print{transform:rotate(1deg) rotateY(-4deg)}
+.portrait figcaption{margin-top:2.5rem;display:flex;justify-content:space-between;gap:1rem;color:var(--ink-soft);font-size:.69rem;letter-spacing:.015em}
+@media(max-width:700px){.cover-layout{grid-template-columns:1fr;gap:1.25rem}.cover{padding-top:calc(var(--header-h) + 1.5rem)}h1{font-size:clamp(3.8rem,13.8vw,6.5rem);margin:1.4rem 0}.portrait{width:min(66vw,18rem)}.summary{max-width:42ch}.cover-link{margin-top:1rem}.portrait figcaption{margin-top:2rem}}
+@media(prefers-reduced-motion:no-preference){.identity>*,.portrait{animation:cover-in .65s var(--ease-out) backwards}.identity h1{animation-delay:.05s}.identity h2{animation-delay:.12s}.identity .summary{animation-delay:.18s}.portrait{animation-delay:.12s}:global(html[data-intro]) .identity>*, :global(html[data-intro]) .portrait{animation-delay:.45s}@keyframes cover-in{from{opacity:0;transform:translateY(14px)}}}
 </style>
