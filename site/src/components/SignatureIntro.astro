@@ -10,13 +10,15 @@ const cards = [
   {title:'Accessibility', kind:'type', caption:'Check the contrast of the action label', lines:['Aa','5.9:1'], color:'#c0dec9'},
 ];
 ---
-<dialog class="intro" data-duration-ms={durationMs} style={`--intro-duration:${durationMs}ms`} aria-label="Draj Kumar design introduction">
-  <div class="top"><span>Draj Kumar <i>/</i> Product design</span><button type="button" autofocus data-skip>Skip intro ↗</button></div>
+<dialog class="intro" data-duration-ms={durationMs} aria-label="Draj Kumar design introduction">
+  <div class="top"><span>Product design</span><button type="button" autofocus data-skip>Skip intro ↗</button></div>
   <div class="scene" aria-hidden="true">
-    {cards.map((card,i)=><div class={'sheet sheet--'+card.kind} style={`--delay:${i*.32}s;--stock:${card.color};--tilt:${i%2===0?-6:5}deg`}>
-      <h2>{card.title}</h2><div class="sample">{card.lines.map(line=><span>{line}</span>)}</div><p>{card.caption}</p>
-    </div>)}
-    <p class="signature">Draj <em>Kumar</em></p>
+    <div class="name-slot"></div>
+    <div class="sheets">
+      {cards.map(card=><div class={'sheet sheet--'+card.kind} style={`--stock:${card.color}`}>
+        <h2>{card.title}</h2><div class="sample">{card.lines.map(line=><span>{line}</span>)}</div><p>{card.caption}</p>
+      </div>)}
+    </div>
   </div>
   <nav aria-label="Open a project"><span>Open a project</span><div>{projects.map(project=><a href={`/${project.slug}/`}>{project.name} ↗</a>)}</div></nav>
   <div class="timeline" aria-hidden="true"></div>
@@ -25,36 +27,123 @@ const cards = [
 (() => {
   const root = document.documentElement;
   const dialog = document.currentScript.previousElementSibling;
-  if (!root.hasAttribute('data-intro') || !(dialog instanceof HTMLDialogElement)) return;
+  if (root.dataset.intro !== 'pending') return;
+  const name = document.getElementById('identity');
+  const slot = dialog.querySelector('.name-slot');
+  if (!name || !slot || typeof dialog.showModal !== 'function') {
+    delete root.dataset.intro;
+    return;
+  }
+  const duration = Number(dialog.dataset.durationMs);
+  root.style.setProperty('--intro-duration', duration + 'ms');
+
+  // Move the visible landing wordmark. Its heading keeps its final layout box throughout.
+  const alignName = () => {
+    const start = slot.getBoundingClientRect();
+    const end = name.getBoundingClientRect();
+    name.style.setProperty('--name-x', (start.left - end.left + (start.width - end.width) / 2) + 'px');
+    name.style.setProperty('--name-y', (start.top - end.top + (start.height - end.height) / 2) + 'px');
+  };
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const observer = new ResizeObserver(alignName);
   const finish = () => {
     clearTimeout(timer);
-    delete root.dataset.intro;
-    if(dialog.open) dialog.close();
+    observer.disconnect();
+    window.removeEventListener('resize', alignName);
+    window.removeEventListener('pagehide', finish);
+    motion.removeEventListener('change', onMotionChange);
+    root.dataset.intro = 'done';
+    if (dialog.open) dialog.close();
   };
-  const timer = setTimeout(finish, Number(dialog.dataset.durationMs));
+  const onMotionChange = () => { if (motion.matches) finish(); };
+  const timer = setTimeout(finish, duration);
+  dialog.showModal();
+  alignName();
+  root.dataset.intro = 'playing';
+  observer.observe(slot);
+  observer.observe(name);
+  window.addEventListener('resize', alignName);
   dialog.addEventListener('cancel', finish);
   dialog.querySelector('[data-skip]').addEventListener('click', finish);
   dialog.querySelectorAll('a').forEach(link=>link.addEventListener('click', finish));
   window.addEventListener('pagehide',finish,{once:true});
-  const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  motion.addEventListener('change',event=>{if(event.matches)finish();},{once:true});
-  dialog.showModal();
+  motion.addEventListener('change', onMotionChange);
 })();
 </script>
 <style>
-.intro{display:none}.intro::backdrop{background:#181920}
-.intro[open]{display:grid;grid-template-rows:auto 1fr auto;inset:0;margin:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;padding:clamp(1rem,3vw,3rem);border:0;overflow:hidden;background:#181920;color:#fff8ed;animation:curtain .24s cubic-bezier(.55,.02,.65,1) calc(var(--intro-duration) - .24s) both}
-.top,nav{z-index:2;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:.9rem}.top i{margin-inline:.4rem;color:#ad9ff2}.top button,nav a{display:inline-flex;align-items:center;min-height:44px;color:inherit;background:none;border:0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:.3em}.top button{padding:.2rem .65rem;border:1px solid #747382;border-radius:99px;text-decoration:none}
-.scene{position:relative;display:grid;place-items:center;perspective:1100px}.sheet,.signature{grid-area:1/1}.sheet{width:clamp(16rem,46vw,35rem);padding:clamp(1rem,2.2vw,2rem);color:#1b1c28;background:var(--stock);box-shadow:0 1rem 2rem #08081333;backface-visibility:hidden;animation:deal .9s var(--delay) both linear;will-change:transform,opacity}
-.sheet h2{font:550 clamp(2.3rem,5.5vw,5.8rem)/1 var(--font-display);letter-spacing:-.065em}.sheet p{font-size:clamp(.8rem,1.2vw,1rem);border-top:1px solid #1b1c2860;padding-top:.6rem}.sample{display:flex;align-items:center;gap:.6rem;min-height:clamp(4.5rem,8vw,8rem);padding-block:.65rem}.sample span{font-size:clamp(.75rem,1.25vw,1.05rem);font-weight:600}
+.intro{display:none}
+.intro::backdrop{background:transparent}
+.intro[open]{
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;inset:0;margin:0;
+  width:100%;max-width:none;height:100%;height:100dvh;max-height:none;
+  padding:clamp(1rem,3vw,3rem);border:0;overflow:hidden;overscroll-behavior:contain;
+  background:transparent;color:var(--ink);
+}
+.top,nav{z-index:2;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:.9rem;animation:clear-chrome .42s 1.75s ease-in-out both}
+.top button,nav a{display:inline-flex;align-items:center;min-height:44px;color:inherit;background:none;border:0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:.3em}
+.top button{padding:.2rem .85rem;border:1px solid var(--ink-muted);border-radius:99px;text-decoration:none}
+.scene{align-self:center;justify-self:center;display:grid;gap:clamp(1.5rem,4vh,3rem);width:min(100%,68rem);pointer-events:none}
+.name-slot{height:clamp(3rem,7.2vw,7rem)}
+.sheets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.6rem,1.7vw,1.5rem);perspective:1200px}
+.sheet{
+  grid-row:1;min-width:0;align-content:center;padding:clamp(.8rem,1.6vw,1.5rem);
+  color:#1b1c28;background:var(--stock);box-shadow:0 .7rem 1.3rem -.75rem #10101855;
+  backface-visibility:hidden;will-change:transform,opacity;
+  animation:deal 1.35s var(--delay) both, card-ink 1.35s var(--delay) ease-in-out both;
+}
+.sheet:nth-child(3n+1){grid-column:1}
+.sheet:nth-child(3n+2){grid-column:2}
+.sheet:nth-child(3n){grid-column:3}
+.sheet:nth-child(1){--delay:0s;--x:-38vw;--y:4vh;--angle:-17deg;--tilt:-3deg}
+.sheet:nth-child(2){--delay:.08s;--x:3vw;--y:-34vh;--angle:8deg;--tilt:2deg}
+.sheet:nth-child(3){--delay:.16s;--x:34vw;--y:21vh;--angle:16deg;--tilt:-2deg}
+.sheet:nth-child(4){--delay:1s;--x:-22vw;--y:29vh;--angle:12deg;--tilt:2deg}
+.sheet:nth-child(5){--delay:1.08s;--x:1vw;--y:34vh;--angle:-8deg;--tilt:-2deg}
+.sheet:nth-child(6){--delay:1.16s;--x:30vw;--y:-24vh;--angle:-15deg;--tilt:3deg}
+.sheet h2{font:550 clamp(1.5rem,3.1vw,3.1rem)/1 var(--font-display);letter-spacing:-.055em}
+.sheet p{font-size:clamp(.75rem,.95vw,.9rem);border-top:1px solid #1b1c2860;padding-top:.55rem}
+.sample{display:flex;align-items:center;gap:.45rem;min-height:clamp(4rem,6.8vw,6.2rem);padding-block:.5rem}
+.sample span{font-size:clamp(.7rem,.95vw,.93rem);font-weight:600}
 .sheet--notes .sample span{padding:.7em .8em;background:#fff9df;transform:rotate(-3deg)}.sheet--notes .sample span:nth-child(2){transform:rotate(4deg)}
 .sheet--flow .sample span{display:flex;align-items:center;gap:.6rem}.sheet--flow .sample span:not(:last-child)::after{content:'→';opacity:.55}
-.sheet--wire .sample span{flex:1;padding:.55em .35em;border:1px solid currentColor;text-align:center}.sheet--tokens .sample span::before{content:'';display:inline-block;width:1em;height:1em;vertical-align:middle;border:1px solid currentColor;margin-right:.3em;background:#fff9e9}.sheet--tokens .sample span:nth-child(2)::before{background:#453772}.sheet--tokens .sample span:nth-child(3)::before{background:#b7daa9}.sheet--type .sample span:first-child{font:bold 2.6rem Georgia}.signature{font:550 clamp(3.4rem,8.5vw,8rem)/1 var(--font-display);letter-spacing:-.065em;animation:sign .34s 2.28s both}.signature em{font-family:Georgia,serif;font-weight:400}
-nav{align-items:baseline;justify-content:start;border-top:1px solid #4b4a58;padding-top:.4rem}nav>span{color:#d2ccda}nav>div{display:flex;gap:1.2rem;overflow:auto}nav a{white-space:nowrap}
-.timeline{position:absolute;bottom:0;inset-inline:0;height:3px;background:#c4baff;transform-origin:left;animation:progress var(--intro-duration) linear both}
-@keyframes deal{0%{opacity:0;transform:translate3d(75%,-22%,-270px) rotateY(-54deg) rotateZ(9deg)}22%{opacity:1}40%{transform:translate3d(8%,0,0) rotateY(-10deg) rotateZ(var(--tilt))}65%{opacity:1;transform:translate3d(-8%,3%,20px) rotateY(5deg) rotateZ(var(--tilt))}100%{opacity:0;transform:translate3d(-88%,26%,-180px) rotateY(58deg) rotateZ(-13deg)}}
-@keyframes sign{from{opacity:0;transform:translateY(.2em)}}
-@keyframes progress{from{transform:scaleX(0)}}@keyframes curtain{to{opacity:0;transform:translateY(-2%)}}
-@media(max-width:650px){nav{display:grid;gap:0;min-width:0}nav>div{gap:1.2rem}.intro{font-size:.85rem}.sheet{width:min(76vw,23rem)}}
+.sheet--wire .sample span{flex:1;padding:.55em .35em;border:1px solid currentColor;text-align:center}.sheet--tokens .sample span::before{content:'';display:inline-block;width:1em;height:1em;vertical-align:middle;border:1px solid currentColor;margin-right:.3em;background:#fff9e9}.sheet--tokens .sample span:nth-child(2)::before{background:#453772}.sheet--tokens .sample span:nth-child(3)::before{background:#b7daa9}.sheet--type .sample span:first-child{font:bold 2.2rem Georgia}
+nav{align-items:baseline;justify-content:start;border-top:1px solid var(--line);padding-top:.4rem}nav>span{color:var(--ink-soft)}nav>div{display:flex;gap:1.2rem;overflow:auto}nav a{white-space:nowrap}
+.timeline{position:absolute;bottom:0;inset-inline:0;height:2px;background:var(--signal);transform-origin:left;animation:progress var(--intro-duration) linear both}
+@keyframes deal{
+  0%{transform:translate3d(var(--x),var(--y),-110px) rotateX(12deg) rotateZ(var(--angle));animation-timing-function:cubic-bezier(.16,.72,.25,1)}
+  40%,68%{transform:translate3d(0,0,0) rotateZ(var(--tilt));animation-timing-function:cubic-bezier(.4,0,.5,1)}
+  100%{transform:translate3d(calc(var(--x) * -.16),calc(var(--y) * -.18),-110px) rotateZ(calc(var(--tilt) * -2))}
+}
+@keyframes card-ink{0%,94%,100%{opacity:0}26%,66%{opacity:1}}
+@keyframes clear-chrome{to{opacity:0}}
+@keyframes progress{0%{transform:scaleX(0)}68%{opacity:1}88%,100%{opacity:0}100%{transform:scaleX(1)}}
+@media(max-width:700px) and (min-height:470px){
+  .scene{width:min(86%,23rem);gap:1.25rem}
+  .sheets{grid-template-columns:minmax(0,1fr);gap:.35rem}
+  .sheet:nth-child(n){grid-column:1}
+  .sheet:nth-child(3n+1){grid-row:1}.sheet:nth-child(3n+2){grid-row:2}.sheet:nth-child(3n){grid-row:3}
+  .sheet{padding:.65rem 1rem;display:grid;grid-template-columns:auto 1fr;gap:.25rem .6rem}
+  .sheet h2{font-size:clamp(1.25rem,5vw,1.8rem)}
+  .sample{justify-content:end;min-height:0;padding:0;gap:.25rem}
+  .sample span{font-size:.65rem}
+  .sheet--notes .sample span,.sheet--wire .sample span{padding:.3em}
+  .sheet--flow .sample span{gap:.2rem}.sheet--type .sample span:first-child{font-size:1.4rem}
+  .sheet p{grid-column:1/-1;padding-top:.3rem}
+}
+@media(max-width:650px){nav{display:grid;gap:0;min-width:0}.intro{font-size:.85rem}}
+@media(max-height:469px){.scene{gap:.65rem}.name-slot{height:clamp(3rem,12vw,5rem)}.sheet p{display:none}.sample{min-height:0}.sheet{padding:.5rem}.intro[open]{padding-block:.25rem}}
 @media(prefers-reduced-motion:reduce){.intro[open]{display:none}}
+</style>
+
+<style is:global>
+/* The landing page supplies the canvas. Its content arrives while the dialog is still open. */
+@media(prefers-reduced-motion:no-preference){
+  html[data-intro="pending"] :is(.site-header,.mobile-nav,main > :not(.cover,.intro),.cover .identity > :not(h1),.cover .folds){opacity:0}
+  html[data-intro="playing"] :is(.site-header,.mobile-nav,main > :not(.cover,.intro),.cover .identity > :not(h1),.cover .folds){
+    animation:intro-reveal .7s 2.04s cubic-bezier(.2,.65,.25,1) backwards;
+  }
+  html[data-intro="playing"] .cover .identity :is(.summary,.cover-link){animation-delay:2.18s}
+  html[data-intro="playing"] .cover nav.folds{animation-delay:2.36s;animation-duration:.52s}
+  @keyframes intro-reveal{from{opacity:0}}
+}
 </style>

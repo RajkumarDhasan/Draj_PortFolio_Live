@@ -8,11 +8,10 @@ import { projects } from '../data/projects';
 ---
 <Base title="Draj Kumar — Product Designer" description="Product design from Abu Dhabi. Explore Draj Kumar’s mobile work across mobility, investing, commerce and hospitality." home>
   <script is:inline slot="head">
-    try { if (!location.hash && !sessionStorage.getItem('draj-studio-intro-v2') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.dataset.intro=''; sessionStorage.setItem('draj-studio-intro-v2','seen');
+    try { if ('HTMLDialogElement' in window && !location.hash && !sessionStorage.getItem('draj-studio-intro-v2') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.dataset.intro='pending'; sessionStorage.setItem('draj-studio-intro-v2','seen');
     }} catch {}
   </script>
-  <SignatureIntro slot="overlay" />
   <Hero />
   <section id="work" class="work"><div class="wrap">
     <div class="work-head"><h2>Selected <i>work</i></h2><a href="/work/">Browse all work ↗</a></div>
@@ -20,6 +19,7 @@ import { projects } from '../data/projects';
   </div></section>
   <DesignPractice />
   <footer class="wrap end"><div><p>Have a role or project in mind?</p><a href="/contact/">Get in touch <span>↗</span></a></div><small>© Draj Kumar</small></footer>
+  <SignatureIntro />
 </Base>
 <script>
 import { initProjectDeck } from '../scripts/projectDeck';

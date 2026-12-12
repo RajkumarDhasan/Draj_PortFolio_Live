@@ -28,10 +28,22 @@ const projectMethods = [
     open: 'No usability tests yet. Each decision in the case study ends with what I would test.',
   },
   {
+    name: 'Trading app',
+    href: `${base}trading/`,
+    done: 'I audited the trading prototype and compared how Lightyear and Revolut present quotes. I designed the buy flow so investors can review fees before placing an order and see how many shares actually traded.',
+    open: 'The next usability test asks English- and Arabic-speaking investors to read a partially filled order and explain what they can still cancel.',
+  },
+  {
     name: 'TheEvents',
     href: `${base}theevents/`,
     done: 'Design exploration you can see: wireframes, buyer and promoter screens, the checkout flow and the vendor registration steps.',
     open: 'The case study does not present research. Where a decision rests on an assumption, it says so.',
+  },
+  {
+    name: 'eSanad',
+    href: `${base}esanad/`,
+    done: 'I’m currently building eSanad.',
+    open: 'I’ll publish the design decisions and supporting work as the case study develops.',
   },
   {
     name: 'Noma',
@@ -44,7 +56,7 @@ const projectMethods = [
 
 <Base
   title="About | Draj Kumar"
-  description="Draj Kumar designs websites and apps. Learn about his approach, design systems and product work for Taggo, a UAE trading app and TheEvents."
+  description="Draj Kumar’s approach to product design, with work on Taggo, a UAE trading app, TheEvents, eSanad and Noma."
   current="about"
 >
   <article class="about-page">
@@ -58,6 +70,7 @@ const projectMethods = [
           <p class="ab-hero__body">
             I’m a Senior UI/UX Designer at Kief Consultancies &amp; Technologies. I work across websites and apps,
             from user flows and business rules to interfaces, design systems and the states teams need to build.
+            I designed a bilingual trading app for the Abu Dhabi and Dubai exchanges, and I’m currently building eSanad.
           </p>
           <div class="ab-hero__actions">
             <a class="btn ab-hero__primary" href={`${base}contact/`}>Get in touch</a>
@@ -164,9 +177,9 @@ const projectMethods = [
               price.
             </p>
             <p>
-              I treat a persona as a hypothesis until research supports it. A useful one is short: the role, the goal,
-              the situation and the decision the person finds hard. None of the case studies on this site presents a
-              persona, because none of these cases documents participant research to stand behind one.
+              I treat a persona as a hypothesis until research supports it. For the Trading app, beginners and
+              experienced traders were the two intended audiences. I used the first trade to frame a question for
+              testing with both groups. Can someone tell how much cash is still reserved after only part of an order fills?
             </p>
             <h3>How I would validate a persona</h3>
             <ol class="ab-steps">
