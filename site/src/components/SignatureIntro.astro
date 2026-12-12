@@ -1,5 +1,6 @@
 ---
 import { projects } from '../data/projects';
+const durationMs = 3000;
 const cards = [
   {title:'Research', kind:'notes', caption:'Group observations by task', lines:['Trust','Clarity','Control'], color:'#dad5ff'},
   {title:'User flows', kind:'flow', caption:'Map the decision and its outcome', lines:['Quote','Review','Receipt'], color:'#ffa893'},
@@ -9,10 +10,10 @@ const cards = [
   {title:'Accessibility', kind:'type', caption:'Check the contrast of the action label', lines:['Aa','5.9:1'], color:'#c0dec9'},
 ];
 ---
-<dialog class="intro" aria-label="Draj Kumar design introduction">
+<dialog class="intro" data-duration-ms={durationMs} style={`--intro-duration:${durationMs}ms`} aria-label="Draj Kumar design introduction">
   <div class="top"><span>Draj Kumar <i>/</i> Product design</span><button type="button" autofocus data-skip>Skip intro ↗</button></div>
   <div class="scene" aria-hidden="true">
-    {cards.map((card,i)=><div class={'sheet sheet--'+card.kind} style={`--delay:${i*.96}s;--stock:${card.color};--tilt:${i%2===0?-6:5}deg`}>
+    {cards.map((card,i)=><div class={'sheet sheet--'+card.kind} style={`--delay:${i*.32}s;--stock:${card.color};--tilt:${i%2===0?-6:5}deg`}>
       <h2>{card.title}</h2><div class="sample">{card.lines.map(line=><span>{line}</span>)}</div><p>{card.caption}</p>
     </div>)}
     <p class="signature">Draj <em>Kumar</em></p>
@@ -30,7 +31,7 @@ const cards = [
     delete root.dataset.intro;
     if(dialog.open) dialog.close();
   };
-  const timer = setTimeout(finish, 8550);
+  const timer = setTimeout(finish, Number(dialog.dataset.durationMs));
   dialog.addEventListener('cancel', finish);
   dialog.querySelector('[data-skip]').addEventListener('click', finish);
   dialog.querySelectorAll('a').forEach(link=>link.addEventListener('click', finish));
@@ -42,15 +43,15 @@ const cards = [
 </script>
 <style>
 .intro{display:none}.intro::backdrop{background:#181920}
-.intro[open]{display:grid;grid-template-rows:auto 1fr auto;inset:0;margin:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;padding:clamp(1rem,3vw,3rem);border:0;overflow:hidden;background:#181920;color:#fff8ed;animation:curtain .5s cubic-bezier(.55,.02,.65,1) 8.05s both}
+.intro[open]{display:grid;grid-template-rows:auto 1fr auto;inset:0;margin:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;padding:clamp(1rem,3vw,3rem);border:0;overflow:hidden;background:#181920;color:#fff8ed;animation:curtain .24s cubic-bezier(.55,.02,.65,1) calc(var(--intro-duration) - .24s) both}
 .top,nav{z-index:2;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:.9rem}.top i{margin-inline:.4rem;color:#ad9ff2}.top button,nav a{display:inline-flex;align-items:center;min-height:44px;color:inherit;background:none;border:0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:.3em}.top button{padding:.2rem .65rem;border:1px solid #747382;border-radius:99px;text-decoration:none}
-.scene{position:relative;display:grid;place-items:center;perspective:1100px}.sheet,.signature{grid-area:1/1}.sheet{width:clamp(16rem,46vw,35rem);padding:clamp(1rem,2.2vw,2rem);color:#1b1c28;background:var(--stock);box-shadow:0 1rem 2rem #08081333;backface-visibility:hidden;animation:deal 2.5s var(--delay) both linear;will-change:transform,opacity}
+.scene{position:relative;display:grid;place-items:center;perspective:1100px}.sheet,.signature{grid-area:1/1}.sheet{width:clamp(16rem,46vw,35rem);padding:clamp(1rem,2.2vw,2rem);color:#1b1c28;background:var(--stock);box-shadow:0 1rem 2rem #08081333;backface-visibility:hidden;animation:deal .9s var(--delay) both linear;will-change:transform,opacity}
 .sheet h2{font:550 clamp(2.3rem,5.5vw,5.8rem)/1 var(--font-display);letter-spacing:-.065em}.sheet p{font-size:clamp(.8rem,1.2vw,1rem);border-top:1px solid #1b1c2860;padding-top:.6rem}.sample{display:flex;align-items:center;gap:.6rem;min-height:clamp(4.5rem,8vw,8rem);padding-block:.65rem}.sample span{font-size:clamp(.75rem,1.25vw,1.05rem);font-weight:600}
 .sheet--notes .sample span{padding:.7em .8em;background:#fff9df;transform:rotate(-3deg)}.sheet--notes .sample span:nth-child(2){transform:rotate(4deg)}
 .sheet--flow .sample span{display:flex;align-items:center;gap:.6rem}.sheet--flow .sample span:not(:last-child)::after{content:'→';opacity:.55}
-.sheet--wire .sample span{flex:1;padding:.55em .35em;border:1px solid currentColor;text-align:center}.sheet--tokens .sample span::before{content:'';display:inline-block;width:1em;height:1em;vertical-align:middle;border:1px solid currentColor;margin-right:.3em;background:#fff9e9}.sheet--tokens .sample span:nth-child(2)::before{background:#453772}.sheet--tokens .sample span:nth-child(3)::before{background:#b7daa9}.sheet--type .sample span:first-child{font:bold 2.6rem Georgia}.signature{font:550 clamp(3.4rem,8.5vw,8rem)/1 var(--font-display);letter-spacing:-.065em;animation:sign .8s 6.9s both}.signature em{font-family:Georgia,serif;font-weight:400}
+.sheet--wire .sample span{flex:1;padding:.55em .35em;border:1px solid currentColor;text-align:center}.sheet--tokens .sample span::before{content:'';display:inline-block;width:1em;height:1em;vertical-align:middle;border:1px solid currentColor;margin-right:.3em;background:#fff9e9}.sheet--tokens .sample span:nth-child(2)::before{background:#453772}.sheet--tokens .sample span:nth-child(3)::before{background:#b7daa9}.sheet--type .sample span:first-child{font:bold 2.6rem Georgia}.signature{font:550 clamp(3.4rem,8.5vw,8rem)/1 var(--font-display);letter-spacing:-.065em;animation:sign .34s 2.28s both}.signature em{font-family:Georgia,serif;font-weight:400}
 nav{align-items:baseline;justify-content:start;border-top:1px solid #4b4a58;padding-top:.4rem}nav>span{color:#d2ccda}nav>div{display:flex;gap:1.2rem;overflow:auto}nav a{white-space:nowrap}
-.timeline{position:absolute;bottom:0;inset-inline:0;height:3px;background:#c4baff;transform-origin:left;animation:progress 8.55s linear both}
+.timeline{position:absolute;bottom:0;inset-inline:0;height:3px;background:#c4baff;transform-origin:left;animation:progress var(--intro-duration) linear both}
 @keyframes deal{0%{opacity:0;transform:translate3d(75%,-22%,-270px) rotateY(-54deg) rotateZ(9deg)}22%{opacity:1}40%{transform:translate3d(8%,0,0) rotateY(-10deg) rotateZ(var(--tilt))}65%{opacity:1;transform:translate3d(-8%,3%,20px) rotateY(5deg) rotateZ(var(--tilt))}100%{opacity:0;transform:translate3d(-88%,26%,-180px) rotateY(58deg) rotateZ(-13deg)}}
 @keyframes sign{from{opacity:0;transform:translateY(.2em)}}
 @keyframes progress{from{transform:scaleX(0)}}@keyframes curtain{to{opacity:0;transform:translateY(-2%)}}
