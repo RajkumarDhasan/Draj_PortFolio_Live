@@ -7,115 +7,131 @@ const { projects } = Astro.props;
 const base = import.meta.env.BASE_URL;
 ---
 
-<div class="deck" data-project-deck>
-  <div class="deck__stage">
-    <ol class="deck__cards">
-      {projects.map((project, index) => (
-        <li class="deck-card" data-deck-card data-pos={index} style={`--card-accent:${project.accent};--card-ink:${project.onAccent}`}>
-          <a class="deck-card__link" href={`${base}${project.slug}/`} data-deck-link aria-label={`${project.name}: ${project.status}. ${project.slug === 'esanad' ? 'View project preview' : 'Read case study'}`}>
-            <div class="deck-card__top">
-              <span>{String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span>
-              <span>{project.status}</span>
-            </div>
-            <div class:list={['deck-card__media', project.slug === 'esanad' && 'deck-card__media--pending']}>
-              <div class="deck-card__halo" aria-hidden="true"></div>
-              {project.screens[0] ? (
-                <div class:list={['deck-card__phone', project.slug === 'trading' && 'deck-card__phone--animated']}>
-                  {(project.slug === 'trading' ? project.screens : project.screens.slice(0, 1)).map((screen, screenIndex) => (
-                    <Image src={screen.image} alt={screenIndex === 0 ? screen.alt : ''} width={340} class="deck-card__screen" style={`--screen-i:${screenIndex}`} loading={index === 0 ? 'eager' : 'lazy'} />
-                  ))}
-                </div>
-              ) : (
-                <div class="deck-card__pending" aria-hidden="true">
-                  <span>eS</span>
-                  <i></i><i></i><i></i>
-                </div>
-              )}
-            </div>
-            <div class="deck-card__copy">
-              <p>{project.category}</p>
-              <h3>{project.name}</h3>
-              <span>{project.promise}</span>
-              <strong>{project.slug === 'esanad' ? 'View preview' : 'Explore case study'} <span aria-hidden="true">↗</span></strong>
-            </div>
-          </a>
-        </li>
-      ))}
-    </ol>
+<div class="showcase" data-project-deck aria-label="Selected projects">
+  <div class="showcase__topline">
+    <p>Selected projects <span aria-hidden="true">/</span> {String(projects.length).padStart(2, '0')}</p>
+    <p>Use the arrows, tabs or swipe to browse</p>
   </div>
-  <div class="deck__controls" aria-label="Browse projects">
-    <button type="button" class="deck__arrow" data-deck-prev aria-label="Previous project">←</button>
-    <div class="deck__picks" role="group" aria-label="Select a project">
-      {projects.map((project, index) => (
-        <button type="button" data-deck-pick={index} aria-label={`Show ${project.name}`} aria-current={index === 0 ? 'true' : undefined}>
-          <span>{String(index + 1).padStart(2, '0')}</span>{project.name}
-        </button>
-      ))}
+
+  <ol class="showcase__panels">
+    {projects.map((project, index) => (
+      <li class="project" data-deck-card data-active={index === 0 ? 'true' : 'false'} style={`--project-accent:${project.accent};--project-ink:${project.onAccent}`}>
+        <div class="project__copy">
+          <div class="project__eyebrow"><span>{String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span><span>{project.category}</span></div>
+          <div class="project__story">
+            <p class="project__status">{project.status}</p>
+            <h3>{project.name}</h3>
+            <p class="project__promise">{project.promise}</p>
+            <p class="project__role">{project.role}</p>
+          </div>
+          <div class="project__foot">
+            <a href={`${base}${project.slug}/`} data-deck-link>{project.slug === 'esanad' ? 'View project preview' : 'Explore the case study'} <span aria-hidden="true">↗</span></a>
+            <span>{project.slug === 'esanad' ? 'Story in progress' : `${project.decisions.length} design decisions`}</span>
+          </div>
+        </div>
+        <div class:list={['project__art', project.slug === 'esanad' && 'project__art--pending']}>
+          <span class="project__art-label" aria-hidden="true">{project.slug === 'esanad' ? 'IN PROGRESS' : 'SELECTED INTERFACE'}</span>
+          <span class="project__art-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          {project.screens.length ? (
+            <div class="project__screens">
+              {project.screens.slice(0, 2).map((screen, screenIndex) => (
+                <Image src={screen.image} alt={screen.alt} class:list={['project__screen', screenIndex === 1 && 'project__screen--secondary']} widths={[260, 390, 520]} sizes="(max-width: 700px) 55vw, 28vw" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+              ))}
+            </div>
+          ) : (
+            <div class="project__coming" aria-hidden="true"><span>e.</span><small>A story in the making</small></div>
+          )}
+          <span class="project__art-caption" aria-hidden="true">{project.slug === 'trading' ? 'ADX / DFM · EN / AR' : project.slug === 'esanad' ? 'MORE TO COME' : 'PRODUCT EXPERIENCE'}</span>
+        </div>
+      </li>
+    ))}
+  </ol>
+
+  <div class="showcase__navigation" aria-label="Browse projects">
+    <button type="button" class="showcase__arrow" data-deck-prev aria-label="Previous project"><span aria-hidden="true">←</span></button>
+    <div class="showcase__tabs" role="group" aria-label="Choose a project">
+      {projects.map((project, index) => <button type="button" data-deck-pick={index} aria-label={`Show ${project.name}`} aria-current={index === 0 ? 'true' : undefined}><span>{String(index + 1).padStart(2, '0')}</span><strong>{project.name}</strong></button>)}
     </div>
-    <button type="button" class="deck__arrow" data-deck-next aria-label="Next project">→</button>
-    <button type="button" class="deck__pause" data-deck-pause aria-label="Pause project animation">Pause motion</button>
+    <button type="button" class="showcase__arrow" data-deck-next aria-label="Next project"><span aria-hidden="true">→</span></button>
   </div>
   <p class="visually-hidden" aria-live="polite" data-deck-live></p>
 </div>
 
 <style>
-  .deck { padding-bottom: clamp(5rem, 3rem + 8vh, 9rem); }
-  .deck__stage { position: relative; }
-  .deck__cards { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
-  .deck-card { min-width: 0; }
-  .deck-card__link { display: flex; flex-direction: column; height: 100%; min-height: 31rem; overflow: hidden; border: 1px solid color-mix(in srgb, var(--card-accent) 42%, var(--line)); border-radius: 1.5rem; background: color-mix(in srgb, var(--card-accent) 9%, var(--stage-raised)); text-decoration: none; box-shadow: 0 2rem 5rem rgba(0,0,0,.18); transition: border-color .3s, box-shadow .5s var(--ease-out); }
-  .deck-card__link:hover { border-color: var(--card-accent); box-shadow: 0 2.5rem 5rem rgba(0,0,0,.3); }
-  .deck-card__top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 1.4rem 0; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); }
-  .deck-card__top span:first-child { color: var(--card-accent); font-variant-numeric: tabular-nums; }
-  .deck-card__media { position: relative; height: 17rem; display: grid; place-items: end center; overflow: hidden; isolation: isolate; }
-  .deck-card__halo { position: absolute; z-index: -1; width: 19rem; height: 19rem; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--card-accent) 35%, transparent), transparent 68%); transform: translateY(2rem); }
-  .deck-card__phone { position: relative; width: 9.2rem; height: 15.3rem; padding: .3rem; border: 2px solid #161c29; border-radius: 1.25rem 1.25rem 0 0; overflow: hidden; background: #fff; box-shadow: 1.1rem 1rem 2.5rem rgba(0,0,0,.3); transform: rotate(-6deg) translateY(.3rem); transform-origin: center bottom; transition: transform .75s var(--ease-out); }
-  .deck-card__link:hover .deck-card__phone { transform: rotate(-2deg) translateY(-.3rem); }
-  .deck-card__phone :global(img) { width: 100%; height: auto; }
-  .deck-card__phone--animated :global(img) { position: absolute; inset: .3rem; width: calc(100% - .6rem); opacity: 0; animation: trading-screen 7.2s infinite; animation-delay: calc(var(--screen-i) * -2.4s); }
-  @keyframes trading-screen { 0%, 29% { opacity: 1; } 33%, 100% { opacity: 0; } }
-  .deck-card__media--pending { align-items: center; }
-  .deck-card__pending { width: 11rem; height: 12rem; padding: 1.4rem; border: 1px solid color-mix(in srgb, var(--card-accent) 45%, transparent); border-radius: 1.3rem; background: color-mix(in srgb, var(--card-accent) 12%, var(--stage)); box-shadow: 1rem 1rem 2rem rgba(0,0,0,.2); transform: rotate(-8deg); }
-  .deck-card__pending span { display: block; margin-bottom: 2.5rem; font-family: var(--font-display); font-size: 3rem; line-height: 1; color: var(--card-accent); }
-  .deck-card__pending i { display: block; height: 3px; margin-top: .65rem; border-radius: 4px; background: color-mix(in srgb, var(--card-accent) 55%, transparent); }
-  .deck-card__pending i:nth-of-type(2) { width: 72%; }
-  .deck-card__pending i:nth-of-type(3) { width: 48%; }
-  .deck-card__copy { flex: 1; display: flex; flex-direction: column; padding: 1.4rem; border-top: 1px solid var(--line); }
-  .deck-card__copy p { font-size: .75rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--card-accent); }
-  .deck-card__copy h3 { margin-top: .3rem; font-family: var(--font-display); font-size: clamp(1.8rem, 2.5vw, 2.5rem); line-height: 1.05; font-weight: 500; }
-  .deck-card__copy > span { margin-top: .75rem; color: var(--ink-soft); font-size: .91rem; line-height: 1.5; }
-  .deck-card__copy strong { display: flex; justify-content: space-between; gap: 1rem; margin-top: auto; padding-top: 1.1rem; font-size: .82rem; color: var(--card-accent); }
-  .deck__controls { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 2rem; }
-  .deck__arrow, .deck__pause, .deck__picks button { cursor: pointer; }
-  .deck__arrow { display: none; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: 50%; background: var(--stage-raised); font-size: 1.5rem; line-height: 1; }
-  .deck__arrow:hover { border-color: var(--ink-muted); }
-  .deck__picks { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; }
-  .deck__picks button { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: .4rem .8rem; border: 1px solid var(--line); border-radius: 999px; background: transparent; font-size: .8rem; }
-  .deck__picks button span { font-size: .67rem; color: var(--ink-muted); }
-  .deck__picks button[aria-current] { border-color: var(--ink); background: var(--stage-raised); }
-  .deck__pause { display: none; min-height: 44px; border: 0; background: transparent; color: var(--ink-muted); font-size: .75rem; text-decoration: underline; text-underline-offset: .2em; }
-  @media (min-width: 1000px) {
-    .deck.is-enhanced .deck__cards { position: relative; display: block; height: 34rem; perspective: 1200px; transform-style: preserve-3d; }
-    .deck.is-enhanced .deck-card { position: absolute; top: 0; left: 50%; width: min(22rem, 36vw); height: 33rem; margin-left: calc(-1 * min(11rem, 18vw)); transition: transform .9s var(--ease-out), opacity .7s, filter .7s; transform-style: preserve-3d; will-change: transform; }
-    .deck.is-enhanced .deck-card__link { height: 100%; }
-    .deck.is-enhanced .deck-card[data-pos='0'] { z-index: 5; transform: translate3d(0,0,90px) rotateY(0); }
-    .deck.is-enhanced .deck-card[data-pos='1'] { z-index: 4; transform: translate3d(min(25vw,290px), 18px, -65px) rotateY(-20deg) scale(.87); }
-    .deck.is-enhanced .deck-card[data-pos='2'] { z-index: 3; transform: translate3d(min(39vw,450px), 42px, -190px) rotateY(-29deg) scale(.74); filter: brightness(.76); }
-    .deck.is-enhanced .deck-card[data-pos='-1'] { z-index: 4; transform: translate3d(calc(-1 * min(25vw,290px)), 18px, -65px) rotateY(20deg) scale(.87); }
-    .deck.is-enhanced .deck-card[data-pos='-2'] { z-index: 3; transform: translate3d(calc(-1 * min(39vw,450px)), 42px, -190px) rotateY(29deg) scale(.74); filter: brightness(.76); }
-    .deck.is-enhanced .deck-card:not([data-pos='0']) { pointer-events: none; }
-    .deck.is-enhanced .deck__arrow, .deck.is-enhanced .deck__pause { display: inline-flex; justify-content: center; align-items: center; }
+  .showcase { padding-bottom: clamp(5rem, 9vw, 10rem); }
+  .showcase__topline { display:flex; justify-content:space-between; gap:1rem; padding-bottom:1.1rem; font-size:.72rem; font-weight:700; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-muted); }
+  .showcase__topline p:first-child { color:var(--ink); }
+  .showcase__topline span { color:var(--taggo); margin:0 .5rem; }
+  .showcase__panels { list-style:none; }
+  .project { display:grid; grid-template-columns:minmax(0, .92fr) minmax(0, 1.08fr); min-height:clamp(32rem, 47vw, 42rem); border:1px solid var(--line); background:var(--stage-raised); }
+  .project + .project { margin-top:2rem; }
+  .project__copy { min-width:0; display:flex; flex-direction:column; padding:clamp(1.5rem,3vw,3.25rem); }
+  .project__eyebrow { display:flex; justify-content:space-between; gap:1rem; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--ink-muted); }
+  .project__eyebrow span:first-child { color:var(--project-accent); }
+  .project__story { margin-block:auto; padding-block:3rem; }
+  .project__status { width:max-content; max-width:100%; margin-bottom:1rem; padding:.42rem .7rem; border:1px solid color-mix(in srgb,var(--project-accent) 50%,transparent); border-radius:2px; color:var(--project-accent); font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; }
+  .project h3 { font-family:var(--font-display); font-size:clamp(3rem,5.4vw,6.5rem); font-weight:450; line-height:.95; letter-spacing:-.055em; text-wrap:balance; }
+  .project__promise { max-width:30ch; margin-top:1.5rem; color:var(--ink-soft); font-size:clamp(1.12rem,1.5vw,1.5rem); line-height:1.42; text-wrap:balance; }
+  .project__role { margin-top:1.5rem; color:var(--ink-muted); font-size:.78rem; letter-spacing:.03em; }
+  .project__foot { display:flex; align-items:end; justify-content:space-between; gap:1.5rem; padding-top:1.25rem; border-top:1px solid var(--line); }
+  .project__foot a { display:inline-flex; align-items:center; justify-content:space-between; gap:2rem; min-height:44px; font-size:.84rem; font-weight:700; text-decoration:none; border-bottom:1px solid var(--project-accent); }
+  .project__foot a span { color:var(--project-accent); font-size:1.3rem; font-weight:400; }
+  .project__foot a:hover { color:var(--project-accent); }
+  .project__foot > span { color:var(--ink-muted); font-size:.7rem; text-align:right; text-transform:uppercase; letter-spacing:.08em; }
+  .project__art { position:relative; min-width:0; min-height:100%; display:grid; place-items:center; overflow:hidden; isolation:isolate; background:color-mix(in srgb,var(--project-accent) 20%,#1b1b1b); }
+  .project__art::before { content:''; position:absolute; inset:0; z-index:-1; opacity:.2; background-image:linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px); background-size:4rem 4rem; color:var(--project-accent); mask-image:linear-gradient(135deg,transparent,#000); }
+  .project__art::after { content:''; position:absolute; width:72%; aspect-ratio:1; border:1px solid color-mix(in srgb,var(--project-accent) 36%,transparent); border-radius:50%; z-index:-1; }
+  .project__art-label,.project__art-caption { position:absolute; left:1.5rem; z-index:2; color:var(--project-accent); font-size:.66rem; font-weight:700; letter-spacing:.14em; }
+  .project__art-label { top:1.5rem; }
+  .project__art-caption { bottom:1.5rem; }
+  .project__art-number { position:absolute; top:.35rem; right:1.25rem; color:color-mix(in srgb,var(--project-accent) 40%,transparent); font-family:var(--font-display); font-size:clamp(4rem,7vw,8rem); line-height:1; letter-spacing:-.08em; }
+  .project__screens { width:100%; height:100%; min-height:30rem; display:flex; align-items:center; justify-content:center; gap:clamp(.7rem,2vw,2rem); padding:4rem 2rem 3rem; }
+  .project__screen { width:auto; height:auto; max-width:min(41%,18rem); max-height:clamp(24rem,36vw,34rem); object-fit:contain; border-radius:clamp(1.3rem,2vw,2rem); box-shadow:0 2rem 3.5rem rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.16); transform:rotate(-5deg); }
+  .project__screen--secondary { max-width:min(35%,15rem); max-height:clamp(20rem,29vw,27rem); transform:translateY(2rem) rotate(6deg); }
+  .project__coming { width:min(70%,24rem); aspect-ratio:1; display:flex; flex-direction:column; justify-content:space-between; padding:2rem; background:var(--project-accent); color:var(--project-ink); box-shadow:1.5rem 1.5rem 0 color-mix(in srgb,var(--project-accent) 27%,transparent); transform:rotate(-7deg); }
+  .project__coming span { font-family:var(--font-display); font-size:clamp(6rem,11vw,10rem); line-height:.8; }
+  .project__coming small { font-size:1rem; font-weight:700; }
+  .showcase__navigation { display:flex; align-items:stretch; gap:.5rem; padding-top:1rem; }
+  .showcase__arrow { flex:none; width:3.5rem; min-height:4.5rem; border:1px solid var(--line); background:var(--stage-raised); cursor:pointer; font-size:1.5rem; transition:background .16s,border-color .16s; }
+  .showcase__arrow:hover { background:var(--ink); color:var(--stage); }
+  .showcase__tabs { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.5rem; flex:1; min-width:0; }
+  .showcase__tabs button { min-width:0; min-height:4.5rem; display:flex; flex-direction:column; align-items:start; justify-content:space-between; gap:.3rem; padding:.75rem 1rem; border:1px solid var(--line); background:transparent; text-align:left; cursor:pointer; transition:background .16s,border-color .16s; }
+  .showcase__tabs button:hover { border-color:var(--ink-muted); }
+  .showcase__tabs button[aria-current] { background:var(--ink); color:var(--stage); border-color:var(--ink); }
+  .showcase__tabs span { font-size:.68rem; font-variant-numeric:tabular-nums; color:var(--ink-muted); }
+  .showcase__tabs button[aria-current] span { color:var(--stage); opacity:.65; }
+  .showcase__tabs strong { font-size:.82rem; line-height:1.1; }
+  .showcase.is-enhanced .project { display:none; }
+  .showcase.is-enhanced .project[data-active='true'] { display:grid; animation:project-enter .38s cubic-bezier(.2,.75,.2,1) both; }
+  @keyframes project-enter { from { opacity:.65; transform:translateX(16px); } to { opacity:1; transform:none; } }
+  @media (max-width:800px) {
+    .project { grid-template-columns:1fr; }
+    .project__copy { min-height:24rem; }
+    .project__art { min-height:30rem; }
+    .project__screens { min-height:30rem; }
+    .project__screen { max-height:25rem; }
+    .project__screen--secondary { max-height:20rem; }
+    .showcase__tabs strong { font-size:.72rem; }
   }
-  @media (max-width: 699px) {
-    .deck__cards { grid-template-columns: 1fr; gap: 1rem; }
-    .deck-card__link { min-height: 0; }
-    .deck-card__media { height: 14rem; }
-    .deck-card__phone { height: 12.5rem; width: 7.5rem; }
-    .deck__controls { display: none; }
+  @media (max-width:599px) {
+    .showcase__topline p:last-child { display:none; }
+    .project__copy { min-height:0; padding:1.3rem; }
+    .project__story { padding-block:2rem; }
+    .project h3 { font-size:clamp(2.8rem,13vw,4.3rem); }
+    .project__promise { font-size:1.08rem; }
+    .project__foot > span { display:none; }
+    .project__art { min-height:24rem; }
+    .project__screens { min-height:24rem; padding:3rem 1.5rem; }
+    .project__screen { max-height:20rem; max-width:65%; border-radius:1.15rem; }
+    .project__screen--secondary { display:none; }
+    .project__art-number { font-size:5rem; }
+    .project__coming { width:55%; }
+    .showcase__navigation { display:grid; grid-template-columns:3rem minmax(0,1fr) 3rem; }
+    .showcase__arrow { width:3rem; min-height:3.6rem; }
+    .showcase__tabs { display:flex; overflow-x:auto; scrollbar-width:none; scroll-snap-type:x mandatory; }
+    .showcase__tabs::-webkit-scrollbar { display:none; }
+    .showcase__tabs button { flex:0 0 auto; min-height:3.6rem; min-width:4.5rem; padding:.55rem .7rem; scroll-snap-align:center; }
+    .showcase__tabs strong { font-size:.68rem; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .deck-card, .deck-card__phone, .deck-card__link { transition: none !important; }
-    .deck-card__phone--animated :global(img) { animation: none; opacity: 0; }
-    .deck-card__phone--animated :global(img:first-child) { opacity: 1; }
-  }
+  @media (prefers-reduced-motion:reduce) { .showcase.is-enhanced .project[data-active='true'] { animation:none; } }
 </style>

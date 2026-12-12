@@ -1,10 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import IntroHead from '../components/IntroHead.astro';
-import Intro from '../components/Intro.astro';
 import Hero from '../components/Hero.astro';
 import ProjectDeck from '../components/ProjectDeck.astro';
-import { projects, contact } from '../data/projects';
+import { projects } from '../data/projects';
 ---
 
 <Base
@@ -12,32 +10,21 @@ import { projects, contact } from '../data/projects';
   description="Rajkumar Dhasan's product design portfolio: Taggo, a UAE trading app exploration, TheEvents, eSanad and Noma. Explore the decisions behind each project."
   home
 >
-  <IntroHead slot="head" />
-  <Intro slot="overlay" />
   <Hero />
 
   <section id="work" class="work" aria-labelledby="work-title">
     <div class="wrap work__head">
-      <h2 id="work-title" class="section-title">Selected work</h2>
-      <p class="section-lead section-lead--desktop">
-        Five projects, from shipped products to work in progress. Select a card to explore the design decisions;
-        the Trading app offers a closer look at financial clarity across English and Arabic.
-      </p>
-      <p class="section-lead section-lead--mobile">Five projects. Explore the design decisions behind the work.</p>
+      <div><p class="work__label">01 / THE WORK</p><h2 id="work-title" class="section-title">Selected work<span>.</span></h2></div>
+      <p class="section-lead">Five different problems. One thread: make the next decision easier to understand.</p>
     </div>
     <div class="wrap"><ProjectDeck projects={projects} /></div>
   </section>
 
-  <section id="contact" class="contact" aria-labelledby="contact-title">
+  <section class="contact" aria-labelledby="contact-title">
     <div class="wrap">
-      <h2 id="contact-title" class="section-title">Contact</h2>
-      <p class="section-lead">Open to UX/UI and product design roles.</p>
-      <ul class="contact__list">
-        <li><a class="btn contact__primary" href={`mailto:${contact.email}`}>{contact.email}</a></li>
-        <li><a class="contact__link" href={contact.phoneHref}>{contact.phone}</a></li>
-        <li><a class="contact__link" href={contact.linkedin} rel="noopener">LinkedIn</a></li>
-        <li class="contact__place">{contact.location}</li>
-      </ul>
+      <p class="work__label">02 / WHAT'S NEXT</p>
+      <h2 id="contact-title" class="section-title">Have a complex product problem?</h2>
+      <a href="/contact/" class="contact__link">Let's talk about it <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 
@@ -49,58 +36,45 @@ import { projects, contact } from '../data/projects';
 </Base>
 
 <script>
-  import { runIntro } from '../scripts/intro';
-  import { revealHero } from '../scripts/hero';
   import { initProjectDeck } from '../scripts/projectDeck';
 
   document.documentElement.classList.add('js-ready');
-  // The hero and scenes start as the intro opens (or at once when there is no intro).
-  runIntro(() => {
-    revealHero();
-    initProjectDeck();
-  });
+  initProjectDeck();
 </script>
 
 <style>
   .section-title {
     font-family: var(--font-display);
-    font-weight: 500;
-    font-size: var(--fs-section);
-    line-height: 1.15;
-    letter-spacing: -0.01em;
+    font-weight: 450;
+    font-size: clamp(3rem,6vw,6rem);
+    line-height: 1;
+    letter-spacing: -0.05em;
   }
+  .section-title span { color: var(--taggo); }
   .section-lead {
     max-width: 38rem;
-    margin-top: 1.5rem;
     color: var(--ink-soft);
+    font-size: clamp(1.1rem,1.6vw,1.35rem);
   }
-  .section-lead a { color: var(--ink); text-underline-offset: 0.2em; }
-  .section-lead--mobile { display: none; }
-  .work { border-top: 1px solid var(--line); }
-  .work__head { padding-top: clamp(6rem, 3rem + 9vh, 10rem); padding-bottom: clamp(2rem, 1rem + 3vh, 3.5rem); }
+  .work__label { margin-bottom:1rem; color:var(--taggo); font-size:.7rem; font-weight:700; letter-spacing:.14em; }
+  .work__head { display:flex; justify-content:space-between; align-items:end; gap:2rem; padding-top: clamp(5rem, 7vw, 8rem); padding-bottom: clamp(2rem, 3vw, 3rem); }
 
   .contact {
     border-top: 1px solid var(--line);
-    padding-block: clamp(6rem, 3rem + 11vh, 11rem);
+    padding-block: clamp(5rem, 7vw, 9rem);
   }
-  .contact__list {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem 2rem;
-    margin-top: 2rem;
-  }
-  .contact__primary { background: var(--ink); color: var(--stage); }
-  .contact__primary:hover { background: var(--ink-soft); }
   .contact__link {
     display: inline-flex;
     align-items: center;
+    gap:2rem;
+    margin-top:2rem;
     min-height: 44px;
     font-weight: 600;
-    text-underline-offset: 0.3em;
+    font-size:clamp(1.2rem,2vw,1.8rem);
+    text-decoration:none;
+    border-bottom:1px solid var(--taggo);
   }
-  .contact__place { color: var(--ink-muted); }
+  .contact__link span { color:var(--taggo); }
   .footer {
     border-top: 1px solid var(--line);
     padding-block: 2rem;
@@ -108,10 +82,8 @@ import { projects, contact } from '../data/projects';
     font-size: var(--fs-caption);
   }
   @media (max-width: 599px) {
-    .section-lead--desktop { display: none; }
-    .section-lead--mobile { display: block; }
-    .work__head { padding-top: 4.5rem; padding-bottom: 2.5rem; }
+    .work__head { display:block; padding-top: 4.5rem; padding-bottom: 2.5rem; }
+    .section-lead { margin-top:1.25rem; }
     .contact { padding-block: 4.5rem; }
-    .contact__place { display: none; }
   }
 </style>

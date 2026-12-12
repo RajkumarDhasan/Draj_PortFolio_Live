@@ -16,6 +16,10 @@ import searchEmpty from '../../assets/trading/search-empty.png';
 import detailEn from '../../assets/trading/detail-en.png';
 import homeAr from '../../assets/trading/home-ar.png';
 import detailAr from '../../assets/trading/detail-ar.png';
+import wireHome from '../../assets/trading/wireframes/01-home.png';
+import wireMarkets from '../../assets/trading/wireframes/02-markets.png';
+import wireSearch from '../../assets/trading/wireframes/03-search.png';
+import wireDetail from '../../assets/trading/wireframes/04-stock-detail.png';
 
 const project = projects[1];
 const base = import.meta.env.BASE_URL;
@@ -27,8 +31,11 @@ const decisions = [
 ];
 const chapters = [
   { id: 'brief', title: 'The challenge' },
+  { id: 'research', title: 'Research and analysis' },
+  { id: 'wireframes', title: 'From low fidelity to interface' },
   ...decisions,
   { id: 'system', title: 'A system that can scale' },
+  { id: 'accessibility', title: 'Accessibility and UX principles' },
   { id: 'next', title: 'What comes next' },
 ];
 ---
@@ -48,6 +55,7 @@ const chapters = [
     'English and Arabic layouts with financial values kept readable in both directions',
     'Search recovery states and a six-range price-history component',
     'Responsive specimens at 440 px and 360 px for core screens',
+    'A documented audit, reference review and low-fidelity structural proposals',
   ]}
   decisions={decisions}
   chapters={chapters}
@@ -61,7 +69,7 @@ const chapters = [
       The design work focused on those decisions across ADX and DFM, for both newer and more experienced investors.
     </p>
     <p>
-      I explored three information hierarchies and advanced the direction that connects personal holdings to market context,
+      I explored three information hierarchies and recommended the direction that connects personal holdings to market context,
       then to deeper research. It keeps a useful first screen without forcing every metric into the same view.
     </p>
     <div class="decision-map" aria-label="Experience structure">
@@ -71,6 +79,42 @@ const chapters = [
       <div><span>04</span><strong>The evidence</strong><small>How should I read this price?</small></div>
     </div>
     <Callout>The direction is a design hypothesis. It has not been presented as a measured improvement in investing behaviour.</Callout>
+  </Chapter>
+
+  <Chapter id="research" title="Research and analysis" lead="I started by identifying where the existing experience could mislead, slow down or strand an investor.">
+    <p>
+      I audited the existing Figma inventory, its connected prototype paths and edge states. The review exposed an unclear
+      search journey, market status presented without a reliable freshness contract, and a Home layout that competed for
+      attention and overlapped the device’s bottom safe area. I then mapped the information each screen needs before
+      an investor can decide what to inspect next.
+    </p>
+    <p>
+      I compared captured investment flows in Revolut and Lightyear for balance hierarchy, search recovery, market
+      hours and layered stock research. Those captures informed questions, not proven performance. For the UAE context,
+      the structure had to identify ADX or DFM, distinguish the market session from quote freshness, and work in English
+      and Arabic without reversing numbers or chart chronology.
+    </p>
+    <Notes items={[
+      { term: 'Observed gap', text: 'Search looked like a route to browse, but query, result, no-match and failure behaviour were not established.' },
+      { term: 'My response', text: 'I defined a stateful search path with company, symbol and venue together, and a recovery route when nothing matches.' },
+      { term: 'Evidence boundary', text: 'This was a design audit and bounded reference review. It was not participant research, and no comprehension gain has been measured.' },
+    ]} />
+    <p class="source-note">Reference patterns reviewed: <a href="https://mobbin.com/flows/73eb925a-8d3f-48d7-851c-c444536f27bb" target="_blank" rel="noopener noreferrer">Lightyear search</a>, <a href="https://mobbin.com/flows/a8a5edf4-9c5a-4fc4-bac3-83af56cef784" target="_blank" rel="noopener noreferrer">Lightyear market hours</a>, and <a href="https://mobbin.com/flows/b923ce64-a1a6-42db-a89a-0227c8bb3dfb" target="_blank" rel="noopener noreferrer">Revolut stock detail</a>. Captured screens do not verify current product behaviour.</p>
+  </Chapter>
+
+  <Chapter id="wireframes" title="From low fidelity to interface" lead="Before styling the solution, I tested the order of information as simple blocks.">
+    <p>
+      I made ten 440 × 956 structural diagrams to review the proposed journey. The four shown here establish the core
+      sequence: personal position, market context, search and stock detail. Their labels are reviewer annotations,
+      not finished app copy. I used them to ask whether the right information appears at the moment it is needed.
+    </p>
+    <Screens items={[
+      { image: wireHome, alt: 'Low-fidelity Home structure showing portfolio context, primary routes, market overview and watchlist.', title: '01 · Home structure', caption: 'Portfolio context leads; market and watchlist information follow.' },
+      { image: wireMarkets, alt: 'Low-fidelity Markets structure showing search, venue context, market overview and instrument list.', title: '02 · Market structure', caption: 'The selected exchange and its session come before the instrument list.' },
+      { image: wireSearch, alt: 'Low-fidelity Search structure showing query, filters, identifiable results and recovery states.', title: '03 · Search structure', caption: 'A query leads to identifiable matches or an explicit recovery state.' },
+      { image: wireDetail, alt: 'Low-fidelity Stock Detail structure showing identity, quote, status, freshness and chart.', title: '04 · Detail structure', caption: 'Quote, status and history each answer a different question.' },
+    ]} size="sm" />
+    <p class="source-note">The high-fidelity screens below apply the “connected context” direction to these structures. They are reviewable design specimens, not an implemented trading flow.</p>
   </Chapter>
 
   <Chapter id="orientation" label="Decision 01" title="Give the investor a clear starting point" lead="Separate personal value from the market’s movement.">
@@ -135,6 +179,16 @@ const chapters = [
     </p>
   </Chapter>
 
+  <Chapter id="accessibility" title="Accessibility and UX principles" lead="A clear financial interface needs legible values, reversible paths and explicit status—not only a polished surface.">
+    <Notes items={[
+      { term: 'Contrast', text: 'A source button used white text on brand blue at about 3.005:1. I recommended rebinding it to the existing dark text token, about 5.904:1, then checking every variant. This is a proposed correction, not a claim that all screens pass.' },
+      { term: 'Non-colour meaning', text: 'Signed amounts, explicit market phase and freshness labels carry meaning alongside blue or green emphasis. Charts need value, time and range in text.' },
+      { term: 'Recovery and control', text: 'Search retains the query on no-match or failure; range changes need loading and unavailable states. Navigation and focus must restore the user’s context.' },
+      { term: 'Bilingual reading', text: 'Arabic layouts mirror structural navigation while ticker symbols, signed values and chart chronology keep their intended order.' },
+    ]} />
+    <p class="source-note">The design review was checked against <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" target="_blank" rel="noopener noreferrer">WCAG 2.2 text contrast</a>, <a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html" target="_blank" rel="noopener noreferrer">non-text contrast</a>, and <a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html" target="_blank" rel="noopener noreferrer">target size</a>. Screen-reader, keyboard, dynamic type, device insets and actual implementation checks remain to be completed.</p>
+  </Chapter>
+
   <Chapter id="next" title="What comes next" lead="Validate comprehension before treating the exploration as a finished product.">
     <ul>
       <li>Task-test the hierarchy with beginner and experienced investors.</li>
@@ -147,6 +201,8 @@ const chapters = [
 </CaseStudy>
 
 <style>
+  .source-note { max-width:42rem; margin-top:2rem; color:var(--paper-muted); font-size:.9rem; line-height:1.6; }
+  .source-note a { color:#126b9b; text-underline-offset:.2em; }
   .decision-map { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; margin: 2.5rem 0; }
   .decision-map div { display: flex; flex-direction: column; min-height: 10rem; padding: 1rem; border: 1px solid var(--paper-line); border-radius: 1rem; background: var(--paper-raised); }
   .decision-map span { font-size: .75rem; font-weight: 700; letter-spacing: .08em; color: #126b9b; }
