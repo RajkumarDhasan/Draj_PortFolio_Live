@@ -108,7 +108,7 @@ const chapters = [
       sequence: personal position, market context, search and stock detail. Their labels are reviewer annotations,
       not finished app copy. I used them to ask whether the right information appears at the moment it is needed.
     </p>
-    <Screens items={[
+    <Screens mobileSingle items={[
       { image: wireHome, alt: 'Low-fidelity Home structure showing portfolio context, primary routes, market overview and watchlist.', title: '01 · Home structure', caption: 'Portfolio context leads; market and watchlist information follow.' },
       { image: wireMarkets, alt: 'Low-fidelity Markets structure showing search, venue context, market overview and instrument list.', title: '02 · Market structure', caption: 'The selected exchange and its session come before the instrument list.' },
       { image: wireSearch, alt: 'Low-fidelity Search structure showing query, filters, identifiable results and recovery states.', title: '03 · Search structure', caption: 'A query leads to identifiable matches or an explicit recovery state.' },
@@ -123,7 +123,7 @@ const chapters = [
       { term: 'The design move', text: 'A contained personal-value card leads. ADX and DFM have their own market snapshot, followed by a compact watchlist.' },
       { term: 'Why it matters', text: 'The first screen establishes what belongs to the person, what belongs to the market, and where to go next.' },
     ]} />
-    <Screens items={[
+    <Screens mobileSingle items={[
       { image: homeEn, alt: 'English Home layout with a sample portfolio card, ADX and DFM rows and a watchlist.', title: 'Home · English', caption: 'Personal value first, exchange context second, followed by the investor’s watchlist.' },
       { image: marketsEn, alt: 'Markets layout with ADX and DFM controls, session status and company exploration.', title: 'Markets · DFM', caption: 'The selected exchange, market session and index are explicit before a company is explored.' },
     ]} />
@@ -135,7 +135,7 @@ const chapters = [
       { term: 'The design move', text: 'Results identify company, symbol and venue together. An empty result explains what to try and offers a route back into markets.' },
       { term: 'Still to verify', text: 'Search behaviour, provider coverage, Arabic queries and network recovery require a working build and task-based validation.' },
     ]} />
-    <Screens items={[
+    <Screens mobileSingle items={[
       { image: searchEn, alt: 'Trading app search design showing a company result with identifying market information.', title: 'Identify before opening', caption: 'The result carries the information needed to distinguish the intended security.' },
       { image: searchEmpty, alt: 'No matching securities state with clear search and explore markets actions.', title: 'A useful dead end', caption: 'No result is a recoverable state, not a blank screen or a false zero price.' },
     ]} />
@@ -147,7 +147,7 @@ const chapters = [
       { term: 'The design move', text: 'Stock Detail places the security identity and quote above a separate market-status block, then a labelled history with date and price scale.' },
       { term: 'The system', text: 'One price-history component covers 1D, 1W, 1M, 3M, 1Y and 5Y variants, each with its own sample path and labels.' },
     ]} />
-    <Screens items={[
+    <Screens mobileSingle items={[
       { image: detailEn, alt: 'Stock Detail design with company identity, illustrative price, DFM closed status and one-month chart.', title: 'Stock Detail', caption: 'Security, quote, market state and sample history are visually distinct.' },
     ]} />
     <Callout>The period variants are reviewable designs. Chart-range interactions, live updates and data entitlements remain unverified.</Callout>
@@ -159,7 +159,7 @@ const chapters = [
       percentages and chart chronology need deliberate treatment. The paired layouts make those decisions visible early,
       before implementation choices harden.
     </p>
-    <Screens items={[
+    <Screens mobileSingle items={[
       { image: homeAr, alt: 'Arabic RTL Home design with right-aligned market content and left-to-right financial figures.', title: 'Home · Arabic', caption: 'Navigation and text alignment mirror; amounts retain a readable numeric order.' },
       { image: detailAr, alt: 'Arabic RTL Stock Detail design with company information, quote and a chronological chart.', title: 'Stock Detail · Arabic', caption: 'The chart keeps time in order while its surrounding layout follows Arabic reading direction.' },
     ]} />
