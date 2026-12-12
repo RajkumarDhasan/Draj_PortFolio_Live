@@ -2,8 +2,8 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://rajkumardhasan.github.io',
-  base: process.env.GITHUB_PAGES === 'true' ? '/Draj_PortFolio_Live/' : '/',
+  site: 'https://draj.me',
+  base: '/',
   trailingSlash: 'ignore',
   devToolbar: { enabled: false },
   build: { inlineStylesheets: 'auto' },
