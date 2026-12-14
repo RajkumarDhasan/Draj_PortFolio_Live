@@ -1,0 +1,31 @@
+---
+interface Props {
+  url: string;
+  title: string;
+  id?: string;
+  hint?: string;
+  startAt?: string;
+}
+const {url, title, id, hint, startAt} = Astro.props;
+const embedUrl = new URL(url);
+embedUrl.hostname = 'embed.figma.com';
+embedUrl.searchParams.set('embed-host', 'draj.me');
+if (startAt) {
+  embedUrl.searchParams.set('node-id', startAt);
+  embedUrl.searchParams.set('show-proto-sidebar', 'false');
+}
+---
+<figure class="prototype" id={id}>
+  <iframe src={embedUrl.href} title={title} width="600" height="780" allowfullscreen></iframe>
+  <figcaption>
+    {hint && <p>{hint}</p>}
+    <a href={url} target="_blank" rel="noopener noreferrer">Open prototype in Figma ↗</a>
+  </figcaption>
+</figure>
+<style>
+  .prototype { width:100%;scroll-margin-top:calc(var(--header-h) + 1rem); }
+  iframe { display:block;width:100%;height:clamp(30rem,78svh,54rem);border:0; }
+  figcaption { text-align:center; }
+  figcaption p { margin:.75rem auto 0;max-width:42ch;font-size:.9rem;color:var(--ink-soft); }
+  a { display:inline-flex;align-items:center;min-height:44px;font-size:.875rem;text-underline-offset:.25em; }
+</style>

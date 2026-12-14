@@ -8,7 +8,7 @@ import theeventsLogo from '../assets/logos/theevents.png';
 import taggoHome from '../assets/taggo/services-home.png';
 import eventsHome from '../assets/theevents/buyer/01-home.png';
 import nomaBuilder from '../assets/noma/builder-en-04.png';
-import tradingHome from '../assets/trading/frames/portfolio.png';
+import tradingHome from '../assets/trading/frames/stock-holdings.png';
 import tradingMarkets from '../assets/trading/frames/stock.png';
 
 export type Screen = { image: ImageMetadata; alt: string };
@@ -65,7 +65,7 @@ export const projects: ProjectSummary[] = [
     accent: '#75c7f4',
     onAccent: '#112034',
     screens: [
-      { image: tradingHome, alt: 'Dark portfolio overview with total value, benchmark and allocation.' },
+      { image: tradingHome, alt: 'Trading Home with five UAE holdings, company logos, share counts and portfolio returns.' },
       { image: tradingMarkets, alt: 'Dark stock detail with quote and price history.' },
     ],
     transitionName: 'trading-device',

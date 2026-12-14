@@ -1,8 +1,35 @@
-import accountDark from '../assets/trading/frames/accountDark.png';
-import pinDark from '../assets/trading/frames/pinDark.png';
-import verify from '../assets/trading/frames/verify.png';
-import submittedApplication from '../assets/trading/frames/submittedApplication.png';
-import signin from '../assets/trading/frames/signin.png';
+import accountStart from '../assets/trading/frames/v2-account.png';
+import accountCode from '../assets/trading/frames/v2-code.png';
+import identityChecklist from '../assets/trading/frames/v2-identity.png';
+import idFront from '../assets/trading/frames/v2-front.png';
+import idBack from '../assets/trading/frames/v2-back.png';
+import selfie from '../assets/trading/frames/v2-selfie.png';
+import recordsCheck from '../assets/trading/frames/v2-checking.png';
+import accountDetails from '../assets/trading/frames/v2-details.png';
+import accountReview from '../assets/trading/frames/v2-review.png';
+import arabicReview from '../assets/trading/frames/v2-review-ar.png';
+import holdings from '../assets/trading/frames/stock-holdings.png';
+import searchDefault from '../assets/trading/frames/search-default.png';
+import keyboard from '../assets/trading/frames/search-keyboard.png';
+import searchLive from '../assets/trading/frames/search-live.png';
+import offline from '../assets/trading/frames/search-offline.png';
+import confirmBuy from '../assets/trading/frames/buy-confirm.png';
+import confirmingBuy from '../assets/trading/frames/buy-confirming.png';
+import demoPin from '../assets/trading/frames/identity-pin.png';
+import purchaseSuccess from '../assets/trading/frames/buy-success.png';
+import sellConfirm from '../assets/trading/frames/sell-confirm.png';
+import withdrawConfirm from '../assets/trading/frames/withdraw-confirm.png';
+import withdrawProcessing from '../assets/trading/frames/withdraw-processing.png';
+import offlineInbox from '../assets/trading/frames/inbox-offline.png';
+import alertPreferences from '../assets/trading/frames/alert-preferences.png';
+import saleSuccess from '../assets/trading/frames/sell-success.png';
+import notifications from '../assets/trading/frames/notifications.png';
+import createAlert from '../assets/trading/frames/create-alert.png';
+import triggeredAlert from '../assets/trading/frames/triggered-alert.png';
+import orderHistory from '../assets/trading/frames/orders-filled.png';
+import activity from '../assets/trading/frames/activity-history.png';
+import marketsEn from '../assets/trading/frames/market.png';
+import marketsAr from '../assets/trading/frames/market-ar.png';
 import profile from '../assets/trading/frames/profile.png';
 import pendingDeposit from '../assets/trading/frames/pendingDeposit.png';
 import receivedDeposit from '../assets/trading/frames/receivedDeposit.png';
@@ -27,62 +54,79 @@ import submitted from '../assets/trading/frames/submitted.png';
 import partial from '../assets/trading/frames/partial.png';
 import cancelRemainder from '../assets/trading/frames/cancelRemainder.png';
 import filled from '../assets/trading/frames/filled.png';
-import marketEmptyEn from '../assets/trading/frames/marketEmptyEn.png';
-import marketempty from '../assets/trading/frames/marketempty.png';
 import submittedAr from '../assets/trading/frames/submittedAr.png';
-import account from '../assets/trading/frames/account.png';
-import pin from '../assets/trading/frames/pin.png';
 
 // Original Figma exports. Order receipts and deposit outcomes include alternative states.
 export const tradingJourneys = [
   {
     id: 'account-access',
     nav: "Account access",
-    title: "Show what it takes to open an account",
-    lead: "Someone starting an application needs to know what to prepare. Someone returning to an account needs a short way back in.",
-    rationale: "I separated contact details, the PIN and identity checks. Before the document scan, I set expectations about time, the selfie and the remaining steps. A submitted application gets its own status screen because funding only opens after approval.",
+    title: "Open an account in four steps",
+    lead: "The four steps take an applicant from phone verification through identity checks and personal details to a final account review.",
+    rationale: "The identity step takes several screens. Keeping the four-step indicator in place lets applicants see where they are as they move between the checklist, camera and form.",
     items: [
       {
-        image: accountDark,
-        label: "Create an account",
-        title: "Explain why each detail is needed",
-        caption: "The form explains that the mobile number is used for sign-in codes and recovery, and email is used for statements and trade confirmations.",
-        alt: "Dark sign-up form with UAE mobile number, email address and Send code.",
+        image: accountStart,
+        label: "1 · Create an account",
+        title: "Offer two ways to start",
+        caption: "The first step offers UAE PASS and a mobile-number route. Someone using their phone can see where the verification code will go before tapping Send code.",
+        alt: "Create your account with UAE PASS, a UAE mobile number and Send code.",
       },
       {
-        image: pinDark,
-        label: "Set a PIN",
-        title: "Give the PIN its own step",
-        caption: "Two fields let the applicant choose and confirm the four digits they will use to unlock the account and confirm sensitive actions.",
-        alt: "Secure account with New PIN, Confirm PIN and Save PIN.",
+        image: accountCode,
+        label: "1 · Verify the mobile number",
+        title: "Keep the phone number in view",
+        caption: "The number stays above the six code boxes. Change lets someone correct it here, and the green message confirms when the code has filled automatically.",
+        alt: "Account step showing a six-digit verification code and the auto-fill confirmation.",
       },
       {
-        image: verify,
-        label: "Identity verification",
-        title: "Prepare the applicant for the scan",
-        caption: "The opening step asks for an original document, mentions the selfie and estimates five minutes. Save and finish later gives the applicant a way to leave and return.",
-        alt: "Step one of five with an identity checklist, Scan Emirates ID and Save and finish later.",
+        image: identityChecklist,
+        label: "2 · Identity checklist",
+        title: "Show what the scan involves",
+        caption: "I grouped the front of the Emirates ID, its reverse and a selfie into one checklist. Each item has a status before the camera opens.",
+        alt: "Verify your identity with three To-do items and Scan Emirates ID.",
       },
       {
-        image: submittedApplication,
-        label: "Application submitted",
-        title: "Explain what submission unlocks",
-        caption: "The status confirms receipt, says funding and trading open after approval, and offers a way to track the application.",
-        alt: "Application submitted notice with a Track application button.",
+        image: idFront,
+        label: "2 · Scan the front",
+        title: "Guide the document into position",
+        caption: "Corner guides frame the front of the ID. Fit, steadiness and lighting each get their own check so the applicant knows what to adjust.",
+        alt: "Camera screen for the front of an Emirates ID with three capture-quality indicators.",
       },
       {
-        image: signin,
-        label: "Return to the account",
-        title: "Keep recovery beside sign-in",
-        caption: "Returning investors can enter a mobile number and PIN, use biometrics or recover their credentials from the same screen.",
-        alt: "Dark login form with mobile number, PIN, biometrics and credential recovery.",
+        image: idBack,
+        label: "2 · Scan the back",
+        title: "Keep the second capture familiar",
+        caption: "The reverse uses the same guides. The counter advances to 2/2, and the illustration shows which side to present.",
+        alt: "Camera showing the reverse side, a 2/2 label and automatic capture guidance.",
       },
       {
-        image: profile,
-        label: "Account settings",
-        title: "Make ongoing account tasks easy to find",
-        caption: "Verification status sits above security, activity history and documents. The account number stays masked on the overview.",
-        alt: "Profile with verified identity, a masked account number and links to security and documents.",
+        image: selfie,
+        label: "2 · Take a selfie",
+        title: "Make progress visible during the capture",
+        caption: "The instruction asks the applicant to look straight at the camera. A ring fills around the face guide while the applicant holds still.",
+        alt: "Selfie capture screen with an oval guide and visible progress.",
+      },
+      {
+        image: recordsCheck,
+        label: "2 · Check the captured ID",
+        title: "Show what is still being checked",
+        caption: "After capture, the two ID sides show Done and the selfie shows Matched. A separate message explains that the details are being checked against official records.",
+        alt: "Identity list with completed capture states and an official-records check message.",
+      },
+      {
+        image: accountDetails,
+        label: "3 · Confirm personal details",
+        title: "Carry verified details into the form",
+        caption: "The screen shows the name and date of birth from the ID. The applicant supplies an email, employment status, income band and source of funds.",
+        alt: "Details step with identity fields and selectable employment, income and funding options.",
+      },
+      {
+        image: accountReview,
+        label: "4 · Review and open",
+        title: "Let applicants correct an earlier answer",
+        caption: "Mobile, identity and personal details each have an Edit action. The six-digit sign-in PIN, Face ID choice and agreement sit together before opening the account.",
+        alt: "Account review with three editable summaries, six PIN digits, Face ID and terms.",
       },
     ],
   },
@@ -128,6 +172,20 @@ export const tradingJourneys = [
         caption: "Cash breaks the balance into available to invest, pending settlement and withdrawable amounts. A signed activity history helps explain changes.",
         alt: "Cash screen showing AED 1,500 available to invest, pending settlement, withdrawable cash and recent activity.",
       },
+      {
+        image: withdrawConfirm,
+        label: "Confirm a withdrawal",
+        title: "Show what will reach the bank",
+        caption: "The identity sheet repeats AED 247.50, the amount reaching the bank after the transfer fee. The investor can use the fingerprint, switch to the demo PIN or cancel.",
+        alt: "Withdrawal confirmation sheet with net proceeds to the bank of AED 247.50.",
+      },
+      {
+        image: withdrawProcessing,
+        label: "Withdrawal in progress",
+        title: "Keep the amount visible while sending",
+        caption: "The next frame acknowledges the request and keeps the same net amount on screen while the confirmation is in progress.",
+        alt: "Sending withdrawal request with a progress indicator and the net bank amount.",
+      },
     ],
   },
   {
@@ -137,6 +195,41 @@ export const tradingJourneys = [
     lead: "A share price, a company’s profit and the return on a personal portfolio answer different questions. The investor needs to know which one they are reading.",
     rationale: "I kept the symbol and exchange with the company, then gave each research tab a specific comparison. The portfolio uses a benchmark and a selected period so investors can read their own performance separately from the company’s results.",
     items: [
+      {
+        image: holdings,
+        label: "Holdings on Home",
+        title: "Recognise what you already own",
+        caption: "Home pairs each company logo with its name, exchange, share count, holding value and total return. The insight below explains why banking accounts for 60% of this sample portfolio.",
+        alt: "Scrolled Home showing FAB, Aldar, Emaar, DEWA and Emirates NBD holdings above the banking allocation insight.",
+      },
+      {
+        image: searchDefault,
+        label: "Start a stock search",
+        title: "Give an empty search field a useful starting point",
+        caption: "Recent searches bring familiar companies back within reach. Popular companies offer a starting point for someone who has yet to choose a ticker.",
+        alt: "Stock search with recent searches, popular companies and their logos.",
+      },
+      {
+        image: keyboard,
+        label: "Type a company name",
+        title: "Keep the match visible above the keyboard",
+        caption: "Typing “Emirates” surfaces Emirates NBD with its symbol and exchange while the Latin keyboard stays open.",
+        alt: "Search for Emirates with one ENBD live match above the on-screen keyboard.",
+      },
+      {
+        image: searchLive,
+        label: "Read a search result",
+        title: "Confirm the listing before opening it",
+        caption: "The result names Emirates NBD, identifies DFM and shows the sample quote beside its change.",
+        alt: "Search result for Emirates NBD on DFM with its logo and price.",
+      },
+      {
+        image: offline,
+        label: "Search while offline",
+        title: "Date the saved results",
+        caption: "The offline notice gives the time of the last download and a retry action. Saved companies remain visible below it.",
+        alt: "Offline search notice above cached UAE stock results.",
+      },
       {
         image: noMatches,
         label: "Search recovery",
@@ -237,7 +330,7 @@ export const tradingJourneys = [
     nav: "Review and execution",
     title: "Show what happened after the investor pressed Place order",
     lead: "A submitted order can remain open, fill in parts or fill in full. Each outcome changes a different part of the investor’s money or holdings.",
-    rationale: "I designed receipts around three questions. How many shares have executed? How much cash is still reserved? What can the investor still change? These screens show the review and several possible outcomes for the sample order.",
+    rationale: "In the live buy flow, the investor approves the estimated debit and receives a purchase confirmation. The design file also covers a sale, a changed quote and orders that remain open or fill in parts. The receipts explain how much cash or stock has moved in each case.",
     items: [
       {
         image: reviewOrder,
@@ -245,6 +338,48 @@ export const tradingJourneys = [
         title: "Put fees inside the total",
         caption: "Ten shares at AED 12.40 come to AED 124. The review adds the broker and exchange fees to show the AED 126.50 debit above Place order and Edit.",
         alt: "Review order showing ten shares, share value, two fees and the estimated total debit.",
+      },
+      {
+        image: confirmBuy,
+        label: "Approve the buy",
+        title: "Repeat the total at approval",
+        caption: "The confirmation sheet keeps the estimated AED 126.50 debit beside the fingerprint action. The investor can also use the demo PIN or cancel.",
+        alt: "Confirm it’s you sheet over the ENBD buy ticket with a fingerprint button and the estimated debit.",
+      },
+      {
+        image: demoPin,
+        label: "Use the demo PIN",
+        title: "Offer another way to approve",
+        caption: "The PIN route repeats the company, ten shares and estimated debit alongside the keypad. The prototype supplies a demo PIN for this step.",
+        alt: "Simulated identity screen with a six-digit keypad and ENBD buy order summary.",
+      },
+      {
+        image: confirmingBuy,
+        label: "Order in progress",
+        title: "Acknowledge the tap immediately",
+        caption: "The fingerprint gives way to a progress indicator while the app places the demo order. The estimated debit remains visible.",
+        alt: "Confirming sheet with a spinner and AED 126.50 above the order progress message.",
+      },
+      {
+        image: purchaseSuccess,
+        label: "Purchase successful",
+        title: "Summarise the completed purchase",
+        caption: "The success screen names ENBD, the ten shares and the estimated total debit. View order details and Back to Home give the investor two ways to continue.",
+        alt: "Purchase successful confirmation for ten ENBD shares and AED 126.50 estimated debit.",
+      },
+      {
+        image: sellConfirm,
+        label: "Approve the sale",
+        title: "Repeat the proceeds at the point of sale",
+        caption: "For a sale of ten ENBD shares, the fingerprint sheet repeats the estimated AED 121.50 the investor will receive after fees.",
+        alt: "Sell approval sheet with the net proceeds, fingerprint and demo PIN option.",
+      },
+      {
+        image: saleSuccess,
+        label: "Sale successful",
+        title: "Use proceeds for a sale",
+        caption: "The sell version names the ten shares sold and shows estimated net proceeds. This makes the direction of the money clear even when the success animation looks familiar.",
+        alt: "Sale successful confirmation for ten ENBD shares and AED 121.50 estimated net proceeds.",
       },
       {
         image: buy,
@@ -283,22 +418,94 @@ export const tradingJourneys = [
       },
     ],
   },
+  {
+    id: 'alerts-and-account',
+    nav: 'Alerts, history and profile',
+    title: 'Follow a trade after leaving the ticket',
+    lead: 'A price alert, an execution notice and a cash movement each answer a different question.',
+    rationale: 'I gave each event a destination. The inbox records what changed, the order list shows the execution, and activity history explains the effect on cash.',
+    items: [
+      {
+        image: notifications,
+        label: "Notifications inbox",
+        title: "Distinguish an order placed from an order filled",
+        caption: "Each notification pairs a timestamp with a written status. The two ENBD messages show when an order reached the exchange and when it executed.",
+        alt: "Notifications inbox with withdrawal requested, order placed, order filled, deposit received and account approved.",
+      },
+      {
+        image: createAlert,
+        label: "Create a price alert",
+        title: "Define what should trigger a notification",
+        caption: "An investor selects a price above, a price below or a percentage move, enters a target and chooses push or email delivery.",
+        alt: "Create alert for Emirates NBD with price condition, trigger value and delivery channels.",
+      },
+      {
+        image: triggeredAlert,
+        label: "Triggered price alert",
+        title: "Explain why the alert arrived",
+        caption: "The alert records when the target was crossed and shows the current price separately. View stock returns the investor to the quote.",
+        alt: "Triggered ENBD price alert showing the crossed threshold and the current quote.",
+      },
+      {
+        image: offlineInbox,
+        label: "Offline notifications",
+        title: "Date the last saved update",
+        caption: "The inbox keeps earlier notices readable and gives the last sync time. Try connection lets an investor check for newer activity.",
+        alt: "Offline inbox with its last sync time, saved notifications and Try connection.",
+      },
+      {
+        image: alertPreferences,
+        label: "Notification preferences",
+        title: "Give delivery choices a home",
+        caption: "The inbox leads to preferences, where the investor can review which types of updates they receive and how they arrive.",
+        alt: "Notification preferences for the Trading app in dark mode.",
+      },
+      {
+        image: orderHistory,
+        label: "Filled orders",
+        title: "Distinguish the buy and sell receipts",
+        caption: "The Filled tab lists both sides of the sample ENBD trade. Each record gives the quantity, execution price and time.",
+        alt: "Orders filtered to Filled, showing a buy and a sell of ten Emirates NBD shares.",
+      },
+      {
+        image: activity,
+        label: "Activity history",
+        title: "Trace a change in cash back to the event",
+        caption: "Buys, sales, deposits and dividends appear together with signed amounts. Filters narrow the list when someone needs a particular transaction.",
+        alt: "Activity history with signed cash movements and trade, cash and dividend filters.",
+      },
+      {
+        image: profile,
+        label: "Profile and settings",
+        title: "Keep account controls together",
+        caption: "The verified profile sits above the masked account number. Security, documents, activity history and linked banks are accessible from the same page.",
+        alt: "Draj’s verified profile with a blue shield banner, masked account number and account settings.",
+      },
+    ],
+  },
 ];
 
 export const bilingualScreens = [
   {
-    image: marketEmptyEn,
+    image: marketsEn,
     label: "Markets in English",
-    title: "Keep the exchange selection visible",
-    caption: "With ADX selected, the empty result suggests switching exchange or checking again. Search and Try again remain available.",
-    alt: "English Markets empty state with ADX selected, DFM available and Try again.",
+    title: "Give the chart an exchange and a time",
+    caption: "The ADX selection, market-open state and quote time sit above the FTSE ADX General chart. Sector shortcuts follow below.",
+    alt: "English ADX Markets screen with the FTSE ADX General index and sector shortcuts.",
   },
   {
-    image: marketempty,
+    image: marketsAr,
     label: "Markets in Arabic",
-    title: "Mirror the task in Arabic",
-    caption: "ADX moves to the right side of the switch and the message reads from the right. The exchange symbols remain recognizable while the tab order follows the language.",
-    alt: "Arabic Markets empty state with ADX selected on the right, search and a retry action.",
+    title: "Preserve meaning across reading directions",
+    caption: "The Arabic layout mirrors the exchange switch and headings. The index value, time range and exchange code remain easy to locate.",
+    alt: "Arabic ADX Markets screen showing the same index, chart and sector shortcuts in a right-to-left layout.",
+  },
+  {
+    image: arabicReview,
+    label: "Account review in Arabic",
+    title: "Keep the review sequence consistent",
+    caption: "The applicant can revisit mobile, identity and personal details from the Arabic summary. The six PIN positions and final agreement remain visible together.",
+    alt: "Arabic step-four review with editable summaries, PIN, Face ID and agreement.",
   },
   {
     image: submittedAr,
@@ -309,27 +516,9 @@ export const bilingualScreens = [
   },
 ];
 
-const lightScreens = [
-  {
-    image: account,
-    label: "Create an account in light mode",
-    title: "Explain the contact details",
-    caption: "The mobile number is used for verification and recovery. Email is used for statements and trade confirmations.",
-    alt: "Light sign-up form with mobile number, email address and Send code.",
-  },
-  {
-    image: pin,
-    label: "Choose a PIN in light mode",
-    title: "Confirm the new PIN",
-    caption: "The light version retains the two four-digit PIN fields and a single Save PIN action.",
-    alt: "Light Secure account screen with new and confirm PIN fields.",
-  },
-];
-
 export const galleryGroups = [
   ...tradingJourneys.map(({ nav, items }) => ({ name: nav, items })),
   { name: 'English and Arabic', items: bilingualScreens },
-  { name: 'Light mode', items: lightScreens },
 ];
 
 export const tradingGallery = galleryGroups.flatMap(group => group.items);

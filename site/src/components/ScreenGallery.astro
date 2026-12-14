@@ -5,7 +5,7 @@ import { galleryGroups, tradingGallery } from '../data/trading';
 <screen-gallery class="gallery">
 <div class="gallery-tools"><label>Explore a screen <select>{galleryGroups.map(group=><optgroup label={group.name}>{group.items.map(screen=><option>{screen.label}</option>)}</optgroup>)}</select></label><div><button type="button" data-prev aria-label="Previous app screen">←</button><button type="button" data-next aria-label="Next app screen">→</button></div></div>
 {tradingGallery.map((s,i)=><figure>
-  <div class="gallery-phone"><Device sensor steps={[{image:s.image,alt:s.alt}]} mode="static" sizes="(max-width:600px) 65vw, 270px"/></div>
+  <div class="gallery-phone"><Device steps={[{image:s.image,alt:s.alt}]} mode="static" sizes="(max-width:600px) 65vw, 270px"/></div>
   <figcaption><small>{String(i+1).padStart(2,'0')} / {String(tradingGallery.length).padStart(2,'0')} · {s.label}</small><h3>{s.title}</h3><p>{s.caption}</p><a href={s.image.src} target="_blank" rel="noopener">View original screen ↗</a></figcaption>
 </figure>)}
 <span class="visually-hidden" aria-live="polite"></span>

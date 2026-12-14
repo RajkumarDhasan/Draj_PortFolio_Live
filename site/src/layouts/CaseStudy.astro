@@ -86,7 +86,7 @@ const base = import.meta.env.BASE_URL;
           {note && <p class="case-hero__note">{note}</p>}
           <slot name="case-links" />
         </div>
-        <div class:list={['case-hero__media', project.slug === 'trading' && 'case-hero__exhibit', project.slug === 'taggo' && 'case-hero__prototype']} data-remember={rememberScreen ? 'true' : undefined}>
+        <div class:list={['case-hero__media', ['taggo', 'trading'].includes(project.slug) && 'case-hero__prototype']} data-remember={rememberScreen ? 'true' : undefined}>
           <div class="case-hero__glow" aria-hidden="true"></div>
           <slot name="header-media">
           <Device
@@ -280,19 +280,6 @@ const base = import.meta.env.BASE_URL;
     display: grid;
     justify-items: center;
   }
-  .case-hero__exhibit {
-    width: min(100%,32rem);
-    padding: clamp(1.5rem,3vw,3rem) clamp(2rem,5vw,5rem);
-    background: color-mix(in srgb,var(--accent) 82%,white);
-    overflow: hidden;
-    justify-self: center;
-  }
-  .case-hero__exhibit::before {
-    content: ''; position: absolute; inset: 18% -25% -25% 17%;
-    z-index: -1; transform: rotate(-17deg);
-    background: color-mix(in srgb,var(--accent) 88%,#161722);
-  }
-  .case-hero__exhibit .case-hero__glow { display:none; }
   .case-hero__glow {
     position: absolute;
     z-index: -1;

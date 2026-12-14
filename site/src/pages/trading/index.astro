@@ -3,22 +3,21 @@ import CaseStudy from '../../layouts/CaseStudy.astro';
 import Chapter from '../../components/case/Chapter.astro';
 import Notes from '../../components/case/Notes.astro';
 import Screens from '../../components/case/Screens.astro';
-import PrototypeFilm from '../../components/PrototypeFilm.astro';
+import FigmaPrototype from '../../components/FigmaPrototype.astro';
 import CompanyScreens from '../../components/CompanyScreens.astro';
 import ScreenGallery from '../../components/ScreenGallery.astro';
 import { projects } from '../../data/projects';
 import { bilingualScreens, tradingGallery, tradingJourneys } from '../../data/trading';
-import stockPoster from '../../assets/trading/frames/stock.png';
 import homeWire from '../../assets/trading/frames/lohome.png';
 import marketsWire from '../../assets/trading/frames/lomarkets.png';
 import ticketWire from '../../assets/trading/frames/loticket.png';
 import reviewWire from '../../assets/trading/frames/loreview.png';
 
 const project = projects[1];
+const prototypeUrl = 'https://www.figma.com/proto/eS4Y8k6JFr5BntcVXh8uDy/Fintech-App?page-id=522%3A1622&node-id=157-2669&viewport=369%2C2991%2C0.68&t=ZNrFmV7zZAuVOHW3-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=937%3A276021&show-proto-sidebar=1';
 const decisions = tradingJourneys.map(({ id, title }) => ({ id, title }));
 const chapters = [
   { id: 'walkthrough', title: 'Buy a stock' },
-  { id: 'ticket-walkthrough', title: 'Ticket walkthrough' },
   { id: 'companies', title: 'Companies in the prototype' },
   { id: 'screens', title: 'Screen library' },
   { id: 'research', title: 'Research and analysis' },
@@ -45,24 +44,10 @@ const wireframes = [
   <nav class="case-links" slot="case-links" aria-label="Explore the trading case study">
     <a href="#companies">Explore six UAE stocks ↓</a><a href="/trading/research/">Research notebook ↗</a>
   </nav>
-  <PrototypeFilm header slot="header-media" id="walkthrough" title="Buy Emirates NBD shares" description="A sample market buy of ten ENBD shares on DFM." file="/media/trading-buy" poster={stockPoster}
-    steps={[
-      {time:0,label:'Read the quote',detail:'Open Buy from the Emirates NBD stock page on DFM.'},
-      {time:3.6,label:'Enter ten shares',detail:'Choose a market buy in shares and check the estimated debit.'},
-      {time:7.2,label:'Review the cost',detail:'AED 124 of shares plus AED 2.50 in fees gives a total of AED 126.50.'},
-      {time:10.8,label:'Confirm identity',detail:'The simulated identity check approves this order.'},
-      {time:14.4,label:'Order submitted',detail:'The open receipt identifies the reserved cash.'},
-      {time:18,label:'Order filled',detail:'The completed receipt records ten executed shares and their total cost.'},
-    ]} />
+  <FigmaPrototype slot="header-media" id="walkthrough" url={prototypeUrl} startAt="202-62840" title="Interactive Trading app prototype"
+    hint="Try buying ten sample shares of Emirates NBD. Start with Buy, check the estimated debit, then tap the fingerprint to confirm." />
   <Fragment slot="feature">
     <CompanyScreens />
-    <PrototypeFilm id="ticket-walkthrough" title="Inside an order ticket" description="Follow a sample ENBD order in the dark prototype. Switch from shares to a cash amount, then see what changes when the investor sets a limit price." file="/media/trading-order" poster={stockPoster}
-      steps={[
-        { time: 0, label: 'Inspect the stock', detail: 'Read the DFM quote and price history, then open Buy.' },
-        { time: 3.6, label: 'Start in shares', detail: 'The market ticket shows ten shares and the estimated debit.' },
-        { time: 7.2, label: 'Enter an amount', detail: 'Choose Amount to see the share budget and the estimated cost.' },
-        { time: 10.8, label: 'Set a limit', detail: 'Choose Limit to add a limit price per share to the ticket.' },
-      ]} />
     <section class="wrap library" id="screens" aria-label="Trading screen library">
       <details>
         <summary><h2>Browse {tradingGallery.length} journey screens</h2></summary>
@@ -90,14 +75,14 @@ const wireframes = [
 
   {tradingJourneys.map((journey, i) => (
     <Chapter id={journey.id} label={`Decision ${i + 1} · ${journey.nav}`} title={journey.title} lead={journey.lead}>
-      <p>{journey.rationale}</p>
-      <Screens mobileSingle openOriginal sensor items={journey.items} />
+      <p id={journey.id === 'order-entry' ? 'ticket-walkthrough' : undefined}>{journey.rationale}</p>
+      <Screens mobileSingle openOriginal items={journey.items} />
       <a class="back" href="#key-decisions">Back to design decisions ↑</a>
     </Chapter>
   ))}
 
-  <Chapter id="accessibility" title="Keep the same task readable in English and Arabic" lead="An Arabic-speaking investor needs to recognize the selected exchange, understand why the list is empty and find the same recovery action.">
-    <Screens mobileSingle openOriginal sensor items={bilingualScreens} />
+  <Chapter id="accessibility" title="Keep the same task readable in English and Arabic" lead="In both languages, an investor needs to identify the selected exchange, read its index and tell how much cash an open order has reserved.">
+    <Screens mobileSingle openOriginal items={bilingualScreens} />
     <Notes items={[
       { term: 'Text contrast', text: 'The audit measured about 3.0:1 for white text on one blue button. I recommended a dark label at about 5.9:1 for that colour pair. Each component state still needs its own check.' },
       { term: 'Meaning beyond colour', text: 'The order receipt names its state and spells out the amount still reserved. A partial fill also has a share count, so the coloured progress bar is only one way to read execution.' },
