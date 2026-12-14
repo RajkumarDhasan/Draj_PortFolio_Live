@@ -86,7 +86,7 @@ const base = import.meta.env.BASE_URL;
           {note && <p class="case-hero__note">{note}</p>}
           <slot name="case-links" />
         </div>
-        <div class:list={['case-hero__media', ['taggo', 'trading'].includes(project.slug) && 'case-hero__prototype']} data-remember={rememberScreen ? 'true' : undefined}>
+        <div class:list={['case-hero__media', ['taggo', 'trading', 'noma'].includes(project.slug) && 'case-hero__prototype']} data-remember={rememberScreen ? 'true' : undefined}>
           <div class="case-hero__glow" aria-hidden="true"></div>
           <slot name="header-media">
           <Device

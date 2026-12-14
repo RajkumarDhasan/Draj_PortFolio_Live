@@ -1,22 +1,15 @@
 ---
+import { embedUrl } from '../data/prototypes';
 interface Props {
   url: string;
   title: string;
   id?: string;
   hint?: string;
-  startAt?: string;
 }
-const {url, title, id, hint, startAt} = Astro.props;
-const embedUrl = new URL(url);
-embedUrl.hostname = 'embed.figma.com';
-embedUrl.searchParams.set('embed-host', 'draj.me');
-if (startAt) {
-  embedUrl.searchParams.set('node-id', startAt);
-  embedUrl.searchParams.set('show-proto-sidebar', 'false');
-}
+const {url, title, id, hint} = Astro.props;
 ---
 <figure class="prototype" id={id}>
-  <iframe src={embedUrl.href} title={title} width="600" height="780" allowfullscreen></iframe>
+  <iframe src={embedUrl(url)} loading="eager" title={title} width="600" height="780" allowfullscreen></iframe>
   <figcaption>
     {hint && <p>{hint}</p>}
     <a href={url} target="_blank" rel="noopener noreferrer">Open prototype in Figma ↗</a>

@@ -2,6 +2,7 @@
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/instrument-sans';
 import '../styles/global.css';
+import { prototypes, embedUrl } from '../data/prototypes';
 import SiteHeader from '../components/SiteHeader.astro';
 
 interface Props {
@@ -20,6 +21,8 @@ const { title, description, home = false, current } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://embed.figma.com" />
+    <link rel="preconnect" href="https://www.figma.com" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
@@ -50,6 +53,15 @@ const { title, description, home = false, current } = Astro.props;
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
+    {/* Warm each public player while visitors browse the project cards.
+        Case studies open a fresh player so timed splash sequences start there. */}
+    {(home || current === 'work') && (
+      <div hidden inert aria-hidden="true">
+        {Object.entries(prototypes).map(([name, url]) => (
+          <iframe title={`Load ${name} prototype`} src={embedUrl(url)} loading="eager" tabindex="-1" width="440" height="956"></iframe>
+        ))}
+      </div>
+    )}
     <slot name="overlay" />
     <SiteHeader home={home} current={current} />
     <main id="main" tabindex="-1">

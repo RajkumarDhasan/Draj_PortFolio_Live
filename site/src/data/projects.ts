@@ -7,7 +7,7 @@ import taggoLogo from '../assets/logos/taggo.png';
 import theeventsLogo from '../assets/logos/theevents.png';
 import taggoHome from '../assets/taggo/services-home.png';
 import eventsHome from '../assets/theevents/buyer/01-home.png';
-import nomaBuilder from '../assets/noma/builder-en-04.png';
+import nomaHome from '../assets/noma/flow-en-01.png';
 import tradingHome from '../assets/trading/frames/stock-holdings.png';
 import tradingMarkets from '../assets/trading/frames/stock.png';
 
@@ -122,8 +122,8 @@ export const projects: ProjectSummary[] = [
     onAccent: '#5b3a29',
     screens: [
       {
-        image: nomaBuilder,
-        alt: 'Noma drink builder for a flat white: a cup illustration fills with coffee and milk, with steps for milk and sugar and an Add to order button showing AED 31.',
+        image: nomaHome,
+        alt: 'Noma Home with today’s Honey Oat Latte, menu search and drinks by mood.',
       },
     ],
     transitionName: 'noma-device',

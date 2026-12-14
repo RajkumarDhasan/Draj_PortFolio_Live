@@ -3,6 +3,7 @@ import CaseStudy from '../../layouts/CaseStudy.astro';
 import Chapter from '../../components/case/Chapter.astro';
 import Notes from '../../components/case/Notes.astro';
 import Screens from '../../components/case/Screens.astro';
+import { prototypes } from '../../data/prototypes';
 import FigmaPrototype from '../../components/FigmaPrototype.astro';
 import CompanyScreens from '../../components/CompanyScreens.astro';
 import ScreenGallery from '../../components/ScreenGallery.astro';
@@ -14,10 +15,9 @@ import ticketWire from '../../assets/trading/frames/loticket.png';
 import reviewWire from '../../assets/trading/frames/loreview.png';
 
 const project = projects[1];
-const prototypeUrl = 'https://www.figma.com/proto/eS4Y8k6JFr5BntcVXh8uDy/Fintech-App?page-id=522%3A1622&node-id=157-2669&viewport=369%2C2991%2C0.68&t=ZNrFmV7zZAuVOHW3-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=937%3A276021&show-proto-sidebar=1';
 const decisions = tradingJourneys.map(({ id, title }) => ({ id, title }));
 const chapters = [
-  { id: 'walkthrough', title: 'Buy a stock' },
+  { id: 'walkthrough', title: 'Try the Trading prototype' },
   { id: 'companies', title: 'Companies in the prototype' },
   { id: 'screens', title: 'Screen library' },
   { id: 'research', title: 'Research and analysis' },
@@ -44,8 +44,8 @@ const wireframes = [
   <nav class="case-links" slot="case-links" aria-label="Explore the trading case study">
     <a href="#companies">Explore six UAE stocks ↓</a><a href="/trading/research/">Research notebook ↗</a>
   </nav>
-  <FigmaPrototype slot="header-media" id="walkthrough" url={prototypeUrl} startAt="202-62840" title="Interactive Trading app prototype"
-    hint="Try buying ten sample shares of Emirates NBD. Start with Buy, check the estimated debit, then tap the fingerprint to confirm." />
+  <FigmaPrototype slot="header-media" id="walkthrough" url={prototypes.trading} title="Interactive Trading app prototype"
+    hint="Explore the app from launch. Search for Emirates NBD to try a sample trade." />
   <Fragment slot="feature">
     <CompanyScreens />
     <section class="wrap library" id="screens" aria-label="Trading screen library">

@@ -5,6 +5,7 @@
 // and percentages, market statistics, ratings, booking-time or revenue
 // outcomes, screen and component counts, the "Arabic-first" claim.
 import CaseStudy from '../../layouts/CaseStudy.astro';
+import { prototypes } from '../../data/prototypes';
 import FigmaPrototype from '../../components/FigmaPrototype.astro';
 import Chapter from '../../components/case/Chapter.astro';
 import Notes from '../../components/case/Notes.astro';
@@ -34,7 +35,6 @@ import aiAssistant from '../../assets/taggo/more/ai-assistant.png';
 
 const project = projects[0];
 const base = import.meta.env.BASE_URL;
-const prototypeUrl = 'https://www.figma.com/proto/rX7tPJ4gCV9VZ6k12W1fKv/TaGGo-App-V1?node-id=1-18&p=f&viewport=1255%2C233%2C1&t=xgLb5f7WikLDLgJ5-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=1%3A18&page-id=0%3A1';
 
 const decisions = [
   { id: 'fare', title: 'Show the fare before the rider books' },
@@ -87,7 +87,7 @@ const rideCaptions = [
   headerScreens={project.screens}
   next={{ href: `${base}trading/`, name: 'Trading app', promise: projects[1].promise }}
 >
-  <FigmaPrototype slot="header-media" url={prototypeUrl} title="Interactive Taggo app prototype" />
+  <FigmaPrototype slot="header-media" url={prototypes.taggo} title="Interactive Taggo app prototype" />
   <Chapter id="product" title="The product and my role">
     <p>
       On the customer home screen, “Where to?” starts a ride. The service tiles lead to cargo, car recovery, bike delivery and rental. I gave each service an illustration and a short label so a rider can recognise the right entry point before entering an address. Drivers use a separate app to accept and complete the job.
