@@ -32,13 +32,30 @@ import wfCheckout from '../../assets/theevents/wireframes/checkout-flow.png';
 import wfRegistration from '../../assets/theevents/wireframes/vendor-registration.png';
 import wfDashboard from '../../assets/theevents/wireframes/vendor-dashboard.png';
 
+import voice from '../../assets/theevents/buyer/voice.png';
+import camera from '../../assets/theevents/buyer/camera.png';
+import searchActive from '../../assets/theevents/buyer/searchActive.png';
+import picks from '../../assets/theevents/buyer/picks.png';
+import assistant from '../../assets/theevents/buyer/assistant.png';
+import compare from '../../assets/theevents/buyer/compare.png';
+import reviews from '../../assets/theevents/buyer/reviews.png';
+import schedule from '../../assets/theevents/buyer/schedule.png';
+import tracking from '../../assets/theevents/buyer/tracking.png';
+import returns from '../../assets/theevents/buyer/returns.png';
+import refund from '../../assets/theevents/buyer/refund.png';
+import questions from '../../assets/theevents/buyer/questions.png';
+
 const project = projects[2];
 const base = import.meta.env.BASE_URL;
 
 const decisions = [
   { id: 'discovery', title: 'Lead with search and curated collections' },
+  { id: "ai-search", title: "Start with an occasion, a voice or a photo" },
+  { id: "assistant", title: "Let shoppers question an AI suggestion" },
   { id: 'promoters', title: 'Let artists’ looks lead to the products used' },
+  { id: "confidence", title: "Check the offer before buying the gift" },
   { id: 'checkout', title: 'A checkout you can review step by step' },
+  { id: "aftercare", title: "Keep the next step visible after payment" },
   { id: 'vendors', title: 'Register vendors in seven steps' },
 ];
 const chapters = [
@@ -56,14 +73,15 @@ const chapters = [
     { label: 'Product status', value: 'Published on iOS and Android' },
     { label: 'My role', value: 'Product designer' },
     { label: 'Scope', value: 'Buyer app, promoter pages and vendor tools' },
-    { label: 'Screens shown', value: 'Designed July–October 2026' },
+    { label: 'Screens shown', value: 'July–October 2026 designs' },
   ]}
   stores={[
     { name: 'TheEvents', google: 'https://play.google.com/store/apps/details?id=com.logicalyinfotech.events', apple: 'https://apps.apple.com/ae/app/theevents-gifts-shopping/id6739205204' },
   ]}
   note="The screens on this page come from my New Events App Figma file. They show the designs, not necessarily every screen exactly as released."
   designed={[
-    'The buyer journey from the home screen to a confirmed order',
+    'Voice and camera search, personalised picks and an AI shopping assistant',
+    'Retailer comparison, delivery tracking, returns and refund status',
     'The promoter journey: an artist’s look leads to the products used, with one “Add all to cart”',
     'Low-fidelity wireframes for the buyer app, checkout, vendor registration and vendor dashboard',
     'Vendor registration in seven steps and the vendor dashboard',
@@ -79,11 +97,10 @@ const chapters = [
       TheEvents serves three groups in one product. Shoppers find, compare and buy for any occasion. Vendors open a
       store, list products and get paid, from a dashboard on mobile and on the web. Makeup artists, brands and other
       creators have pages people can follow; artists act as promoters who lead shoppers to products, not as services
-      to book. The app also includes AI suggestions and voice ordering.
+      to book. The designs also explore voice search, visual search and AI recommendations.
     </p>
     <p>
-      I designed the New Events App screens shown here, from low-fidelity wireframes to the final interface. The aim was
-      one shopping experience in which the three groups meet without the app feeling like three apps.
+      I designed the journey from the first wireframes through to the buyer and seller interfaces. What if I know the person I’m buying for, but have no idea what to buy? That question shaped the way I designed discovery.
     </p>
   </Chapter>
 
@@ -98,16 +115,32 @@ const chapters = [
     <Screens
       size="sm"
       items={[
-        { image: home, alt: 'Home: greeting, search with the example “Try Eid gift box”, a featured perfume, Celebrate Occasions and Curated For You.', title: 'Home', caption: 'Search first, then occasions and curated collections rather than a generic grid.' },
+        { image: home, alt: 'Home: greeting, search with the example “Try Eid gift box”, a featured perfume, Celebrate Occasions and Curated For You.', title: 'Home', caption: 'An Eid gift search and occasion tiles give shoppers a starting point even when they have no product in mind.' },
         { image: categories, alt: 'Categories: search, trending categories such as Abayas & Kaftans and Designer Footwear, and Explore More tiles.', title: 'Categories', caption: 'Trending collections first, then every category one tap away.' },
         { image: newArrivals, alt: 'New Arrivals: category chips and a grid of product cards with prices and Add to Cart.', title: 'New arrivals', caption: 'The same product card as home, so scanning works the same everywhere.' },
-        { image: product, alt: 'Product details: watch gallery, colour options, rating, price with savings and VAT note, size options with an AI size suggestion, Add to Cart and Buy Now.', title: 'Product details', caption: 'Colour, size, price with VAT and an AI size suggestion sit together above the two actions.' },
         { image: seller, alt: 'Seller profile for Gissah Official: rating, followers and products, a Follow button, tabs and product grid.', title: 'Seller profile', caption: 'Each seller gets a storefront with rating, followers and Follow, using the same product grid.' },
       ]}
     />
   </Chapter>
 
-  <Chapter id="promoters" label="Decision 2" title="Let artists’ looks lead to the products used">
+  <Chapter id="ai-search" label="Decision 2" title="Start with an occasion, a voice or a photo" lead="A category tree works well when someone knows the product name. Buying a gift often starts much earlier, with a person, a deadline and a rough budget.">
+    <Screens mobileSingle openOriginal items={[
+      { image: searchActive, title: "Give a broad search a next step", alt: "An anniversary search with an AI Finder prompt, recent searches and trending terms.", caption: "Typing “Anniversary” brings up an example with a spending limit. A shopper can try the AI Finder or go straight to the 42 matching results." },
+      { image: voice, title: "Say the whole request", alt: "Voice assistant listening with a sample birthday gift request and a Cancel button.", caption: "“Find birthday gifts for mom under AED 1,000” gives the assistant a recipient, an occasion and a ceiling in one sentence. The listening state makes it clear when to speak." },
+      { image: camera, title: "Show the item", alt: "Visual Search camera framing a boxed gift set, with a gallery shortcut.", caption: "Someone who saw a gift set in a shop may remember the packaging better than the brand. The camera and photo library give them a way to start without guessing keywords." },
+    ]} />
+  </Chapter>
+
+  <Chapter id="assistant" label="Decision 3" title="Let shoppers question an AI suggestion" lead="A recommendation is most useful when the shopper can see why it appeared and change the request. I used three different prompts for browsing, narrowing the options and choosing a size.">
+    <Screens mobileSingle openOriginal items={[
+      { image: picks, title: "Browse from a familiar interest", alt: "AI Picked For You shows watches, prices, ratings and a Refresh AI Picks action.", caption: "The heading explains why watches appear. Prices and ratings stay visible, and Refresh AI Picks offers another selection without making the shopper describe their taste again." },
+      { image: assistant, title: "Refine a shortlist in conversation", alt: "Chat about running shoes under AED 500 with an AED 449 suggestion and follow-up options.", caption: "The shopper asks for running shoes for flat feet under AED 500. The assistant explains its AED 449 pick. The shopper can compare all three options, lower the budget to AED 400 or add the item." },
+        { image: product, alt: 'Product details: watch gallery, colour options, rating, price with savings and VAT note, size options with an AI size suggestion, Add to Cart and Buy Now.', title: 'Keep the size choice open', caption: 'The AI size suggestion sits alongside the available sizes. A shopper buying for someone else can pick a different size before adding the item.' },
+    ]} />
+    <p>One question I would test is whether people notice the difference between a suggested size and the size they actually selected. I would ask them to choose a gift for someone else and tell me which size will arrive before they open the cart.</p>
+  </Chapter>
+
+  <Chapter id="promoters" label="Decision 4" title="Let artists’ looks lead to the products used">
     <Notes
       items={[
         { term: 'The problem', text: 'Makeup artists are promoters in TheEvents, not services to book. Their pages had to sell products without turning into booking pages.' },
@@ -129,7 +162,15 @@ const chapters = [
     <Callout>The artist’s note on the product page is product content in the design, not a customer testimonial.</Callout>
   </Chapter>
 
-  <Chapter id="checkout" label="Decision 3" title="A checkout you can review step by step">
+  <Chapter id="confidence" label="Decision 5" title="Check the offer before buying the gift" lead="A product photo can sell the idea of a gift. It leaves practical questions open. Who sells it, how did it arrive for other buyers, and does the box come with it?">
+    <Screens mobileSingle openOriginal items={[
+      { image: compare, title: "Compare retailers in place", alt: "Royal Amber Parfum with a list of retailers, ratings and prices.", caption: "The product stays at the top while retailer prices and ratings sit together below. The shopper can inspect the offers without remembering prices across store pages." },
+      { image: reviews, title: "Look beyond the average", alt: "Review breakdown with a 4.8 average and verified comments on packaging and delivery.", caption: "A star rating says little about presentation. Here, verified buyers describe the box and delivery speed, two details that matter when sending a gift directly." },
+      { image: questions, title: "Ask about the details", alt: "Product FAQ with gift packaging expanded, delivery and personalisation questions, and a text field.", caption: "The first answer confirms standard wrapping is included. A shopper can check delivery timing or ask their own question before committing." },
+    ]} />
+  </Chapter>
+
+  <Chapter id="checkout" label="Decision 6" title="A checkout you can review step by step">
     <Notes
       items={[
         { term: 'The problem', text: 'Checkout is where mistakes cost most: a wrong address or an unexpected total.' },
@@ -143,17 +184,25 @@ const chapters = [
       title="Wireframes: the checkout flow"
       caption="Structure first, in greyscale: each step asks for one thing, and the review screen consolidates items, address, time and payment."
     />
-    <Screens
-      size="sm"
+    <Screens mobileSingle openOriginal size="sm"
       items={[
         { image: orderSummary, alt: 'Order summary: three items with quantities, a free-delivery message, a coupon field and totals, with Buy Now.', title: 'Order summary', caption: 'Quantities, coupon and the total are visible without scrolling.' },
+        { image: schedule, alt: 'Delivery speeds, extra costs and a preferred time window for an Abu Dhabi address.', title: 'Choose a delivery window', caption: 'Free delivery takes three to five working days. A shopper with a birthday tomorrow can compare the next-day and same-day charges before paying.' },
         { image: checkout, alt: 'Checkout: delivery address, payment options (Visa ending 4242, Tabby, cash on delivery), coupon applied and order summary with Place Order.', title: 'Checkout', caption: 'Address, then payment: saved card, Tabby and cash on delivery side by side, with the total on the button.' },
         { image: confirmed, alt: 'Order Confirmed: order number, arrival date and the choice to track the order or continue shopping.', title: 'Order confirmed', caption: 'The order number and delivery date are repeated, with tracking as the next step.' },
       ]}
     />
   </Chapter>
 
-  <Chapter id="vendors" label="Decision 4" title="Register vendors in seven steps">
+  <Chapter id="aftercare" label="Decision 7" title="Keep the next step visible after payment" lead="Once someone pays, the important question changes from “Which one?” to “Where is it?” The same principle applies if an item goes back.">
+    <Screens mobileSingle openOriginal items={[
+      { image: tracking, title: "See the handoff", alt: "Delivery map with a 15-minute estimate, courier contact options and a timeline link.", caption: "A buyer arranging a surprise can check the estimated arrival and contact the courier directly. The full timeline is still available for a closer look." },
+      { image: returns, title: "Check what goes back", alt: "A sand beige linen shirt selected for return, Too large selected, with wallet refund and free pickup.", caption: "The shopper can check the exact shirt, select a reason and change the refund destination before requesting pickup. The button makes the pickup cost explicit." },
+      { image: refund, title: "Follow the money", alt: "Return status showing AED 189, wallet destination, pickup and inspection milestones and an expected refund date.", caption: "Pickup and refund are separate events. The timeline shows which steps are complete, where the AED 189 will go and when to expect it. Help is attached to this refund." },
+    ]} />
+  </Chapter>
+
+  <Chapter id="vendors" label="Decision 8" title="Register vendors in seven steps">
     <Notes
       items={[
         { term: 'The problem', text: 'Vendor registration collects a lot: business details, documents, bank details and a contract. As one form it would be easy to abandon or get wrong.' },
@@ -187,7 +236,7 @@ const chapters = [
 
   <Chapter id="deliverables" title="Deliverables">
     <ul>
-      <li>Final screens in the New Events App Figma file: buyer journey, promoter journey, cart and address states</li>
+      <li>Final screens in the New Events App Figma file: AI discovery, buyer and promoter journeys, delivery and returns</li>
       <li>Low-fidelity wireframes for the buyer app, checkout, vendor registration and vendor dashboard</li>
       <li>An 18-slide vendor pitch deck in Figma</li>
     </ul>

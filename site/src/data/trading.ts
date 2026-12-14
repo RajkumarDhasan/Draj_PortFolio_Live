@@ -277,22 +277,22 @@ export const tradingJourneys = [
   {
     id: 'order-entry',
     nav: "Buy and sell tickets",
-    title: "Let investors check the trade they mean to make",
+    title: "Put the number directly below the company",
     lead: "“Buy ten shares” starts with a quantity. “Invest AED 124” starts with a budget. For a sale, the investor also needs to know how many shares they own.",
-    rationale: "I kept direction, order type and entry unit in the same order as the ticket changed. The estimate explains the money impact. If review is unavailable, a message states exactly which condition the investor can change.",
+    rationale: "When I tested the ticket with friends and colleagues, the word “Direction” made people pause. They had already chosen Buy or Sell. They wanted to enter a number and understood what Edit would do. I moved the trade into the title, put Edit beside the number and showed the equivalent value before asking how to enter the order.",
     items: [
       {
         image: buyticket,
         label: "Buy by shares",
         title: "Start with a quantity",
-        caption: "The sample market buy is ten shares. The estimate below shows AED 126.50 as the total debit, so the investor can check the cost before continuing.",
+        caption: "Ten shares at AED 12.40 are worth AED 124. The AED 2.50 fee brings the debit to AED 126.50, visible just above Place order.",
         alt: "Market buy ticket for ten ENBD shares and an estimated debit of AED 126.50.",
       },
       {
         image: amount,
         label: "Buy by amount",
         title: "Switch to a cash budget",
-        caption: "Amount changes the input to Share budget. The ticket explains whole-share rounding and shows the estimated debit separately from the AED 124 budget.",
+        caption: "Entering AED 124 shows the equivalent ten whole shares directly below the field. The total still includes the fee, so the buyer can see how much cash to have ready.",
         alt: "Market buy by amount with a share budget of AED 124 and estimated debit of AED 126.50.",
       },
       {
@@ -306,14 +306,14 @@ export const tradingJourneys = [
         image: sellticket,
         label: "Sell by shares",
         title: "Name the proceeds of a sale",
-        caption: "The Sell selection keeps the same stock and quantity in view. The estimate changes to net proceeds, showing what the investor expects to receive.",
+        caption: "Sell ENBD names the action at the top. For the same ten shares, the fee comes out of AED 124, leaving AED 121.50 in estimated proceeds.",
         alt: "Market sell ticket for ten shares with AED 121.50 in estimated net proceeds.",
       },
       {
         image: insufficient,
         label: "Insufficient buying power",
         title: "State the cash shortfall",
-        caption: "The ticket gives the AED 114.50 shortfall, explains that cash has not moved, and offers Add money or a reduction in order size before review.",
+        caption: "The warning sits below the editable quantity. The buyer can reduce the 130 shares or add the AED 114.50 shortfall. No money has moved.",
         alt: "Buying power is short notice with an AED 114.50 shortfall and review unavailable.",
       },
       {
