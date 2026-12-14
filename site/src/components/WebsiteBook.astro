@@ -2,7 +2,7 @@
 const projects = [
   { name: 'Beglaryan Sweets', category: 'Confectionery', url: '', image: '' },
   { name: 'Taggo', category: 'Mobility & logistics', url: 'https://taggo.ae/en', image: 'taggo' },
-  { name: 'ClinicClick', category: 'Healthcare', url: 'https://clinicclick.ae/', image: 'clinic' }
+  { name: 'ClinicClick', category: 'Healthcare', url: 'https://clinicclick.ae/', image: 'clinic-emirates' }
 ];
 ---
 <section id="websites" class="web-work wrap" aria-labelledby="web-title" data-web-book>
@@ -41,7 +41,7 @@ const projects = [
               <div class="folio"><span>{project.category}</span><span>0{i+1}</span></div>
               <h3>{project.name}</h3>
               <a href={project.url} target="_blank" rel="noopener noreferrer">
-                <img src={`/web-book/${project.image}.jpg`} width="1440" height="1000" loading="lazy" alt={`${project.name} homepage`} />
+                <img src={`/web-book/${project.image}.jpg`} width="1440" height="1000" loading="lazy" alt={project.image === 'clinic-emirates' ? 'ClinicClick clinic finder for Dubai, Abu Dhabi and Sharjah' : 'Taggo homepage'} />
                 <span>Visit website ↗</span>
               </a>
             </div>
