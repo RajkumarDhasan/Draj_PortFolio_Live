@@ -9,7 +9,7 @@ const base = import.meta.env.BASE_URL;
 
 <header class="site-header" data-header>
   <div class="wrap site-header__inner">
-    <a class="site-header__name" href={home ? '#top' : base} aria-label="Draj Kumar, home"><b class="monogram" aria-hidden="true">dk</b> Draj Kumar</a>
+    <a class="site-header__name" href={home ? '#top' : base} aria-label="Rajkumar D, home"><b class="monogram" aria-hidden="true">RD</b> Rajkumar D</a>
     <nav class="site-header__nav" aria-label="Main">
       <a href={`${base}work/`} class="site-header__work" aria-current={current === 'work' ? 'page' : undefined}>Work</a>
       <a href={`${base}about/`} aria-current={current === 'about' ? 'page' : undefined}>About</a>
@@ -48,7 +48,7 @@ const base = import.meta.env.BASE_URL;
 </nav>
 
 <style>
-  .monogram{display:grid;place-items:center;background:var(--ink);color:var(--stage);font:bold italic 1.15rem/1 Georgia,serif;letter-spacing:-.12em;width:32px;height:32px;border-radius:50%;padding-right:3px;margin-right:.6rem}
+  .monogram{display:grid;place-items:center;background:var(--ink);color:var(--stage);font:700 .88rem/1 var(--font-display);letter-spacing:-.055em;width:32px;height:32px;border-radius:50%;margin-right:.6rem}
 
   .site-header {
     position: fixed;

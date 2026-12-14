@@ -131,7 +131,7 @@ export const projects: ProjectSummary[] = [
 ];
 
 export const experience = [
-  { role: 'Senior UI/UX Designer', org: 'Kief Consultancies & Technologies', place: 'Abu Dhabi', when: 'May 2024 – present' },
+  { role: 'UI/UX Designer', org: 'Kief Consultancies & Technologies', place: 'Abu Dhabi', when: 'May 2024 – present' },
   { role: 'UI/UX Designer', org: 'Hubble Web Technologies', place: 'Dubai', when: 'Dec 2022 – Dec 2023' },
   { role: 'UI/UX Designer', org: 'BitsnPixs', place: 'India', when: 'Feb 2019 – Jun 2022' },
 ];

@@ -2,9 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import { contact } from '../../data/projects';
 ---
-<Base title="Contact — Draj Kumar" description="Send Draj Kumar a project enquiry or a note about a product design role." current="contact">
+<Base title="Contact — Rajkumar D" description="Send Rajkumar D a project enquiry or a note about a product design role." current="contact">
 <div class="wrap letter">
-  <header><p>Contact</p><h1>Write to <i>Draj.</i></h1><p class="lead">Tell me about the product, the people who use it, or the role you have in mind.</p>
+  <header><p>Contact</p><h1>Write to <span>Rajkumar D</span></h1><p class="lead">Tell me about the product, the people who use it, or the role you have in mind.</p>
     <address><a href={`mailto:${contact.email}`}>{contact.email}</a><a href={contact.linkedin}>LinkedIn ↗</a><a href={contact.phoneHref}>{contact.phone}</a><span>{contact.location}</span></address>
   </header>
   <form action={`https://formsubmit.co/${contact.email}`} data-endpoint={`https://formsubmit.co/ajax/${contact.email}`} method="post">
@@ -42,7 +42,7 @@ if(form){
       const response=await fetch(form.dataset.endpoint!,{method:'POST',headers:{Accept:'application/json','Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(fields)),signal:controller.signal});
       const result=await response.json();
       if(!response.ok || String(result.success)!=='true' || /needs activation|activate (this|the) form/i.test(String(result.message))) throw new Error('Delivery unavailable');
-      form.reset();status.dataset.state='sent';status.textContent='Thank you for writing. Your message was accepted for delivery to Draj.';
+      form.reset();status.dataset.state='sent';status.textContent='Thank you for writing. Your message was accepted for delivery to Rajkumar D.';
     }catch{
       status.dataset.state='error';status.textContent='Delivery could not be confirmed. Your message is still here. Try again or email drajkumar13@gmail.com directly.';
     }finally{
@@ -53,7 +53,7 @@ if(form){
 </script>
 <style>
 .letter{padding-block:calc(var(--header-h) + clamp(2rem,6vw,6rem)) 5rem;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(3rem,8vw,8rem)}
-header>p:first-child{font-size:.85rem;color:var(--ink-muted)}h1{font:520 clamp(3.6rem,6vw,6.7rem)/1 var(--font-display);letter-spacing:-.07em;margin:.8rem 0 1.4rem}h1 i{font-family:Georgia,serif;font-weight:400}.lead{color:var(--ink-soft);max-width:32ch;font-size:1.15rem}address{display:grid;justify-items:start;margin-top:2rem;font-style:normal;gap:.75rem;font-size:.92rem}address a{text-underline-offset:.25em}address span{color:var(--ink-muted)}
+header>p:first-child{font-size:.85rem;color:var(--ink-muted)}header{container-type:inline-size}h1 span{display:block;white-space:nowrap}h1{font:520 min(18cqw,6.7rem)/1.08 var(--font-display);letter-spacing:-.07em;margin:.8rem 0 1.4rem}.lead{color:var(--ink-soft);max-width:32ch;font-size:1.15rem}address{display:grid;justify-items:start;margin-top:2rem;font-style:normal;gap:.75rem;font-size:.92rem}address a{text-underline-offset:.25em}address span{color:var(--ink-muted)}
 form{border-top:3px solid var(--signal);padding-top:2rem}.pair{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}label{display:block;margin-bottom:1.6rem;font-size:.95rem;font-weight:600}small,.send p{color:var(--ink-muted);font-size:.8rem;font-weight:400}
 input:not([hidden]),textarea{display:block;width:100%;border:0;border-bottom:1px solid var(--ink-muted);background:var(--stage-raised);color:var(--ink);font:inherit;font-weight:400;border-radius:0;margin-top:.5rem;padding:.8rem}.send{display:flex;align-items:center;justify-content:space-between;gap:1rem}.send button{border:0;background:var(--ink);color:var(--stage);font-weight:650;min-height:50px;padding:.6rem 1.25rem;cursor:pointer}.send button:disabled{opacity:.62}.feedback{margin-top:1.1rem;font-size:.94rem}.feedback:not(:empty){border-left:3px solid var(--signal);padding:.8rem 1rem;background:var(--stage-raised)}textarea{resize:vertical;min-height:8rem}
 @media(max-width:780px){.letter{grid-template-columns:1fr}.pair{gap:.8rem}}@media(max-width:440px){.pair{grid-template-columns:1fr;gap:0}.letter{gap:2rem}}
