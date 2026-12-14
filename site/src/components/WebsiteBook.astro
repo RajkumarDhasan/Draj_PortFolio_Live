@@ -1,0 +1,184 @@
+---
+const projects = [
+  { name: 'Beglaryan Sweets', category: 'Confectionery', url: '', image: '' },
+  { name: 'Taggo', category: 'Mobility & logistics', url: 'https://taggo.ae/en', image: 'taggo' },
+  { name: 'ClinicClick', category: 'Healthcare', url: 'https://clinicclick.ae/', image: 'clinic' }
+];
+---
+<section id="websites" class="web-work wrap" aria-labelledby="web-title" data-web-book>
+  <div class="contents">
+    <h2 id="web-title">Web<i>sites</i></h2>
+    <div class="chapters">
+      {projects.map((project, i) => (
+        <button type="button" data-chapter={i} aria-current={i === 0 ? 'page' : undefined}>
+          <small>0{i+1}</small>{project.name}<span aria-hidden="true">↗</span>
+        </button>
+      ))}
+    </div>
+  </div>
+  <div class="reader">
+    <div class="book">
+      {projects.map((project,i) => (
+        <article class="leaf" aria-label={project.name} inert={i!==0} style={`z-index:${3-i}`}>
+          {i===0 ? (
+            <button type="button" class="cover" aria-label="Open the book to Taggo">
+              <span class="emboss">
+                <svg viewBox="0 0 400 400" fill="none" stroke="currentColor" aria-hidden="true">
+                  {Array.from({length:24},(_,i)=>
+                    <g transform={`rotate(${15*i} 200 200)`}>
+                      <path d="M200 82Q151 35 200 6Q249 35 200 82ZM200 62Q181 42 200 19Q219 42 200 62Z"/>
+                      <circle cx="200" cy="31" r="3" fill="currentColor"/>
+                    </g>)}
+                  <circle cx="200" cy="200" r="117"/><circle cx="200" cy="200" r="110" strokeDasharray="1 4"/>
+                </svg>
+                <span class="monogram">B</span>
+              </span>
+              <span class="signature">Beglaryan <em>Sweets</em></span>
+              <span class="launch">Coming soon</span>
+            </button>
+          ) : (
+            <div class="paper">
+              <div class="folio"><span>{project.category}</span><span>0{i+1}</span></div>
+              <h3>{project.name}</h3>
+              <a href={project.url} target="_blank" rel="noopener noreferrer">
+                <img src={`/web-book/${project.image}.jpg`} width="1440" height="1000" loading="lazy" alt={`${project.name} homepage`} />
+                <span>Visit website ↗</span>
+              </a>
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+    <div class="paging">
+      <button data-prev aria-label="Previous website" disabled>←</button>
+      <span aria-live="polite" data-page-count>01 / 03</span>
+      <button data-next aria-label="Next website">→</button>
+    </div>
+  </div>
+</section>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-web-book]')!;
+  const leaves = Array.from(root.querySelectorAll<HTMLElement>('.leaf'));
+  const chapters = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-chapter]'));
+  const prev = root.querySelector<HTMLButtonElement>('[data-prev]')!;
+  const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+  const book = root.querySelector<HTMLElement>('.book')!;
+  let current = 0;
+  let turning = false;
+
+  async function turn(target: number) {
+    if (target < 0 || target >= leaves.length || current === target || turning) return;
+    turning = true;
+    const forward = target > current;
+    const outgoing = leaves[current];
+    const incoming = leaves[target];
+    const moving = forward ? outgoing : incoming;
+    const followFocus = outgoing.contains(document.activeElement) || (target === 0 && document.activeElement === prev) || (target === leaves.length-1 && document.activeElement === next);
+    leaves.forEach(leaf => leaf.style.zIndex = '0');
+    outgoing.style.zIndex = forward ? '3' : '2';
+    incoming.style.zIndex = forward ? '2' : '3';
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const timing: KeyframeAnimationOptions = {
+        duration: 940, easing: 'cubic-bezier(.34,.04,.26,1)',
+        direction: forward ? 'normal' : 'reverse'
+      };
+      const shade = document.createElement('div');
+      shade.className = 'fold-shade';
+      moving.appendChild(shade);
+      shade.animate([
+        {backgroundPosition:'100% 0',opacity:0},
+        {backgroundPosition:'62% 0',opacity:1,offset:.45},
+        {backgroundPosition:'0% 0',opacity:.12}
+      ],timing);
+      const underneath = forward ? incoming : outgoing;
+      underneath.animate([
+        {filter:'brightness(.56)'},
+        {filter:'brightness(.9)',offset:.65},
+        {filter:'brightness(1)'}
+      ],timing);
+      const animation = moving.animate([
+        { transform: 'rotateY(0)', filter: 'brightness(1)' },
+        { transform: 'rotateY(-32deg) skewY(-2deg)', filter: 'brightness(.93)', offset: .35 },
+        { transform: 'rotateY(-88deg) skewY(-4deg)', filter: 'brightness(.65)', offset: .73 },
+        { transform: 'rotateY(-145deg)', filter: 'brightness(.8)' }
+      ], timing);
+      await animation.finished.catch(() => {});
+      shade.remove();
+    }
+    outgoing.inert = true;
+    outgoing.style.zIndex = '0';
+    incoming.inert = false;
+    incoming.style.zIndex = '3';
+    current = target;
+    chapters.forEach((button, i) => {
+      if (i === current) button.setAttribute('aria-current','page');
+      else button.removeAttribute('aria-current');
+    });
+    root.querySelector('[data-page-count]')!.textContent = '0' + (current + 1) + ' / 03';
+    prev.disabled = current === 0;
+    next.disabled = current === leaves.length - 1;
+    if (followFocus)
+      chapters[current].focus({preventScroll:true});
+    turning = false;
+  }
+  chapters.forEach((button,i) => button.addEventListener('click', () => turn(i)));
+  root.querySelector('.cover')!.addEventListener('click', () => turn(1));
+  prev.addEventListener('click', () => turn(current-1));
+  next.addEventListener('click', () => turn(current+1));
+  root.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      turn(current + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+  let start = 0;
+  book.addEventListener('pointerdown', event => { start = event.clientX; });
+  book.addEventListener('pointerup', event => {
+    const distance = event.clientX - start;
+    if (Math.abs(distance) < 50) return;
+    book.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+    }, {once:true, capture:true, signal:AbortSignal.timeout(400)});
+    turn(current + (distance < 0 ? 1 : -1));
+  });
+</script>
+<style>
+.web-work{scroll-margin-top:var(--header-h);border-top:1px solid var(--line);padding-block:clamp(3rem,7vw,7rem);display:grid;grid-template-columns: .8fr 1.2fr;align-items:center;gap:8%}
+h2{font:520 clamp(3.5rem,7.3vw,8rem)/1 var(--font-display);letter-spacing:-.07em}
+h2 i{font:italic 400 1em Georgia,serif;color:var(--title-accent)}
+button{border:0;background:none;color:inherit;cursor:pointer;font:inherit}
+.chapters{margin-top:3rem}
+.chapters button{display:flex;align-items:center;text-align:left;gap:1rem;border-top:1px solid var(--line);width:100%;padding:1.2rem 0;font-size:clamp(1rem,1.7vw,1.6rem);color:var(--ink-muted)}
+.chapters small,.paging,.folio,.launch{font:500 .78rem var(--font-text);letter-spacing:.14em;font-variant-numeric:tabular-nums}
+.chapters button[aria-current],.chapters button:hover{color:var(--ink)}
+.chapters span{margin-left:auto;opacity:0}
+.chapters [aria-current] span,.chapters [aria-current] small{opacity:1;color:var(--signal)}
+.reader{min-width:0;width:min(100%,560px);margin:auto;container-type:inline-size}
+.book{position:relative;aspect-ratio: .91;perspective:1800px;touch-action:pan-y;isolation:isolate;border-radius:4px 13px 13px 4px;background:#ede5d6;box-shadow:2px 2px #aba59b,4px 4px #f8f1e6,6px 6px #b9ad9f,8px 8px #efe7db,9px 10px #704035,4px 24px 50px #0005}
+.leaf,.cover,.paper{position:absolute;inset:0;border-radius:inherit;width:100%;height:100%}
+.leaf{transform-origin:left center;backface-visibility:hidden;background:#f8f2e8;overflow:hidden}
+.book :global(.fold-shade){position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 30%,#220e0622 40%,#210d064f 48%,#fff7 54%,#fff2 57%,transparent 70%) 100% 0/340% 100%}
+.leaf:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0005,transparent 2%,#fff2 3%,#0002 4%,transparent 6%,transparent 97%,#0001)}
+.cover{color:#ffdeaf;display:flex;flex-direction:column;align-items:center;justify-content:center;background:repeating-linear-gradient(84deg,#fff1 0,transparent 1px,transparent 3px),radial-gradient(ellipse at 40% 22%,#ad3444,#711429 67%,#510d20);text-shadow:0 2px 2px #370912}
+.cover:before{content:'';position:absolute;inset:4% 4% 4% 6%;border:3px double #f0c891a8;border-radius:2px}
+.emboss{width:46%;position:relative;display:grid;place-items:center}
+.emboss svg{width:100%;filter:drop-shadow(0 2px 1px #350313)}
+.monogram{position:absolute;font:italic 18cqw Georgia,serif}
+.signature{font:normal 11cqw/.98 Georgia,serif;letter-spacing:-.06em;margin:5% 0 9%}
+.signature em{display:block;font-size:.76em}
+.launch{text-transform:uppercase;letter-spacing:.32em;font-size:2.2cqw}
+.paper{background:#faf5eb;color:#241e19;padding:8% 6% 6% 8%}
+.folio,.paging{display:flex;align-items:center;justify-content:space-between}
+.folio{text-transform:uppercase;font-size:2.25cqw;border-bottom:1px solid #241e1940;padding-bottom:3%}
+h3{font:500 10cqw/1.15 var(--font-display);letter-spacing:-.06em;margin:4% 0}
+.paper img{display:block;width:100%;height:auto;box-shadow:0 4px 16px #35180816}
+.paper a{color:inherit;display:block;font-size:3.2cqw}
+.paper a span{display:inline-block;margin-top:5%;border-bottom:1px solid}
+.paging{justify-content:center;gap:2rem;margin-top:2rem}
+.paging button{width:48px;height:48px;border:1px solid var(--line);border-radius:50%;font-size:1.3rem}
+.paging button:disabled{opacity:.35;cursor:default}
+.paging button:enabled:hover{background:var(--ink);color:var(--stage)}
+.cover:focus-visible{outline-offset:-8px}
+@media(max-width:760px){.web-work{grid-template-columns:1fr;gap:2rem}.reader{width:94%}.chapters{margin-top:1.5rem}.chapters button{padding:.8rem 0}.book{perspective:1100px}}
+</style>
