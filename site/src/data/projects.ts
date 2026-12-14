@@ -7,7 +7,7 @@ import taggoLogo from '../assets/logos/taggo.png';
 import theeventsLogo from '../assets/logos/theevents.png';
 import taggoHome from '../assets/taggo/services-home.png';
 import eventsHome from '../assets/theevents/buyer/01-home.png';
-import nomaHome from '../assets/noma/flow-en-01.png';
+import nomaHome from '../assets/noma/home-01.png';
 import tradingHome from '../assets/trading/frames/stock-holdings.png';
 import tradingMarkets from '../assets/trading/frames/stock.png';
 
