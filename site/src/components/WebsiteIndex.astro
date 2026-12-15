@@ -1,0 +1,176 @@
+---
+// The Websites index: a quiet numbered list, with the chosen site's real homepage in a browser frame.
+// Desktop: hover, focus or click a row to swap the preview. Mobile: rows open one at a time, accordion style.
+const sites = [
+  { name: 'Marco Roma', sector: 'Luxury watches · E-commerce', domain: 'marcoroma.ae', url: 'https://marcoroma.ae/', image: 'marcoroma', w: 1200, h: 1750, alt: 'Marco Roma homepage: the new watch, then new arrivals and the women’s and men’s collections' },
+  { name: 'eSanad', sector: 'Insurance comparison · Fintech', domain: 'esanad.com', url: 'https://www.esanad.com/', image: 'esanad', w: 1200, h: 1846, alt: 'eSanad homepage: the car insurance quote form, then claims tools and insurance plans' },
+  { name: 'Taggo', sector: 'Mobility & logistics', domain: 'taggo.ae', url: 'https://taggo.ae/en', image: 'taggo', w: 1200, h: 1244, alt: 'Taggo website homepage: the cargo partner hero, then reasons to join Taggo' },
+  { name: 'ClinicClick', sector: 'Healthcare · Clinic booking', domain: 'clinicclick.ae', url: 'https://clinicclick.ae/', image: 'clinicclick', w: 1200, h: 833, alt: 'ClinicClick clinic finder for Dubai, Abu Dhabi and Sharjah' },
+  { name: 'Beglaryan Sweets', sector: 'Confectionery · Launching soon', domain: '', url: '', image: '', w: 0, h: 0, alt: '' }
+];
+const num = (i: number) => String(i + 1).padStart(2, '0');
+---
+<section id="websites" class="sites wrap" aria-labelledby="sites-title" data-sites>
+  <header class="sites-head">
+    <div>
+      <p class="eyebrow">Also designed</p>
+      <h2 id="sites-title">Web<i>sites</i></h2>
+    </div>
+    <p class="intro">Marketing and product sites I designed for brands in the UAE. Choose one to see its live page.</p>
+  </header>
+
+  <div class="sites-body">
+    <ol class="list">
+      {sites.map((site, i) => (
+        <li>
+          <button type="button" class="row" data-site={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`site-panel-${i}`}>
+            <span class="num">{num(i)}</span>
+            <span class="label"><span class="name">{site.name}</span><span class="sector">{site.sector}</span></span>
+            <span class="mark" aria-hidden="true"></span>
+          </button>
+          <div class="panel" id={`site-panel-${i}`} hidden={i !== 0}>
+            {site.url ? (
+              <>
+                <div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>{site.domain}</span></div>
+                  <div class="view"><img class="shot" src={`/websites/${site.image}.jpg`} width={site.w} height={site.h} alt={site.alt} loading="lazy" decoding="async" /></div>
+                </div>
+                <a class="visit-button" href={site.url} target="_blank" rel="noopener noreferrer">Visit {site.domain} <span aria-hidden="true">↗</span></a>
+              </>
+            ) : (
+              <p class="soon-note">Launching soon</p>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <figure class="preview" aria-hidden="true">
+      <div class="browser">
+        <div class="bar"><i></i><i></i><i></i>
+          <span class="pill">{sites.map((site, i) => <span data-pane={i} hidden={i !== 0}>{site.domain || 'beglaryansweets'}</span>)}</span>
+        </div>
+        <div class="view">
+          {sites.map((site, i) => site.url ? (
+            <img class="shot" data-pane={i} data-on={i === 0 ? 'true' : 'false'} src={`/websites/${site.image}.jpg`} width={site.w} height={site.h} alt="" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+          ) : (
+            <div class="soon" data-pane={i} data-on="false"><b>{site.name}</b><small>Launching soon</small></div>
+          ))}
+        </div>
+      </div>
+    </figure>
+    <div class="caption">
+      {sites.map((site, i) => (
+        <p data-pane={i} hidden={i !== 0}>
+          <span>{site.name} — {site.sector}</span>
+          {site.url && <a href={site.url} target="_blank" rel="noopener noreferrer">Visit {site.domain} <span aria-hidden="true">↗</span></a>}
+        </p>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-sites]');
+  if (root) {
+    const rows = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-site]'));
+    const panes = Array.from(root.querySelectorAll<HTMLElement>('[data-pane]'));
+    const shots = Array.from(root.querySelectorAll<HTMLImageElement>('.shot'));
+    const narrow = matchMedia('(max-width: 760px)');
+    const fineHover = matchMedia('(hover: hover) and (pointer: fine)');
+    let current = 0;
+
+    // How far each homepage scrolls inside its frame: the image's height past the frame's.
+    const measure = () => shots.forEach((img) => {
+      const view = img.parentElement as HTMLElement;
+      img.style.setProperty('--shift', Math.max(0, img.offsetHeight - view.clientHeight) + 'px');
+    });
+    shots.forEach((img) => img.complete ? measure() : img.addEventListener('load', measure, { once: true }));
+    addEventListener('resize', measure);
+
+    function select(index: number) {
+      current = index;
+      rows.forEach((row, i) => {
+        const on = i === index;
+        // A list of choices on desktop, an accordion on phones: each announces its own state.
+        if (narrow.matches) { row.setAttribute('aria-expanded', String(on)); row.removeAttribute('aria-pressed'); }
+        else { row.setAttribute('aria-pressed', String(on)); row.removeAttribute('aria-expanded'); }
+        (row.nextElementSibling as HTMLElement).hidden = !on;
+      });
+      panes.forEach((pane) => {
+        const on = Number(pane.dataset.pane) === index;
+        if (pane.matches('.shot, .soon')) pane.dataset.on = String(on);
+        else pane.hidden = !on;
+      });
+      requestAnimationFrame(measure);
+    }
+
+    rows.forEach((row, i) => {
+      // On a phone, tapping the open row closes it; elsewhere a row is simply chosen.
+      row.addEventListener('click', () => select(narrow.matches && current === i ? -1 : i));
+      row.addEventListener('mouseenter', () => { if (fineHover.matches && !narrow.matches) select(i); });
+      row.addEventListener('focus', () => { if (!narrow.matches) select(i); });
+    });
+    // Leaving phone width with every row closed brings the first site back to the frame.
+    narrow.addEventListener('change', () => select(!narrow.matches && current < 0 ? 0 : current));
+    select(0);
+  }
+</script>
+
+<style>
+.sites{scroll-margin-top:var(--header-h);border-top:1px solid var(--line);padding-block:clamp(3rem,7vw,7rem)}
+.sites-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem 4rem;flex-wrap:wrap;margin-bottom:clamp(2rem,4vw,3.5rem)}
+.eyebrow{font:500 var(--fs-label) var(--font-text);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted);margin:0 0 .75rem}
+h2{font:520 clamp(2.25rem,1.6rem + 2vw,3.25rem)/1.06 var(--font-display);letter-spacing:-.04em;margin:0}
+h2 i{font:italic 400 1em Georgia,serif;color:var(--title-accent)}
+.intro{max-width:30rem;font-size:var(--fs-body);line-height:1.6;color:var(--ink-soft);margin:0}
+.sites-body{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);grid-template-areas:'list preview' 'list caption';column-gap:clamp(2.5rem,6vw,5.5rem);align-items:start}
+.list{grid-area:list;list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.row{all:unset;box-sizing:border-box;width:100%;min-height:44px;display:grid;grid-template-columns:2.75rem 1fr 1.5rem;align-items:center;gap:.75rem;padding:1.15rem .25rem;border-top:1px solid var(--line);cursor:pointer}
+.row:focus-visible{outline:2px solid var(--signal);outline-offset:2px;border-radius:6px}
+.num{font:500 var(--fs-label) var(--font-text);font-variant-numeric:tabular-nums;letter-spacing:.06em;color:var(--ink-muted)}
+.label{display:flex;flex-direction:column;gap:.2rem}
+.name{font:400 clamp(1.35rem,1.1rem + .9vw,1.75rem)/1.15 var(--font-display);letter-spacing:-.01em;color:var(--ink-muted);transition:color .25s var(--ease-out)}
+.sector{font-size:var(--fs-caption);color:var(--ink-muted)}
+.mark{justify-self:end;color:var(--signal);opacity:0;transform:translateX(-8px);transition:opacity .25s var(--ease-out),transform .25s var(--ease-out)}
+.mark::before{content:'→'}
+.row[aria-pressed=true] .num{color:var(--signal)}
+.row[aria-pressed=true] .name,.row:hover .name{color:var(--ink)}
+.row[aria-pressed=true] .mark{opacity:1;transform:none}
+.panel{display:none}
+.preview{grid-area:preview;margin:0}
+.browser{border-radius:14px;background:var(--stage-raised);border:1px solid var(--line);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.28)}
+.bar{height:40px;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid var(--line)}
+.bar i{width:9px;height:9px;border-radius:50%;background:color-mix(in srgb,var(--ink) 18%,transparent)}
+.bar span{font-size:.75rem;color:var(--ink-muted);white-space:nowrap}
+.pill{margin-left:12px;padding:4px 14px;border-radius:999px;background:var(--stage)}
+.view{position:relative;aspect-ratio:16/10;overflow:hidden;background:#fff}
+.shot{position:absolute;left:0;top:0;width:100%;height:auto;display:block}
+.preview .shot,.preview .soon{opacity:0;transition:opacity .45s var(--ease-out)}
+.preview [data-on=true]{opacity:1}
+.preview .shot[data-on=true],.panel .shot{animation:sites-scroll 16s cubic-bezier(.45,0,.55,1) 1.2s infinite alternate}
+@keyframes sites-scroll{0%,10%{transform:translateY(0)}90%,100%{transform:translateY(calc(-1 * var(--shift,0px)))}}
+.soon{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;text-align:center;background:var(--stage-raised)}
+.soon b{font:400 clamp(1.5rem,1rem + 1.5vw,2.25rem) var(--font-display);color:var(--ink)}
+.soon small,.soon-note{font:500 var(--fs-label) var(--font-text);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted)}
+.caption{grid-area:caption;position:relative;min-height:44px;margin-top:1rem}
+.caption p{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;margin:0;font-size:var(--fs-caption);color:var(--ink-soft)}
+.caption p[hidden]{display:none}
+.caption a,.visit-button{color:var(--ink);font-weight:500;text-decoration:none;white-space:nowrap}
+.caption a{display:inline-flex;align-items:center;min-height:44px}
+.caption a:hover,.visit-button:hover{color:var(--signal)}
+@media (prefers-reduced-motion:reduce){.preview .shot,.preview .soon{transition:none}.preview .shot[data-on=true],.panel .shot{animation:none}.name,.mark{transition:none}}
+@media (max-width:760px){
+  .sites-body{display:block}
+  .preview,.caption{display:none}
+  .panel:not([hidden]){display:flex;flex-direction:column;gap:.75rem;padding:.25rem 0 1.25rem}
+  .bar{height:30px;gap:6px;padding:0 12px}.bar i{width:7px;height:7px}
+  .visit-button{display:flex;align-items:center;justify-content:center;gap:.35rem;min-height:48px;border-radius:999px;border:1px solid var(--line)}
+  .soon-note{margin:0;padding:1.25rem;border-radius:12px;background:var(--stage-raised);text-align:center}
+  .mark{opacity:1;transform:none;color:var(--ink-muted)}
+  .mark::before{content:'+'}
+  .row[aria-expanded=true] .mark{color:var(--signal)}
+  .row[aria-expanded=true] .mark::before{content:'−'}
+  .row[aria-expanded=true] .num{color:var(--signal)}
+  .row[aria-expanded=true] .name{color:var(--ink)}
+}
+</style>

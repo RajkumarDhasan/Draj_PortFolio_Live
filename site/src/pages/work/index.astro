@@ -1,5 +1,5 @@
 ---
-import WebsiteBook from '../../components/WebsiteBook.astro';
+import WebsiteIndex from '../../components/WebsiteIndex.astro';
 import Base from '../../layouts/Base.astro';
 import BuildPractice from '../../components/BuildPractice.astro';
 import Device from '../../components/Device.astro';
@@ -20,7 +20,7 @@ import { projects } from '../../data/projects';
     <div class="descriptions">{projects.map((p,i)=><section data-project-summary hidden={i!==0}><div><p>{p.role}</p><h2>{p.promise}</h2></div><a href={`/${p.slug}/`}>{p.slug==='esanad'?'Open preview':'Read case study'} ↗</a></section>)}</div>
     <p class="visually-hidden" aria-live="polite" data-deck-live></p>
   </section>
-  <WebsiteBook />
+  <WebsiteIndex />
   <BuildPractice />
 </Base>
 <script>
