@@ -10,14 +10,14 @@ import { projects } from '../../data/projects';
     <header><h1>Selected <i>work</i></h1><div class="arrows"><button type="button" class="rotate" data-rotate>Pause rotation</button><button data-deck-prev aria-label="Previous project">←</button><button data-deck-next aria-label="Next project">→</button></div></header>
     <div class="stage" data-deck-stage><ol class="drum">{projects.map((p,i)=>
       <li data-deck-card data-active={i===0?'true':'false'} style={`--position:${i*360/projects.length}deg;--stock:${p.accent};--ink-on-stock:${p.onAccent}`}>
-        <a class="jacket" href={`/${p.slug}/`} aria-label={`Open ${p.name} ${p.slug==='esanad'?'preview':'case study'}`}>
+        <a class="jacket" href={`/${p.slug}/`} aria-label={`Open ${p.name} case study`}>
           <div class="jacket-head"><p>{p.category}</p><span aria-hidden="true">↗</span></div>
           <h2>{p.name}</h2>
           {p.screens[0] ? <div class="device-slot"><Device decorative steps={[p.screens[0]]} sensor={p.slug==='taggo'||p.slug==='trading'} mode="static" sizes="170px" eager={i===0}/></div> : <div class="pending"><i>In progress</i></div>}
         </a>
       </li>)}</ol></div>
     <div class="controls" role="group" aria-label="Select a project">{projects.map((p,i)=><button data-deck-pick={i} aria-label={`Show ${p.name}`} aria-current={i===0?'true':undefined}>{p.name}</button>)}</div>
-    <div class="descriptions">{projects.map((p,i)=><section data-project-summary hidden={i!==0}><div><p>{p.role}</p><h2>{p.promise}</h2></div><a href={`/${p.slug}/`}>{p.slug==='esanad'?'Open preview':'Read case study'} ↗</a></section>)}</div>
+    <div class="descriptions">{projects.map((p,i)=><section data-project-summary hidden={i!==0}><div><p>{p.role}</p><h2>{p.promise}</h2></div><a href={`/${p.slug}/`}>Read case study ↗</a></section>)}</div>
     <p class="visually-hidden" aria-live="polite" data-deck-live></p>
   </section>
   <WebsiteIndex />

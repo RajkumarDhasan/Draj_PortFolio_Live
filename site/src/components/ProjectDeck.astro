@@ -8,7 +8,7 @@ const { projects } = Astro.props as {projects:ProjectSummary[]};
     {projects.map((p,i)=><button type="button" data-deck-pick={i} aria-label={`Show ${p.name}`} aria-current={i===0?'true':undefined}>{p.name}</button>)}
   </div><div class="arrows"><button data-deck-prev aria-label="Previous project">←</button><button data-deck-next aria-label="Next project">→</button></div></div>
   <ol class="plates" data-deck-stage>{projects.map((p,i)=><li class:list={['plate',p.slug]} style={`--stock:${p.accent};--print:${p.onAccent}`} data-deck-card data-active={i===0?'true':'false'}>
-    <div class="caption"><p class="category">{p.category}</p><h3>{p.name}</h3><p class="pitch">{p.promise}</p><p class="role">{p.role}</p><a data-deck-link href={`/${p.slug}/`}>{p.slug==='esanad'?'Project preview':'Read case study'} <span aria-hidden="true">↗</span></a></div>
+    <div class="caption"><p class="category">{p.category}</p><h3>{p.name}</h3><p class="pitch">{p.promise}</p><p class="role">{p.role}</p><a data-deck-link href={`/${p.slug}/`}>Read case study <span aria-hidden="true">↗</span></a></div>
     <div class="art">
       {p.screens[0] ? <>
         {p.screens[1] && p.slug!=='taggo' && <div class="companion"><Device steps={[p.screens[1]]} mode="static" decorative /></div>}

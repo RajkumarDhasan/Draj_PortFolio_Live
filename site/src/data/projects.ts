@@ -14,7 +14,7 @@ import tradingMarkets from '../assets/trading/frames/stock.png';
 export type Screen = { image: ImageMetadata; alt: string };
 
 export type ProjectSummary = {
-  slug: 'taggo' | 'trading' | 'theevents' | 'esanad' | 'noma';
+  slug: 'taggo' | 'trading' | 'theevents' | 'noma';
   name: string;
   logo?: ImageMetadata;
   category: string;
@@ -92,19 +92,6 @@ export const projects: ProjectSummary[] = [
       },
     ],
     transitionName: 'theevents-device',
-  },
-  {
-    slug: 'esanad',
-    name: 'eSanad',
-    category: 'Product design',
-    status: 'In progress',
-    promise: 'A new product story is taking shape. The case study will follow as the work develops.',
-    role: 'Case study in progress',
-    decisions: [],
-    accent: '#b8a2ff',
-    onAccent: '#17130f',
-    screens: [],
-    transitionName: 'esanad-device',
   },
   {
     slug: 'noma',
