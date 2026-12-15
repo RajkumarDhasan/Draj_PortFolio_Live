@@ -2,8 +2,17 @@
 const projects = [
   { name: 'Beglaryan Sweets', category: 'Confectionery', url: '', image: '' },
   { name: 'Taggo', category: 'Mobility & logistics', url: 'https://taggo.ae/en', image: 'taggo' },
-  { name: 'ClinicClick', category: 'Healthcare', url: 'https://clinicclick.ae/', image: 'clinic-emirates' }
+  { name: 'ClinicClick', category: 'Healthcare', url: 'https://clinicclick.ae/', image: 'clinic-emirates' },
+  { name: 'Marco Roma', category: 'Luxury watches', url: 'https://marcoroma.ae/', image: 'marcoroma' },
+  { name: 'eSanad', category: 'Insurance', url: 'https://www.esanad.com/', image: 'esanad' }
 ];
+const alts: Record<string, string> = {
+  'taggo': 'Taggo homepage',
+  'clinic-emirates': 'ClinicClick clinic finder for Dubai, Abu Dhabi and Sharjah',
+  'marcoroma': 'Marco Roma homepage with the new watch and new arrivals',
+  'esanad': 'eSanad homepage with the car insurance quote form'
+};
+const total = String(projects.length).padStart(2, '0');
 ---
 <section id="websites" class="web-work wrap" aria-labelledby="web-title" data-web-book>
   <div class="contents">
@@ -11,7 +20,7 @@ const projects = [
     <div class="chapters">
       {projects.map((project, i) => (
         <button type="button" data-chapter={i} aria-current={i === 0 ? 'page' : undefined}>
-          <small>0{i+1}</small>{project.name}<span aria-hidden="true">↗</span>
+          <small>{String(i+1).padStart(2,'0')}</small>{project.name}<span aria-hidden="true">↗</span>
         </button>
       ))}
     </div>
@@ -19,7 +28,7 @@ const projects = [
   <div class="reader">
     <div class="book">
       {projects.map((project,i) => (
-        <article class="leaf" aria-label={project.name} inert={i!==0} style={`z-index:${3-i}`}>
+        <article class="leaf" aria-label={project.name} inert={i!==0} style={`z-index:${projects.length-i}`}>
           {i===0 ? (
             <button type="button" class="cover" aria-label="Open the book to Taggo">
               <span class="emboss">
@@ -38,10 +47,10 @@ const projects = [
             </button>
           ) : (
             <div class="paper">
-              <div class="folio"><span>{project.category}</span><span>0{i+1}</span></div>
+              <div class="folio"><span>{project.category}</span><span>{String(i+1).padStart(2,'0')}</span></div>
               <h3>{project.name}</h3>
               <a href={project.url} target="_blank" rel="noopener noreferrer">
-                <img src={`/web-book/${project.image}.jpg`} width="1440" height="1000" loading="lazy" alt={project.image === 'clinic-emirates' ? 'ClinicClick clinic finder for Dubai, Abu Dhabi and Sharjah' : 'Taggo homepage'} />
+                <img src={`/web-book/${project.image}.jpg`} width="1440" height="1000" loading="lazy" alt={alts[project.image]} />
                 <span>Visit website ↗</span>
               </a>
             </div>
@@ -51,7 +60,7 @@ const projects = [
     </div>
     <div class="paging">
       <button data-prev aria-label="Previous website" disabled>←</button>
-      <span aria-live="polite" data-page-count>01 / 03</span>
+      <span aria-live="polite" data-page-count>01 / {total}</span>
       <button data-next aria-label="Next website">→</button>
     </div>
   </div>
@@ -114,7 +123,7 @@ const projects = [
       if (i === current) button.setAttribute('aria-current','page');
       else button.removeAttribute('aria-current');
     });
-    root.querySelector('[data-page-count]')!.textContent = '0' + (current + 1) + ' / 03';
+    root.querySelector('[data-page-count]')!.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(leaves.length).padStart(2, '0');
     prev.disabled = current === 0;
     next.disabled = current === leaves.length - 1;
     if (followFocus)
